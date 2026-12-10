@@ -1,0 +1,1053 @@
+customer_id,customer_name,cluster,segment,net_sales,return_share,n_orders,active_months,lines_per_order,n_products,n_categories
+CPK00101,Jahra Co-op Warehouse (Waha),3,Key accounts,130846.39,0.03310007383668791,19,19,16.263157894736842,92,6
+CPK00102,Jahra Co-op Warehouse( Jahra),3,Key accounts,73804.09,0.006976478217931019,14,14,18.428571428571427,89,6
+CPK00103,Jahra Co-op Warehouse (Osman),2,Regular mid-size customers,21640.425,0.0,6,6,14.5,28,5
+CPK00104,Jahra co-op Main Market 1,3,Key accounts,61347.459,0.04819401957472012,24,24,35.583333333333336,270,18
+CPK00105,Jahra co-op  jahra branch 1,0,Return/credit-only accounts,-550.981,1.0,5,5,5.2,24,5
+CPK00106,Jahra co-op  jahra branch 2,0,Return/credit-only accounts,-191.746,1.0,4,4,3.5,13,2
+CPK00107,Jahra co-op  jahra branch 3,0,Return/credit-only accounts,-225.971,1.0,4,4,4.0,11,2
+CPK00108,Jahra co-op  jahra branch 4,0,Return/credit-only accounts,-797.845,1.0,2,2,10.0,20,1
+CPK00109,Jahra co-op Waha,3,Key accounts,24384.534,0.055775663654087516,24,24,26.125,183,18
+CPK00110,Jahra co-op waha branch 1,0,Return/credit-only accounts,-457.157,1.0,5,5,7.4,35,5
+CPK00111,Jahra co-op waha branch 4,0,Return/credit-only accounts,-11.549,1.0,2,2,1.0,2,1
+CPK00112,Jahra co-op waha branch 3,0,Return/credit-only accounts,-55.685,1.0,1,1,4.0,4,1
+CPK00113,Jahra co-op qasar branch 1,0,Return/credit-only accounts,-341.485,1.0,6,6,4.333333333333333,18,3
+CPK00114,Jahra co-op qasar branch 2,0,Return/credit-only accounts,-84.662,1.0,1,1,8.0,8,1
+CPK00115,Jahra co-op qasar branch 6,0,Return/credit-only accounts,-261.826,1.0,6,6,3.6666666666666665,21,2
+CPK00116,Jahra co-op  Hospital Branch,0,Return/credit-only accounts,-202.886,1.0,4,4,4.0,16,3
+CPK00117,Jahra co-op  Main market 2,0,Return/credit-only accounts,-346.394,1.0,6,6,4.666666666666667,26,5
+CPK00118,Jahra co-op waha branch 2,0,Return/credit-only accounts,-179.733,1.0,3,3,5.0,15,2
+CPK00119,Jahra co-op waha branch 5,0,Return/credit-only accounts,-19.475,1.0,2,2,1.5,2,1
+CPK00120,Jahra Co-op Wholesale,0,Return/credit-only accounts,-291.097,1.0,10,10,3.3,20,4
+CPK00201,Naseem Co-op Warehouse ( Naseem ),3,Key accounts,155144.688,0.04792696626289942,17,17,30.294117647058822,108,5
+CPK00202,Naseem Co-op Warehouse ( Ouyoun ),3,Key accounts,150379.221,0.08180428602766503,17,17,30.176470588235293,108,5
+CPK00203,Naseem co-op  Main Market,3,Key accounts,24190.667,0.17030039236609604,24,24,27.083333333333332,198,18
+CPK00204,Naseem co-op Branch 1,0,Return/credit-only accounts,-16.55,1.0,2,2,3.0,6,1
+CPK00205,Naseem co-op  Branch 2,0,Return/credit-only accounts,-10.283,1.0,3,3,1.0,2,2
+CPK00207,Naseem co-op  Branch 4,0,Return/credit-only accounts,-8.36,1.0,2,2,1.0,2,1
+CPK00208,Naseem co-op  Branch 5,0,Return/credit-only accounts,-13.759,1.0,4,4,1.25,4,3
+CPK00210,Naseem co-op Branch 10,0,Return/credit-only accounts,-23.043,1.0,6,6,3.6666666666666665,16,4
+CPK00211,Naseem co-op Oyoun Main Market,3,Key accounts,21709.113,0.19076242352513592,23,23,24.82608695652174,196,18
+CPK00212,Naseem co-op oyoun branch 1,0,Return/credit-only accounts,-20.189,1.0,4,4,1.0,3,3
+CPK00213,Naseem co-op oyoun branch 2,0,Return/credit-only accounts,-17.333,1.0,4,4,2.25,8,5
+CPK00214,Naseem co-op oyoun branch 3,0,Return/credit-only accounts,-5.168,1.0,4,4,1.0,2,2
+CPK00215,Naseem co-op oyoun branch 4,0,Return/credit-only accounts,-15.757,1.0,3,3,1.3333333333333333,3,2
+CPK00216,Naseem co-op  Branch 7,0,Return/credit-only accounts,-1.292,1.0,3,3,1.0,2,2
+CPK00217,Naseem co-op Branch 8,0,Return/credit-only accounts,-76.347,1.0,6,6,2.3333333333333335,13,5
+CPK00218,Naseem co-op oyoun branch 5,0,Return/credit-only accounts,-45.289,1.0,5,5,1.4,6,3
+CPK00219,Nassem Co-op Br 9,0,Return/credit-only accounts,-28.057,1.0,4,4,1.75,6,2
+CPK00301,Ardiya Co-Op Warehouse,3,Key accounts,132259.855,0.016728093349228066,18,18,26.22222222222222,104,4
+CPK00302,Ardiya Co-Op Main market   1,3,Key accounts,12565.273,0.10017192680478387,23,23,24.73913043478261,193,16
+CPK00303,Ardiya Co-Op Main market   2,3,Key accounts,4711.217,0.14485173998591458,20,20,15.65,156,12
+CPK00304,Ardiya Co-Op branch 1,0,Return/credit-only accounts,-31.389,1.0,2,2,2.0,4,1
+CPK00305,Ardiya Co-Op branch 2,0,Return/credit-only accounts,-37.72,1.0,2,2,1.5,2,1
+CPK00306,Ardiya Co-Op branch 3,0,Return/credit-only accounts,-12.366,1.0,1,1,2.0,2,1
+CPK00307,Ardiya Co-Op branch 6,0,Return/credit-only accounts,-61.971,1.0,4,4,1.5,5,1
+CPK00308,Ardiya Co-Op branch 7,0,Return/credit-only accounts,-117.895,1.0,5,5,2.6,9,1
+CPK00310,Ardiya Co-Op branch 11,0,Return/credit-only accounts,-55.767,1.0,1,1,4.0,4,1
+CPK00311,Ardiya Co-Op branch 10,0,Return/credit-only accounts,-16.267,1.0,2,2,1.5,3,2
+CPK00401,Sabah Al Naser Co-Op Warehouse,3,Key accounts,276454.131,0.028502608235605947,22,22,31.818181818181817,128,8
+CPK00402,Sabah Al Naser MAIN MARKET,3,Key accounts,20278.243,0.08156620660681052,24,24,39.708333333333336,217,18
+CPK00403,Sabah Al Naser BRANCH 2,0,Return/credit-only accounts,-30.909,1.0,13,13,2.6153846153846154,12,3
+CPK00404,Sabah Al Naser BRANCH 3,0,Return/credit-only accounts,-13.75,1.0,14,14,1.8571428571428572,8,3
+CPK00405,Sabah Al Naser BRANCH 4,0,Return/credit-only accounts,-28.407,1.0,15,15,1.5333333333333332,10,4
+CPK00406,Sabah Al Naser BRANCH 5,0,Return/credit-only accounts,-51.951,1.0,15,15,2.4,14,4
+CPK00407,Sabah Al Naser BRANCH 6,0,Return/credit-only accounts,0.0,1.0,11,11,2.0,5,2
+CPK00408,Sabah Al Naser BRANCH 7,0,Return/credit-only accounts,-9.07,1.0,14,14,1.5714285714285714,7,3
+CPK00411,Sabah Al Naser BRANCH 1,0,Return/credit-only accounts,-22.834,1.0,13,13,1.9230769230769231,9,4
+CPK00501,Al-Andalus co-op Warehouse,3,Key accounts,147139.435,0.012878085950244008,23,23,15.434782608695652,59,4
+CPK00502,Al-Andalus co-op MAIN MARKET,3,Key accounts,44760.92,0.0404259015110902,24,24,48.125,213,15
+CPK00503,Al-Andalus co-op MAIN MARKET 9,3,Key accounts,9266.934,0.09081451218324099,22,22,21.727272727272727,177,11
+CPK00504,Al-Andalus co-op  NAHDA,3,Key accounts,10883.329,0.17959058262082697,24,24,24.166666666666668,187,13
+CPK00505,Al-Andalus co-op Plot 12,0,Return/credit-only accounts,-37.822,1.0,3,3,1.3333333333333333,4,2
+CPK00506,Al-Andalus co-op Plot 13,0,Return/credit-only accounts,-43.229,1.0,2,2,2.5,5,2
+CPK00507,Al-Andalus co-op BRANCH 7,0,Return/credit-only accounts,-284.072,1.0,1,1,12.0,12,1
+CPK00509,Al-Andalus co-op (Al- Nahda BRANCH 1),0,Return/credit-only accounts,-150.47,1.0,3,3,3.0,9,2
+CPK00600,Sulaibiya co-op,0,Return/credit-only accounts,-9.832,1.0,1,1,3.0,3,2
+CPK00601,Sulaibiya co-op Warehouse,2,Regular mid-size customers,36445.366,0.10495585717071,14,14,4.928571428571429,20,4
+CPK00602,Sulaibiya co-op Main Market Industrial,3,Key accounts,-3672.714,1.0,12,12,16.833333333333332,134,12
+CPK00603,Sulaibiya co-op Plot 1 BRANCH 1,0,Return/credit-only accounts,-75.967,1.0,4,4,2.5,8,2
+CPK00604,Sulaibiya co-op Plot 2,0,Return/credit-only accounts,-168.325,1.0,6,6,3.5,11,2
+CPK00605,Sulaibiya co-op Plot 3,0,Return/credit-only accounts,-55.105,1.0,3,3,3.0,7,2
+CPK00606,Sulaibiya co-op Main Market Street 4,3,Key accounts,10504.693,0.09293276833611637,19,19,19.105263157894736,147,14
+CPK00607,Sulaibiya co-op Plot 5,0,Return/credit-only accounts,-47.592,1.0,5,5,2.6,8,2
+CPK00608,Sulaibiya co-op Plot 6,0,Return/credit-only accounts,-103.505,1.0,7,7,2.857142857142857,15,3
+CPK00609,Sulaibiya co-op Plot 7,0,Return/credit-only accounts,-58.815,1.0,4,4,2.5,8,3
+CPK00610,Sulaibiya co-op Plot 8,0,Return/credit-only accounts,-7.202,1.0,1,1,2.0,2,1
+CPK00611,Sulaibiya co-op Plot 9,0,Return/credit-only accounts,-74.212,1.0,6,6,3.0,13,2
+CPK00612,Sulaibiya co-op Plot 10,0,Return/credit-only accounts,-35.911,1.0,4,4,1.5,5,2
+CPK00701,Al ferdous Co-op Warehouse,3,Key accounts,105240.205,0.02371294953100232,16,16,22.0,101,4
+CPK00702,Ferdous co-op Main Market Branch,3,Key accounts,16377.54,0.1230832099504205,23,23,31.043478260869566,221,20
+CPK00703,Ferdous co-op Branch Plot 1,0,Return/credit-only accounts,-274.091,1.0,6,6,4.666666666666667,22,4
+CPK00704,Ferdous co-op Branch Plot 2,0,Return/credit-only accounts,-74.339,1.0,4,4,1.75,7,3
+CPK00705,Ferdous co-op Branch Plot 3,0,Return/credit-only accounts,-210.553,1.0,4,4,5.0,16,3
+CPK00706,Ferdous co-op Branch Plot 4,0,Return/credit-only accounts,-191.276,1.0,6,6,3.5,20,4
+CPK00707,Ferdous co-op Branch Plot 5,0,Return/credit-only accounts,-296.578,1.0,5,5,4.6,20,2
+CPK00708,Ferdous co-op Branch Plot 6,0,Return/credit-only accounts,-230.478,1.0,4,4,4.25,16,4
+CPK00709,Ferdous co-op Branch Plot 7,0,Return/credit-only accounts,-270.96,1.0,6,6,3.3333333333333335,16,2
+CPK00710,Ferdous co-op Branch Plot 8,0,Return/credit-only accounts,-117.043,1.0,3,3,2.6666666666666665,7,1
+CPK00711,Ferdous co-op Branch Plot 9,0,Return/credit-only accounts,-321.495,1.0,4,4,5.5,22,4
+CPK00713,Ferdous co-op Wholesale,0,Return/credit-only accounts,-165.817,1.0,4,4,3.5,8,1
+CPK00801,Al-Khaldiya co-op Warehouse,2,Regular mid-size customers,82551.615,0.0,23,23,9.391304347826088,25,4
+CPK00802,Al-Khaldiya co-op Plote 2 Main Market Branch,3,Key accounts,31593.119,0.07917226254506116,24,24,61.166666666666664,258,19
+CPK00804,Al-Khaldiya co-op Plot 4,0,Return/credit-only accounts,-2.722,1.0,1,1,1.0,1,1
+CPK00806,Al-Khaldiya co-op  WHOLE SALES,1,Occasional small buyers,887.23,0.0,1,1,3.0,3,3
+CPK00900,Al-Yarmouk co-op,0,Return/credit-only accounts,-14.046,1.0,2,2,2.0,4,3
+CPK00901,Al-Yarmouk co-op Warehouse,2,Regular mid-size customers,47459.755,0.0,20,20,9.8,29,8
+CPK00902,Al-Yarmouk co-op Plot 3 Main Market Brach,3,Key accounts,12515.177,0.08320639541485148,19,19,27.894736842105264,197,13
+CPK01000,Adailiya co-op,0,Return/credit-only accounts,-19.918,1.0,1,1,7.0,7,6
+CPK01001,Adailiya co-op Warehouse,3,Key accounts,95407.998,0.0,23,23,17.08695652173913,54,13
+CPK01002,Adailiya co-op Plot 4 Main Market Branch,3,Key accounts,21653.16,0.05950162163429986,24,24,46.333333333333336,215,16
+CPK01004,Adailiya co-op Plot 2,2,Regular mid-size customers,305.198,0.09323786321231209,11,11,3.7272727272727275,28,9
+CPK01005,Adailiya co-op Plot 3,0,Return/credit-only accounts,-19.096,1.0,9,9,2.2222222222222223,13,7
+CPK01006,Adailiya co-op  WHOLE SALES,2,Regular mid-size customers,3912.892,0.0046646978172226,7,7,3.7142857142857144,16,3
+CPK01102,Sabah Al-Salem co-op - Main Warehouse,3,Key accounts,323134.985,0.025955402720895374,20,20,15.3,50,5
+CPK01103,Sabah Al-Salem co-op Warehouse 1,2,Regular mid-size customers,43415.68,0.10276084523295818,11,11,6.818181818181818,37,5
+CPK01104,Sabah Al-Salem co-op - Main Market 1,3,Key accounts,41295.12,0.0591036148680655,24,24,29.625,235,18
+CPK01105,Sabah Al-Salem co-op - Main Market 2,3,Key accounts,27850.285,0.08515151723193926,22,22,25.818181818181817,210,17
+CPK01106,Sabah Al-Salem co-op - Main Market 3,3,Key accounts,71186.807,0.05166886057731991,24,24,40.041666666666664,250,18
+CPK01107,Sabah Al-Salem co-op - Main Market 4,3,Key accounts,5452.503,0.29234637824957543,19,19,15.473684210526315,193,16
+CPK01108,Sabah Al-Salem co-op - Branch 10,1,Occasional small buyers,321.576,0.03019994571609518,4,4,5.5,21,5
+CPK01109,Sabah Al-Salem co-op - Branch 11 - A,2,Regular mid-size customers,909.862,0.04472819970098607,7,7,7.0,40,11
+CPK01110,Sabah Al-Salem co-op - Branch 11 - B,2,Regular mid-size customers,821.827,0.04207482247844798,6,6,7.0,35,11
+CPK01111,Sabah Al-Salem co-op - Branch 12,2,Regular mid-size customers,926.006,0.06336696154569749,8,8,6.75,43,12
+CPK01112,Sabah Al-Salem co-op - Brance 13 - A,2,Regular mid-size customers,795.643,0.05929458000411448,8,8,5.5,37,10
+CPK01113,Sabah Al-Salem co-op - Branch 13 - B,2,Regular mid-size customers,865.587,0.07961708263155208,7,7,7.0,39,11
+CPK01114,Sabah Al-Salem co-op - Branch 4,1,Occasional small buyers,250.375,0.0,3,3,6.0,16,5
+CPK01115,Sabah Al-Salem co-op - Branch 5 - A,1,Occasional small buyers,297.392,0.009832026502855048,4,4,5.5,19,5
+CPK01116,Sabah Al-Salem co-op - Branch 5 - B,2,Regular mid-size customers,312.157,0.016874793316851173,5,5,4.8,21,5
+CPK01117,Sabah Al-Salem co-op - Branch 6,1,Occasional small buyers,237.323,0.057812096790201876,3,3,6.333333333333333,17,5
+CPK01118,Sabah Al-Salem co-op - Branch 7,2,Regular mid-size customers,953.14,0.04604341316166639,7,7,7.142857142857143,43,11
+CPK01119,Sabah Al-Salem co-op - Branch 8,2,Regular mid-size customers,367.298,0.1254372242421645,8,8,4.375,24,8
+CPK01120,Sabah Al-Salem co-op - Branch 9 - A,2,Regular mid-size customers,788.14,0.0821108631749596,9,9,5.333333333333333,39,11
+CPK01121,Sabah Al-Salem co-op - Branch 9 - B,2,Regular mid-size customers,779.749,0.061904177554487225,7,7,6.285714285714286,36,10
+CPK01122,Sabah Al-Salem co-op - Branch 9 - G,2,Regular mid-size customers,852.506,0.05911580685356193,6,6,7.833333333333333,39,12
+CPK01201,Al-Qadsiya co-op Warehouse,3,Key accounts,102908.887,0.007529691636111218,22,22,15.227272727272727,63,9
+CPK01202,Al-Qadsiya co-op Plot 5 Main Market Branch,3,Key accounts,6553.924,0.08457563289185548,24,24,20.333333333333332,163,18
+CPK01203,Al-Qadsiya co-op Plot 4,0,Return/credit-only accounts,-48.33,1.0,2,2,4.5,5,2
+CPK01204,Al-Qadsiya co-op Plot 8,0,Return/credit-only accounts,-102.312,1.0,6,6,3.3333333333333335,12,5
+CPK01301,Salmiya co-op Warehouse,2,Regular mid-size customers,19271.006,0.06515146642038792,13,13,11.307692307692308,53,4
+CPK01302,Salmiya co-op  Main market,3,Key accounts,2825.041,0.14280664395617668,20,20,10.0,109,15
+CPK01303,Salmiya co-op branch 203,1,Occasional small buyers,579.018,0.009954859448738116,2,2,13.5,27,3
+CPK01304,Salmiya co-op haroun alrachid,0,Return/credit-only accounts,-18.298,1.0,2,2,2.5,5,2
+CPK01305,Salmiya co-op  branch alsandebad,0,Return/credit-only accounts,-15.114,1.0,1,1,1.0,1,1
+CPK01306,Salmiya co-op bahren,0,Return/credit-only accounts,-0.646,1.0,1,1,1.0,1,1
+CPK01307,Salmiya co-op qanai,0,Return/credit-only accounts,-6.062,1.0,2,2,1.5,3,3
+CPK01308,Salmiya co-op branch 12,2,Regular mid-size customers,2256.692,0.12882993651596367,9,9,8.666666666666666,45,9
+CPK01310,Salmiya co-op  Aman,0,Return/credit-only accounts,-21.626,1.0,2,2,2.5,5,1
+CPK01311,Salmiya co-op branch Balagat,1,Occasional small buyers,133.538,0.03634854771784233,2,2,4.0,7,5
+CPK01312,Salmiya co-op branch Hamood Naser,3,Key accounts,3321.207,0.014538873884860451,9,9,12.555555555555555,50,9
+CPK01400,Mishirif co - op,0,Return/credit-only accounts,-22.365,1.0,2,2,2.5,5,4
+CPK01401,Mishirif co - op Warehouse,3,Key accounts,191991.818,0.0046946355695067134,24,24,24.416666666666668,87,11
+CPK01402,Mishirif co - op  Main Market,3,Key accounts,31425.376,0.016480337431621944,24,24,23.833333333333332,138,13
+CPK01406,Mishirif co - op DAHUA Mobark 6,3,Key accounts,12745.22,0.025826279199101618,17,17,12.882352941176471,109,10
+CPK01501,Mubarak Al-Kabeer & Qurain CO-OP Main Warehouse,3,Key accounts,186781.501,1.158559556051114e-05,24,24,13.416666666666666,47,5
+CPK01502,Mubarak Al-Kabeer & Qurain CO-OP Central Market (4),3,Key accounts,50821.873,0.01469500515501803,24,24,41.875,217,15
+CPK01503,Mubarak Al-Kabeer & Qurain CO-OP Central Market (3),3,Key accounts,43685.502,0.021673671038400004,24,24,37.083333333333336,212,14
+CPK01504,Mubarak Al-Kabeer & Qurain CO-OP Plot 1branch 33,0,Return/credit-only accounts,-36.003,1.0,4,4,3.25,8,5
+CPK01505,Mubarak Al-Kabeer & Qurain CO-OP Plot 1 Branch 23,0,Return/credit-only accounts,-39.113,1.0,5,5,3.0,8,3
+CPK01506,Mubarak Al-Kabeer & Qurain CO-OP Plot 1 Branch20,0,Return/credit-only accounts,-3.797,1.0,1,1,2.0,2,1
+CPK01507,Mubarak Al-Kabeer & Qurain CO-OP Plot 2 Branch 19,0,Return/credit-only accounts,-10.888,1.0,1,1,1.0,1,1
+CPK01508,Mubarak Al-Kabeer & Qurain CO-OP Plot 2 Branch 1,0,Return/credit-only accounts,-11.199,1.0,3,3,2.3333333333333335,5,2
+CPK01509,Mubarak Al-Kabeer & Qurain CO-OP Plot 2 Branch 2,0,Return/credit-only accounts,-6.43,1.0,4,4,2.25,5,3
+CPK01510,Mubarak Al-Kabeer & Qurain CO-OP Plot 2 Branch 3,0,Return/credit-only accounts,-17.333,1.0,3,3,3.0,5,2
+CPK01511,Mubarak Al-Kabeer & Qurain CO-OP Plot 2 Branch 4,0,Return/credit-only accounts,-30.125,1.0,4,4,3.75,13,5
+CPK01512,Mubarak Al-Kabeer & Qurain CO-OP Plot 4 Branch 21,0,Return/credit-only accounts,0.0,1.0,2,2,1.0,1,1
+CPK01513,Mubarak Al-Kabeer & Qurain CO-OP Plot 4 Branch 22,0,Return/credit-only accounts,-2.528,1.0,1,1,2.0,2,1
+CPK01514,Mubarak Al-Kabeer & Qurain CO-OP Plot 5 branch38,0,Return/credit-only accounts,-13.215,1.0,2,2,2.0,4,2
+CPK01515,Mubarak Al-Kabeer & Qurain CO-OP Plot 5 Branch 39,0,Return/credit-only accounts,-41.831,1.0,4,4,2.75,9,4
+CPK01516,Mubarak Al-Kabeer & Qurain CO-OP Plot 6 Branch 36,0,Return/credit-only accounts,-6.695,1.0,3,3,2.0,4,2
+CPK01517,Mubarak Al-Kabeer & Qurain CO-OP Plot 6 Branch 35,0,Return/credit-only accounts,-7.848,1.0,3,3,2.6666666666666665,4,2
+CPK01518,Mubarak Al-Kabeer & Qurain CO-OP Plot 7 branch 47,0,Return/credit-only accounts,-18.006,1.0,3,3,2.3333333333333335,6,2
+CPK01519,Mubarak Al-Kabeer & Qurain CO-OP Plot 8 Branch 41,0,Return/credit-only accounts,-64.818,1.0,5,5,3.6,12,3
+CPK01520,Mubarak Al-Kabeer & Qurain CO-OP Central Market 5,3,Key accounts,19633.762,0.021953363237992306,24,24,24.375,201,15
+CPK01521,Mubarak Al-Kabeer & Qurain CO-OP Branch 40,0,Return/credit-only accounts,-62.798,1.0,7,7,2.4285714285714284,9,4
+CPK01522,Mubark al Kaber & Qouren Co-op -Branch 13,0,Return/credit-only accounts,-87.021,1.0,6,6,3.5,15,3
+CPK01523,Mubark al Kaber & Qouren Co-op -Branch 29,0,Return/credit-only accounts,-34.575,1.0,3,3,2.3333333333333335,5,2
+CPK01524,Mubark al Kaber & Qouren Co-op -Branch 32,0,Return/credit-only accounts,-26.371,1.0,3,3,2.3333333333333335,5,2
+CPK01526,Mubark al Kaber & Qouren Co-op -Branch 15,0,Return/credit-only accounts,-34.021,1.0,3,3,2.6666666666666665,7,3
+CPK01527,Mubark al Kaber & Qouren Co-op -Branch 14,0,Return/credit-only accounts,0.0,1.0,1,1,1.0,1,1
+CPK01528,Mubarak Al-Kabeer & Qurain CO-OP Plot 5 branch 31,0,Return/credit-only accounts,-11.646,1.0,2,2,1.0,2,2
+CPK01601,Saad Al-Abdulla co-op Warehouse 1 Area 2,3,Key accounts,180583.96,0.019151305303210058,23,23,13.391304347826088,57,5
+CPK01602,Saad Al-Abdulla co-op Warehouse  2 Area 10,3,Key accounts,165011.02,0.0,20,20,12.15,61,6
+CPK01603,Saad Al-Abdulla co-op  Market 1 Area 2,3,Key accounts,94913.96,0.017967039026592347,23,23,52.47826086956522,268,18
+CPK01604,Saad Al-Abdulla co-op  Market 2  Area 5,3,Key accounts,38657.711,0.016562015223941403,24,24,32.458333333333336,226,18
+CPK01605,Saad Al-Abdulla co-op Market 3 Area 8,3,Key accounts,25251.016,0.07985307685114998,24,24,28.041666666666668,218,18
+CPK01606,Saad Al-Abdulla co-op Market 4 Area 10,3,Key accounts,58711.931,0.0652007184168285,23,23,41.04347826086956,252,18
+CPK01607,Saad Al-Abdulla co-op BRANCH 11 Area 11 B,0,Return/credit-only accounts,-90.76,1.0,1,1,7.0,7,1
+CPK01608,Saad Al-Abdulla co-op BRANCH 1 Area 1,0,Return/credit-only accounts,-454.821,1.0,2,2,8.5,17,1
+CPK01609,Saad Al-Abdulla co-op BRANCH أ Area 10,0,Return/credit-only accounts,-130.631,1.0,3,3,3.6666666666666665,11,2
+CPK01610,Saad Al-Abdulla co-op BRANCH 1 Area 11,0,Return/credit-only accounts,-156.843,1.0,2,2,7.5,14,3
+CPK01611,Saad Al-Abdulla co-op BRANCH B Area 10,0,Return/credit-only accounts,-81.446,1.0,1,1,7.0,7,2
+CPK01612,Saad Al-Abdulla co-op  Area 2,0,Return/credit-only accounts,-145.212,1.0,2,2,5.5,10,1
+CPK01613,Saad Al-Abdulla co-op  Area 3,1,Occasional small buyers,669.358,0.1961450008106307,5,5,4.6,22,3
+CPK01614,Saad Al-Abdulla co-op  Area 4,2,Regular mid-size customers,210.552,0.5062159214830971,6,6,4.333333333333333,25,7
+CPK01615,Saad Al-Abdulla co-op  Area 5,0,Return/credit-only accounts,-576.522,1.0,6,6,5.0,25,4
+CPK01616,Saad Al-Abdulla co-op  Area 6,0,Return/credit-only accounts,-104.903,1.0,3,3,3.3333333333333335,9,1
+CPK01617,Saad Al-Abdulla co-op  Area 7,0,Return/credit-only accounts,-99.086,1.0,3,3,3.3333333333333335,10,2
+CPK01618,Saad Al-Abdulla co-op  BRANCH A  Area 8,0,Return/credit-only accounts,-49.643,1.0,1,1,3.0,3,1
+CPK01619,Saad Al-Abdulla co-op  BRANCH B  Area 8,0,Return/credit-only accounts,-163.067,1.0,5,5,4.8,20,3
+CPK01620,Saad Al-Abdulla co-op  BRANCH G  Area 8,0,Return/credit-only accounts,-117.264,1.0,1,1,9.0,9,1
+CPK01621,Saad Al-Abdulla co-op  BRANCH A Area 9,0,Return/credit-only accounts,-114.186,1.0,2,2,5.0,8,2
+CPK01622,Saad Al-Abdulla co-op  BRANCH B Area 9,0,Return/credit-only accounts,-276.244,1.0,6,6,3.6666666666666665,19,2
+CPK01623,Saad Al-Abdulla co-op  BRANCH G Area 9,0,Return/credit-only accounts,-222.728,1.0,4,4,3.5,12,3
+CPK01701,AL-Mangaf CO-OP Warehouse,3,Key accounts,78312.265,0.03148581806534036,21,21,23.666666666666668,105,5
+CPK01702,AL-Mangaf CO-OP  plot 4 Main Market Branch,3,Key accounts,10686.147,0.1722425913981185,24,24,14.083333333333334,169,17
+CPK01703,AL-Mangaf CO-OP  Plot  1 NEW,0,Return/credit-only accounts,-1.252,1.0,4,4,1.0,3,2
+CPK01704,AL-Mangaf CO-OP  Plot 4 Branch 4,0,Return/credit-only accounts,-119.961,1.0,8,8,2.625,16,4
+CPK01705,AL-Mangaf CO-OP  Plot 1 Branch B,0,Return/credit-only accounts,-35.84,1.0,6,6,1.6666666666666667,7,2
+CPK01706,AL-Mangaf CO-OP  Plot 1 BRANCH 60,0,Return/credit-only accounts,-11.533,1.0,4,4,1.5,3,2
+CPK01707,AL-Mangaf CO-OP  Plot 1 OLD,0,Return/credit-only accounts,-13.323,1.0,5,5,1.6,6,4
+CPK01708,AL-Mangaf CO-OP  Plot 1 Branch A,0,Return/credit-only accounts,-4.71,1.0,4,4,1.0,3,2
+CPK01800,AL NAEEM CO-OP,0,Return/credit-only accounts,-18.71,1.0,1,1,12.0,12,6
+CPK01801,AL NAEEM CO-OP Warehouse Naiim,3,Key accounts,54430.943,0.019058588292433697,12,12,22.833333333333332,65,7
+CPK01802,AL NAEEM CO-OP Warehouse Qaser,3,Key accounts,96139.325,0.0037166583029332994,14,14,26.0,63,5
+CPK01803,AL NAEEM CO-OP Warehouse Taymaa,3,Key accounts,59775.14,0.022043760964659334,12,12,23.166666666666668,63,5
+CPK01804,AL NAEEM CO-OP MARKET NAIIM,3,Key accounts,10616.293,0.03902060653723131,23,23,22.91304347826087,180,18
+CPK01805,AL NAEEM CO-OP MARKET Qaser,3,Key accounts,23758.33,0.007945636276199165,22,22,21.90909090909091,146,18
+CPK01806,AL NAEEM CO-OP Maket Taymaa,3,Key accounts,7499.165,0.02042638403038845,22,22,16.954545454545453,132,17
+CPK01808,AL NAEEM CO-OP NAIIM  BRANCH 2,0,Return/credit-only accounts,-12.804,1.0,1,1,1.0,1,1
+CPK01809,AL NAEEM CO-OP NAIIM  BRANCH 3,0,Return/credit-only accounts,-3.72,1.0,1,1,1.0,1,1
+CPK01810,AL NAEEM CO-OP BRANCH QASAR 3,0,Return/credit-only accounts,-46.876,1.0,4,4,2.0,7,2
+CPK01811,AL NAEEM CO-OP BRANCH QASAR 4,0,Return/credit-only accounts,-23.633,1.0,4,4,1.75,6,3
+CPK01812,AL NAEEM CO-OP BRANCH QASAR 5,0,Return/credit-only accounts,-27.377,1.0,2,2,1.5,3,1
+CPK01814,AL NAEEM CO-OP TAYMAA  BRANCH 2,0,Return/credit-only accounts,-13.455,1.0,2,2,1.5,3,2
+CPK01815,AL NAEEM CO-OP TAYMAA  BRANCH 3,0,Return/credit-only accounts,-27.386,1.0,4,4,1.5,5,2
+CPK01816,AL NAEEM CO-OP TAYMAA  BRANCH 4,0,Return/credit-only accounts,-14.533,1.0,2,2,1.5,3,1
+CPK01817,AL NAEEM CO-OP TAYMAA  BRANCH 5,0,Return/credit-only accounts,-2.659,1.0,1,1,1.0,1,1
+CPK01901,Rumaithiya co-op Main Market Branch,3,Key accounts,27605.847,0.08923074212665702,19,19,27.263157894736842,183,17
+CPK01902,Rumaithiya co-op Warehouse,1,Occasional small buyers,2455.128,0.0,2,2,2.5,4,3
+CPK01903,Rumaithiya co-op  Branch 1,0,Return/credit-only accounts,-12.413,1.0,1,1,4.0,4,1
+CPK01904,Rumaithiya co-op Branch 12,0,Return/credit-only accounts,-16.18,1.0,3,3,1.0,3,2
+CPK01905,Rumaithiya co-op Branch 2,0,Return/credit-only accounts,-28.655,1.0,2,2,4.5,9,1
+CPK01906,Rumaithiya co-op Branch 24 - Al-Bayda,0,Return/credit-only accounts,-5.361,1.0,1,1,2.0,2,2
+CPK01907,Rumaithiya co-op  Branch 3,0,Return/credit-only accounts,-17.713,1.0,3,3,2.3333333333333335,6,3
+CPK01908,Rumaithiya co-op Branch 5,0,Return/credit-only accounts,-13.304,1.0,2,2,1.5,3,1
+CPK01909,Rumaithiya co-op Branch 10,0,Return/credit-only accounts,-58.784,1.0,4,4,2.5,8,2
+CPK01910,Rumaithiya co-op Branch 6,0,Return/credit-only accounts,-35.34,1.0,3,3,2.0,5,3
+CPK01912,Rumaithiya co-op Branch 4,0,Return/credit-only accounts,-43.967,1.0,3,3,3.3333333333333335,9,2
+CPK01913,Rumaithiya co-op  Branch 8,0,Return/credit-only accounts,-20.885,1.0,1,1,2.0,2,2
+CPK01914,Rumaithiya co-op Branch 11,0,Return/credit-only accounts,-52.638,1.0,5,5,2.6,12,3
+CPK01915,Rumaithiya co-op New Market Dahya block 11,3,Key accounts,53277.775,0.04775032700990267,23,23,40.78260869565217,203,17
+CPK01916,Rumaithiya co-op New Store Market Dahya block 11,3,Key accounts,103194.167,0.027833915744291587,18,18,12.777777777777779,56,11
+CPK02001,Al-Surra co-op Warehouse,2,Regular mid-size customers,51552.1,0.0,24,24,11.0,23,4
+CPK02002,Al-Surra co-op Main Market Branch,3,Key accounts,43023.629,0.03790816299833193,24,24,43.708333333333336,209,18
+CPK02003,Al-Surra co-op Plot 3,0,Return/credit-only accounts,-1.253,1.0,1,1,1.0,1,1
+CPK02004,Al-Surra co-op Plot 6,0,Return/credit-only accounts,-26.296,1.0,2,2,2.0,4,2
+CPK02005,Al-Surra co-op Plot 2,0,Return/credit-only accounts,-31.53,1.0,3,3,1.3333333333333333,3,2
+CPK02101,Rehaab co-op Warehouse,3,Key accounts,76473.87,0.0,22,22,14.636363636363637,111,5
+CPK02102,Rehaab co-op Main Market Branch,3,Key accounts,2965.322,0.6946423532949302,23,23,14.652173913043478,176,14
+CPK02103,Rehaab co-op Branch 1,0,Return/credit-only accounts,-148.535,1.0,4,4,3.25,11,2
+CPK02104,Rehaab co-op Branch 3,0,Return/credit-only accounts,-91.568,1.0,1,1,7.0,7,2
+CPK02105,Rehaab co-op Branch 4,0,Return/credit-only accounts,-115.686,1.0,3,3,3.3333333333333335,9,1
+CPK02106,Rehaab co-op Branch 5,0,Return/credit-only accounts,-53.182,1.0,1,1,4.0,4,1
+CPK02107,Rehaab co-op Branch 6,0,Return/credit-only accounts,-13.188,1.0,5,5,1.2,4,2
+CPK02201,Salwa co-op Warehouse,3,Key accounts,115674.19,0.03605339705744854,24,24,15.833333333333334,72,7
+CPK02202,Salwa co-op - Main Market,3,Key accounts,28337.198,0.10664633208640271,24,24,26.791666666666668,220,17
+CPK02203,Salwa co-op 2,0,Return/credit-only accounts,-15.905,1.0,7,7,1.4285714285714286,8,4
+CPK02204,Salwa co-op 4,0,Return/credit-only accounts,-38.37,1.0,9,9,1.4444444444444444,9,4
+CPK02205,Salwa co-op 6,2,Regular mid-size customers,129.377,0.041971194786922884,7,7,2.0,12,4
+CPK02206,Salwa co-op 10,0,Return/credit-only accounts,-14.725,1.0,7,7,1.2857142857142858,7,3
+CPK02207,Salwa co-opBranch 8,0,Return/credit-only accounts,-57.023,1.0,6,6,2.3333333333333335,12,5
+CPK02208,Salwa co-op 12,0,Return/credit-only accounts,-49.321,1.0,8,8,2.0,12,5
+CPK02301,Al-Shaab co-op Warehouse,2,Regular mid-size customers,37609.605,0.0727269768646526,15,15,10.133333333333333,43,6
+CPK02304,Al-Shaab co-op Main market,3,Key accounts,3263.534,0.3693676041320049,21,21,22.142857142857142,193,18
+CPK02401,Sulaibikhat co-op Main Market branch,3,Key accounts,13347.058,0.22025477992784334,24,24,27.875,210,16
+CPK02402,Sulaibikhat co-op AL-Doha,3,Key accounts,15198.254,0.10300555987972285,23,23,26.956521739130434,209,17
+CPK02403,Sulaibikhat co-op Warehouse,3,Key accounts,158100.575,0.0,15,15,23.4,56,5
+CPK02404,Sulaibikhat co-op bakala No. 1,0,Return/credit-only accounts,-51.3,1.0,6,6,2.0,9,3
+CPK02405,Sulaibikhat co-op bakala No. 2,0,Return/credit-only accounts,-50.908,1.0,6,6,2.3333333333333335,11,4
+CPK02406,Sulaibikhat co-op bakala No. 3,0,Return/credit-only accounts,-47.59,1.0,5,5,3.6,12,1
+CPK02407,Sulaibikhat co-op bakala No. 4,0,Return/credit-only accounts,-42.065,1.0,2,2,5.0,10,1
+CPK02408,Sulaibikhat co-op bakala No. 5,0,Return/credit-only accounts,-55.866,1.0,5,5,2.4,10,3
+CPK02409,Sulaibikhat co-op bakala No. 6,0,Return/credit-only accounts,-68.85,1.0,5,5,2.4,10,3
+CPK02410,Sulaibikhat co-op bakala No. 7,0,Return/credit-only accounts,-27.815,1.0,3,3,2.6666666666666665,7,3
+CPK02414,Sulaibikhat co-op Branch 3 North West,0,Return/credit-only accounts,-3.72,1.0,1,1,1.0,1,1
+CPK02502,SHARQ COOP  central Market,3,Key accounts,9234.188,0.05620620197062259,19,19,18.789473684210527,133,15
+CPK02601,Qurtoba co-op Warehouse,3,Key accounts,64989.382,0.00125056175387663,22,22,12.909090909090908,45,6
+CPK02602,Qurtoba co-op Main Market Branch,3,Key accounts,10784.738,0.06308855387832121,24,24,30.791666666666668,194,17
+CPK02603,Qurtoba co-op Branch 4,0,Return/credit-only accounts,-3.912,1.0,3,3,1.0,3,2
+CPK02702,Jabriya co-op Warehouse,3,Key accounts,70898.52,0.05747890151060437,22,22,33.5,208,13
+CPK02703,Jabriya co-op Branch 7,3,Key accounts,27431.022,0.05525501791401191,18,18,30.0,182,15
+CPK02704,Jabriya co-op Plot 2 New Main Market Branch,3,Key accounts,475.949,0.7389929312150741,24,24,12.791666666666666,168,17
+CPK02705,Jabriya co-op Branch   9 - Block 9,3,Key accounts,3924.969,0.06598349264488912,16,16,9.3125,58,9
+CPK02706,Jabriya co-op Branch  12 - Block 12,0,Return/credit-only accounts,-9.176,1.0,1,1,1.0,1,1
+CPK02707,Jabriya co-op Branch   5 - Block 5,2,Regular mid-size customers,425.341,0.2567217125382263,6,6,6.166666666666667,27,3
+CPK02801,Bayan co-op Warehouse,3,Key accounts,122857.864,0.030856446953049545,24,24,12.791666666666666,100,13
+CPK02802,Bayan co-op - Main Market 1,3,Key accounts,8252.222,0.1044341471853053,10,10,29.8,159,15
+CPK02803,Bayan co-op - Main Market 2,3,Key accounts,30100.342,0.056393367016050036,22,22,24.181818181818183,150,10
+CPK02900,Al-Zahraa co-op,0,Return/credit-only accounts,-11.366,1.0,1,1,2.0,2,2
+CPK02901,Al-Zahraa co-op Warehouse,3,Key accounts,87805.372,0.0,23,23,16.565217391304348,47,5
+CPK02902,Al-Zahraa co-op - Main Market,3,Key accounts,16767.062,0.04518098926901749,24,24,28.5,158,14
+CPK02903,Al-Zahraa co-op  branch 1,0,Return/credit-only accounts,-13.32,1.0,1,1,1.0,1,1
+CPK02904,Al-Zahraa co-op - Branch 3,0,Return/credit-only accounts,-26.667,1.0,4,4,1.0,4,2
+CPK02905,Al-Zahraa co-op - Branch 8,0,Return/credit-only accounts,-2.663,1.0,1,1,1.0,1,1
+CPK03001,Al-Shamiya co-op Warehouse,2,Regular mid-size customers,49835.275,0.0,21,21,7.285714285714286,25,3
+CPK03002,Al-Shamiya co-op - Main Market,3,Key accounts,68972.58,0.031895689279925206,24,24,57.416666666666664,243,18
+CPK03003,Al-Shamiya co-op - Shuwaikh Souk (B),3,Key accounts,1.965,0.9946542831026378,15,15,8.266666666666667,89,13
+CPK03004,Al-Shamiya co-op - Al-Sabah Hospital Souk,0,Return/credit-only accounts,-35.796,1.0,3,3,2.0,6,2
+CPK03005,Al-Shamiya co-op - Souk Block 8,2,Regular mid-size customers,379.077,0.14813583012919188,11,11,6.545454545454546,38,10
+CPK03006,Al-Shamiya co-op - Souk Block 9,0,Return/credit-only accounts,-10.221,1.0,3,3,1.3333333333333333,4,3
+CPK03101,KIFAN CO-OP SOCIETY - Main Market 1,3,Key accounts,28053.761,0.04248741457863046,24,24,34.875,205,17
+CPK03102,KIFAN CO-OP SOCIETY - Warehouse,3,Key accounts,102272.253,0.00336758251565783,24,24,11.083333333333334,73,12
+CPK03103,KIFAN CO-OP SOCIETY - Branch 3,0,Return/credit-only accounts,-130.776,1.0,4,4,3.25,9,5
+CPK03104,KIFAN CO-OP SOCIETY - Branch 4,0,Return/credit-only accounts,-13.787,1.0,1,1,2.0,2,2
+CPK03107,KIFAN CO-OP SOCIETY - 6,0,Return/credit-only accounts,-23.259,1.0,1,1,3.0,3,1
+CPK03108,KIFAN CO-OP SOCIETY - Branch 1,0,Return/credit-only accounts,-20.243,1.0,1,1,5.0,5,3
+CPK03109,KIFAN CO-OP SOCIETY - wholesale,2,Regular mid-size customers,6870.822,0.048563565174945734,15,15,3.6666666666666665,29,10
+CPK03201,Al-Faiha co-op Warehouse,2,Regular mid-size customers,99645.75,0.0,22,22,14.045454545454545,38,4
+CPK03202,Al-Faiha co-op - Main Market,3,Key accounts,29342.985,0.034721172506958,24,24,62.25,244,18
+CPK03302,Abdulla Al-Salem co-op Warehouse (Mansouriya),2,Regular mid-size customers,30105.87,0.0007935670290324058,19,19,7.157894736842105,29,7
+CPK03303,Abdulla Al-Salem co-op - Main Market,3,Key accounts,7653.232,0.21913030915094805,22,22,17.454545454545453,153,18
+CPK03304,Abdulla Al-Salem co-op - Al-Mansorya Souk,3,Key accounts,8498.293,0.0966477091114575,22,22,16.636363636363637,146,20
+CPK03305,Abdulla Al-Salem co-op - Bakala 1 -Dahya,0,Return/credit-only accounts,-44.128,1.0,2,2,7.0,12,3
+CPK03306,Abdulla Al-Salem co-op - Bakala 1 -Mansorya,0,Return/credit-only accounts,-3.759,1.0,1,1,1.0,1,1
+CPK03308,Abdulla Al-Salem co-op - Bakala 3 -Dahya,0,Return/credit-only accounts,-3.759,1.0,1,1,1.0,1,1
+CPK03401,Nuzha co-op - Main Market,3,Key accounts,4416.372,0.1866601398694125,18,18,20.833333333333332,192,17
+CPK03402,Nuzha co-op - Warehouse - Block 2,2,Regular mid-size customers,33207.085,0.0,19,19,9.421052631578947,30,6
+CPK03403,Nuzha co-op - Branch 3,0,Return/credit-only accounts,-14.15,1.0,3,3,1.0,2,2
+CPK03404,Nuzha co-op - Branch 2,0,Return/credit-only accounts,-15.174,1.0,2,2,2.0,3,2
+CPK03501,Deaiya co-op - Main Market,3,Key accounts,21109.477,0.07461939437138973,23,23,39.130434782608695,222,16
+CPK03502,Deaiya co-op - Warehouse,2,Regular mid-size customers,38402.835,0.00997377784291532,19,19,7.894736842105263,35,5
+CPK03505,Deaiya co-op - Branch 4,0,Return/credit-only accounts,-3.201,1.0,1,1,1.0,1,1
+CPK03601,Khetan co-op - Main Market,3,Key accounts,4485.699,0.3593883819301127,22,22,19.681818181818183,197,17
+CPK03602,Khetan co-op - Warehouse,3,Key accounts,45516.935,0.06986571712470657,19,19,18.36842105263158,93,5
+CPK03603,Khetan co-op - Branch 11,0,Return/credit-only accounts,-75.747,1.0,5,5,3.2,12,2
+CPK03604,Khetan co-op - Branch 2,2,Regular mid-size customers,2176.104,0.014284937761591565,8,8,6.25,35,4
+CPK03605,Khetan co-op - Branch 3,1,Occasional small buyers,700.99,0.033495844386474814,5,5,3.8,17,3
+CPK03606,Khetan co-op - Branch 4,1,Occasional small buyers,495.828,0.12291265708139928,4,4,5.75,21,3
+CPK03607,Khetan co-op - Branch 8,2,Regular mid-size customers,5017.486,0.0030032190120414894,10,10,6.8,42,5
+CPK03608,Khetan co-op - Branch 9,0,Return/credit-only accounts,-3.578,1.0,1,1,4.0,4,1
+CPK03701,Rawda co-op - Main Market,3,Key accounts,75854.148,0.03566004081204248,21,21,65.52380952380952,251,18
+CPK03702,Rawda co-op - Hawally 1,3,Key accounts,9664.592,0.07985719999531578,23,23,23.91304347826087,184,16
+CPK03703,Rawda co-op - Hawally 2,3,Key accounts,4320.847,0.12323979743504572,16,16,20.25,182,16
+CPK03704,Rawda co-op - Hawally 4,3,Key accounts,4277.724,0.14803566531295578,22,22,12.863636363636363,155,16
+CPK03705,Rawda co-op - Hawally 5,3,Key accounts,1496.536,0.2115070311964889,19,19,10.263157894736842,131,11
+CPK03706,Rawda co-op - Hawally 3,3,Key accounts,2238.49,0.3911153858498772,21,21,17.333333333333332,189,18
+CPK03707,Rawda co-op -  Hawally 6,3,Key accounts,4189.864,0.21754197117846488,15,15,27.8,184,17
+CPK03708,Rawda co-op - Warehouse,2,Regular mid-size customers,92506.45,0.052731866494477274,23,23,11.869565217391305,39,5
+CPK03709,Rawda co-op - Rawda Branch 1,2,Regular mid-size customers,1537.462,0.011100391067201811,11,11,6.818181818181818,41,11
+CPK03710,Rawda co-op - Rawda Branch 3,3,Key accounts,14044.105,0.040668087301556945,22,22,21.863636363636363,189,15
+CPK03711,Rawda co-op - Rawda Branch 4,3,Key accounts,6681.409,0.07555201289305313,22,22,14.954545454545455,165,17
+CPK03712,Rawda co-op - Rawda Branch 5,3,Key accounts,6105.91,0.12038854448377095,23,23,16.52173913043478,179,13
+CPK03713,Rawda co-op - Hawally 7,3,Key accounts,3077.479,0.36349889989522227,21,21,19.285714285714285,199,15
+CPK03801,Farwaniya co-op Warehouse,2,Regular mid-size customers,15012.075,0.08595994732057671,14,14,12.642857142857142,58,4
+CPK03802,Farwaniya co-op - Main Market,3,Key accounts,5037.122,0.22031032352545554,20,20,22.05,200,16
+CPK03803,Farwaniya co-op - Branch 2 - Block 2,0,Return/credit-only accounts,-30.377,1.0,2,2,3.5,6,1
+CPK03804,Farwaniya co-op - Branch 3 - Block 3,0,Return/credit-only accounts,-39.802,1.0,2,2,5.0,6,1
+CPK03805,Farwaniya co-op - Branch 4 - Block 4,0,Return/credit-only accounts,-94.752,1.0,5,5,4.6,12,1
+CPK03806,Farwaniya co-op - Branch 5 - Block 5,0,Return/credit-only accounts,-73.256,1.0,3,3,6.0,8,1
+CPK03807,Farwaniya co-op - Branch 1 - Block 1,0,Return/credit-only accounts,-109.698,1.0,7,7,3.0,13,3
+CPK03900,Omariya co-op,0,Return/credit-only accounts,-47.347,1.0,1,1,10.0,10,3
+CPK03901,Omariya co-op Warehouse,3,Key accounts,57341.495,0.025848406325126767,19,19,15.421052631578947,101,4
+CPK03902,Omariya co-op - Main Market,3,Key accounts,6524.071,0.17384498162508902,24,24,18.916666666666668,183,17
+CPK03903,Omariya co-op - Branch 1,0,Return/credit-only accounts,-177.917,1.0,6,6,4.166666666666667,22,1
+CPK03904,Omariya co-op - Branch 2,0,Return/credit-only accounts,-104.947,1.0,4,4,4.25,16,2
+CPK03905,Omariya co-op - Branch 4,0,Return/credit-only accounts,-70.418,1.0,3,3,4.666666666666667,13,3
+CPK03906,Omariya co-op - Branch 3,0,Return/credit-only accounts,-255.552,1.0,2,2,11.0,16,1
+CPK03907,Omariya co-op - Branch 5,0,Return/credit-only accounts,-28.904,1.0,2,2,2.0,4,2
+CPK04000,Al-Adan & Qusor co-op,0,Return/credit-only accounts,-16.114,1.0,1,1,2.0,2,2
+CPK04001,Al-Adan & Qusor co-op Main Warehouse,2,Regular mid-size customers,102504.509,0.060196109648927174,14,14,11.214285714285714,49,5
+CPK04002,Al-Adan & Qusor co-op Warehouse 2,2,Regular mid-size customers,87729.355,0.0,15,15,10.0,47,5
+CPK04003,Al-Adan & Qusor co-op - Main Market 1,3,Key accounts,8989.965,0.13766117837188263,23,23,17.956521739130434,167,10
+CPK04004,Al-Adan & Qusor co-op - Main Market 2,3,Key accounts,9711.532,0.09309816499479712,24,24,19.666666666666668,162,10
+CPK04005,Al-Adan & Qusor co-op - Main Market 3,3,Key accounts,6756.505,0.13104140556022484,21,21,15.714285714285714,150,11
+CPK04006,Al-Adan & Qusor co-op - Brach 4 - Block 8 - Adan,0,Return/credit-only accounts,-39.677,1.0,8,8,1.125,5,2
+CPK04008,Al-Adan & Qusor co-op - Brach 6 - Block 8 - Adan,0,Return/credit-only accounts,-48.831,1.0,4,4,3.75,11,3
+CPK04009,Al-Adan & Qusor co-op - Brach 11 - Block 7 - Adan,0,Return/credit-only accounts,-78.826,1.0,7,7,2.5714285714285716,11,3
+CPK04010,Al-Adan & Qusor co-op - Brach 18 - Block 7 Al-Qusoor,0,Return/credit-only accounts,-30.598,1.0,8,8,2.375,11,2
+CPK04011,Al-Adan & Qusor co-op - Brach 1 - Block 2 - Adan,0,Return/credit-only accounts,-78.361,1.0,6,6,2.8333333333333335,14,1
+CPK04012,Al-Adan & Qusor co-op - Brach 2 - Block 2 - Adan,0,Return/credit-only accounts,-48.068,1.0,4,4,3.0,11,4
+CPK04013,Al-Adan & Qusor co-op - Brach 3 - Block 2 - Adan,0,Return/credit-only accounts,-37.664,1.0,4,4,2.5,10,2
+CPK04014,Al-Adan & Qusor co-op - Brach 12 - Block 6 - Adan,0,Return/credit-only accounts,-64.718,1.0,4,4,2.0,7,2
+CPK04015,Al-Adan & Qusor co-op - Brach 13- Block 6 - Adan,0,Return/credit-only accounts,-57.111,1.0,7,7,1.8571428571428572,10,2
+CPK04016,Al-Adan & Qusor co-op - Brach 14 - Block 6 - Adan,0,Return/credit-only accounts,-5.727,1.0,2,2,1.0,2,2
+CPK04017,Al-Adan & Qusor co-op - Branch  7 - Block 4 - Adan,0,Return/credit-only accounts,-7.019,1.0,2,2,1.5,3,2
+CPK04019,Al-Adan & Qusor co-op - Branch  8 - Block 3 - Adan,0,Return/credit-only accounts,-12.841,1.0,1,1,3.0,3,1
+CPK04020,Al-Adan & Qusor co-op - Branch  15 - Block 3 Al-Qsoor,0,Return/credit-only accounts,-15.845,1.0,2,2,1.5,2,2
+CPK04021,Al-Adan & Qusor co-op - Branch 16 - block 7 Al-Qsoor,0,Return/credit-only accounts,-42.476,1.0,4,4,2.0,5,3
+CPK04022,Al-Adan & Qusor co-op - Branch 17 - block 7 Al-Qsoor,0,Return/credit-only accounts,-23.633,1.0,3,3,2.0,4,2
+CPK04023,Al-Adan & Qusor co-op - Branch  19 - Block 6 Al-Qsoor,0,Return/credit-only accounts,-29.947,1.0,3,3,2.0,5,1
+CPK04024,Al-Adan & Qusor co-op - Branch  20 - Block 1 Al-Qsoor,0,Return/credit-only accounts,-58.299,1.0,6,6,2.8333333333333335,10,4
+CPK04025,Al-Adan & Qusor co-op - Branch  21 - Block 1 Al-Qsoor,0,Return/credit-only accounts,-7.725,1.0,2,2,1.5,3,2
+CPK04026,Al-Adan & Qusor co-op - Branch  22 - Block 2 Al-Qsoor,0,Return/credit-only accounts,-56.727,1.0,5,5,1.6,6,3
+CPK04027,Al-Adan & Qusor co-op - Branch  10 - Block 8 - Adan,0,Return/credit-only accounts,-54.106,1.0,9,9,1.6666666666666667,10,2
+CPK04028,Al-Adan & Qusor co-op - Branch 9,0,Return/credit-only accounts,-86.768,1.0,8,8,2.5,13,4
+CPK04029,Al-Adan & Qusor co-op Warehouse 1,1,Occasional small buyers,5186.875,0.0,3,3,4.333333333333333,10,4
+CPK04101,Riqqa co- op Warehouse,3,Key accounts,170615.959,0.0183763358678622,24,24,25.666666666666668,118,8
+CPK04102,Riqqa co- op - Main Market,3,Key accounts,24511.447,0.10708673005575917,24,24,29.458333333333332,195,17
+CPK04103,Riqqa co- op - Branch 3 BLOCK 3,0,Return/credit-only accounts,-168.403,1.0,10,10,2.8,21,3
+CPK04104,Riqqa co- op - Branch 4,0,Return/credit-only accounts,-115.311,1.0,11,11,1.6363636363636365,12,3
+CPK04105,Riqqa co- op - Branch 6,0,Return/credit-only accounts,-286.923,1.0,9,9,2.3333333333333335,15,3
+CPK04106,Riqqa co- op - Branch 7,0,Return/credit-only accounts,-119.273,1.0,11,11,1.6363636363636365,12,4
+CPK04107,Riqqa co- op - Branch 1 - BLOCK 1,0,Return/credit-only accounts,-56.724,1.0,8,8,1.25,6,2
+CPK04108,Riqqa co- op - Branch 2 - Southern,0,Return/credit-only accounts,-43.743,1.0,10,10,1.3,9,4
+CPK04109,Riqqa co- op - Branch 2 - Northern,0,Return/credit-only accounts,-120.435,1.0,7,7,1.8571428571428572,9,2
+CPK04201,Dahiya Al-Daher co-op Warehouse,3,Key accounts,115992.76,0.050344362942985416,24,24,21.041666666666668,119,6
+CPK04202,Dahiya Al-Daher co-op - Main Market,3,Key accounts,47864.123,0.027640601905660256,24,24,26.458333333333332,197,17
+CPK04203,Dahiya Al-Daher co-op - Branch 1,0,Return/credit-only accounts,-95.514,1.0,6,6,2.0,10,2
+CPK04204,Dahiya Al-Daher co-op - Branch 2,0,Return/credit-only accounts,0.0,1.0,5,5,1.2,4,2
+CPK04205,Dahiya Al-Daher co-op - Branch 3,0,Return/credit-only accounts,0.0,1.0,6,6,1.1666666666666667,5,2
+CPK04206,Dahiya Al-Daher co-op - Branch 4,0,Return/credit-only accounts,-76.535,1.0,7,7,1.7142857142857142,10,2
+CPK04207,Dahiya Al-Daher co-op - Branch 5,0,Return/credit-only accounts,-3.62,1.0,6,6,1.1666666666666667,5,2
+CPK04208,Dahiya Al-Daher co-op - Branch 6,0,Return/credit-only accounts,-211.009,1.0,6,6,3.0,15,2
+CPK04301,Jaber Al-Ali co-op Warehouse,3,Key accounts,222545.7,0.029458900998730293,21,21,22.0,95,6
+CPK04302,Jaber Al-Ali co-op - Main Market,3,Key accounts,18836.552,0.07174561410684548,23,23,30.608695652173914,200,17
+CPK04303,Jaber Al-Ali co-op - Branch 1 - Block 1,0,Return/credit-only accounts,-163.471,1.0,8,8,2.125,15,3
+CPK04304,Jaber Al-Ali co-op - Branch 2 (A) Block 2,0,Return/credit-only accounts,-92.028,1.0,9,9,1.6666666666666667,13,3
+CPK04305,Jaber Al-Ali co-op - Branch 2 (B) Block 2,0,Return/credit-only accounts,-78.267,1.0,9,9,1.5555555555555556,12,4
+CPK04306,Jaber Al-Ali co-op - Branch 3 - Block 3,0,Return/credit-only accounts,-71.209,1.0,7,7,1.7142857142857142,10,3
+CPK04307,Jaber Al-Ali co-op - Branch 4 - Block 4,0,Return/credit-only accounts,-121.71,1.0,7,7,1.5714285714285714,9,3
+CPK04308,Jaber Al-Ali co-op - Branch 6 - Block 6,0,Return/credit-only accounts,-34.581,1.0,6,6,1.3333333333333333,6,3
+CPK04309,Jaber Al-Ali co-op - Branch 7 (A) - Block 7,0,Return/credit-only accounts,-180.563,1.0,8,8,1.875,12,3
+CPK04310,Jaber Al-Ali co-op - Branch 7 (B) - Block 7,0,Return/credit-only accounts,-193.255,1.0,6,6,2.1666666666666665,11,3
+CPK04311,Jaber Al-Ali co-op - Branch 8 - Block 8,0,Return/credit-only accounts,-105.071,1.0,7,7,1.7142857142857142,10,3
+CPK04401,Sabahiya co-op Warehouse,3,Key accounts,189993.926,0.04479205740319626,23,23,17.91304347826087,108,7
+CPK04402,Sabahiya co-op - Main Market 1,3,Key accounts,11094.07,0.19414731205079208,21,21,21.523809523809526,181,14
+CPK04403,Sabahiya co-op - Bakala 1 - A,0,Return/credit-only accounts,-756.783,1.0,10,10,3.0,24,4
+CPK04404,Sabahiya co-op - Bakala 1 - B,0,Return/credit-only accounts,-670.217,1.0,16,16,3.5,40,5
+CPK04405,Sabahiya co-op - Bakala 1 - C,0,Return/credit-only accounts,-2.953,1.0,2,2,1.0,2,2
+CPK04406,Sabahiya co-op - Bakala 2 - A,0,Return/credit-only accounts,-7.794,1.0,1,1,1.0,1,1
+CPK04407,Sabahiya co-op - Bakala 3 - A,0,Return/credit-only accounts,-64.414,1.0,3,3,2.6666666666666665,7,2
+CPK04408,Sabahiya co-op - Bakala 3 - G,0,Return/credit-only accounts,-37.53,1.0,7,7,1.5714285714285714,9,4
+CPK04409,Sabahiya co-op - Bakala 4 - A,0,Return/credit-only accounts,-0.905,1.0,3,3,1.0,2,2
+CPK04410,Sabahiya co-op - Bakala 4 - B,0,Return/credit-only accounts,-167.614,1.0,8,8,2.125,14,3
+CPK04411,Sabahiya co-op - Branch 2 - B,0,Return/credit-only accounts,-139.061,1.0,7,7,4.0,26,5
+CPK04412,Sabahiya co-op - Branch 2 -C,0,Return/credit-only accounts,-14.001,1.0,7,7,1.7142857142857142,8,4
+CPK04413,Sabahiya co-op - Branch 3 - D,0,Return/credit-only accounts,-824.071,1.0,17,17,3.0,30,5
+CPK04414,Sabahiya co-op - Branch BL 3B,0,Return/credit-only accounts,-1029.377,1.0,11,11,4.363636363636363,36,5
+CPK04501,Hadiya co-op Warehouse,3,Key accounts,74165.9,0.041178718549905936,19,19,14.68421052631579,42,5
+CPK04502,Hadiya co-op - Main Market,3,Key accounts,8319.23,0.12225521103697422,23,23,18.130434782608695,172,14
+CPK04505,Hadiya co-op - Branch 5,0,Return/credit-only accounts,-5.978,1.0,1,1,1.0,1,1
+CPK04507,Hadiya co-op - Branch 1,0,Return/credit-only accounts,-9.05,1.0,1,1,1.0,1,1
+CPK04508,Hadiya co-op - Branch 4,0,Return/credit-only accounts,-13.997,1.0,2,2,1.5,3,2
+CPK04601,Ali Sabah Al-Salem co-op Warehouse,3,Key accounts,164731.819,0.012245057945971138,24,24,19.583333333333332,87,8
+CPK04602,Ali Sabah Al-Salem co-op - Main Market - 1,3,Key accounts,51940.558,0.023600638679383862,24,24,30.208333333333332,204,14
+CPK04603,Ali Sabah Al-Salem co-op - Main Market - 2,3,Key accounts,16475.573,0.02968798265454589,22,22,16.272727272727273,132,10
+CPK04604,Ali Sabah Al-Salem co-op - Branch 1 BL 2,2,Regular mid-size customers,176.875,0.3008644576289275,8,8,2.375,18,5
+CPK04605,Ali Sabah Al-Salem co-op - Branch 1 BL 4,1,Occasional small buyers,65.572,0.35522822474384946,5,5,2.2,9,3
+CPK04606,Ali Sabah Al-Salem co-op - Branch 1 BL 5,0,Return/credit-only accounts,-24.592,1.0,5,5,2.4,10,3
+CPK04607,Ali Sabah Al-Salem co-op - Branch 1 BL 7,0,Return/credit-only accounts,21.648,0.7871344569214734,5,5,2.6,11,3
+CPK04608,Ali Sabah Al-Salem co-op - Branch 1 BL 8,0,Return/credit-only accounts,-3.649,1.0,5,5,2.6,12,3
+CPK04609,Ali Sabah Al-Salem co-op - Branch 1 BL 9,0,Return/credit-only accounts,-1.172,1.0,5,5,3.2,13,4
+CPK04610,Ali Sabah Al-Salem co-op - Branch 2 BL 2,1,Occasional small buyers,41.661,0.5903459261735727,5,5,2.8,12,3
+CPK04611,Ali Sabah Al-Salem co-op - Branch 2 BL 4,0,Return/credit-only accounts,20.995,0.7935554288186593,5,5,2.6,11,3
+CPK04612,Ali Sabah Al-Salem co-op - Branch 2 BL 5,0,Return/credit-only accounts,30.343,0.70163621703475,5,5,2.4,10,3
+CPK04613,Ali Sabah Al-Salem co-op - Branch 2 BL 7,0,Return/credit-only accounts,27.334,0.7312238195441406,5,5,2.8,13,3
+CPK04614,Ali Sabah Al-Salem co-op - Branch 1 BL 6,1,Occasional small buyers,68.483,0.32660425967079004,5,5,1.8,8,3
+CPK04615,Ali Sabah Al-Salem co-op - Branch 1 BL 3,1,Occasional small buyers,49.103,0.517168479222797,5,5,2.4,10,3
+CPK04616,Ali Sabah Al-Salem co-op - Branch 2 BL 3,0,Return/credit-only accounts,-43.732,1.0,4,4,3.75,14,3
+CPK04617,Ali Sabah Al-Salem co-op - Branch 1 BL 1,0,Return/credit-only accounts,-85.746,1.0,5,5,3.4,17,3
+CPK04701,Al-Ahmady co-op Warehouse,3,Key accounts,39381.39,0.154481310949993,8,8,36.75,99,5
+CPK04702,Al-Ahmady co-op - Main Market,3,Key accounts,5954.276,0.4066086225118506,22,22,13.863636363636363,172,17
+CPK04703,Al-Ahmady co-op - Branch 1,0,Return/credit-only accounts,-10.199,1.0,3,3,1.0,3,2
+CPK04704,Al-Ahmady co-op - Branch 2,0,Return/credit-only accounts,-34.434,1.0,1,1,2.0,2,1
+CPK04705,Al-Ahmady co-op - Branch 3,0,Return/credit-only accounts,-103.033,1.0,1,1,6.0,6,1
+CPK04801,Fahaheel co-op Warehouse,3,Key accounts,124267.579,0.016278770131827228,23,23,17.652173913043477,73,9
+CPK04802,Fahaheel co-op - Main Market 1,3,Key accounts,43186.722,0.05362754084080235,24,24,31.083333333333332,190,19
+CPK04803,Fahaheel co-op - Bakala No.24 -Block 9,0,Return/credit-only accounts,-106.488,1.0,3,3,3.0,9,3
+CPK04804,Fahaheel co-op - Bakala No.3 -Block 3,0,Return/credit-only accounts,-146.041,1.0,4,4,2.75,10,2
+CPK04805,Fahaheel co-op - Branch 1 - Block 1,0,Return/credit-only accounts,-140.929,1.0,1,1,8.0,8,1
+CPK04806,Fahaheel co-op - Branch 4 - Block 4,0,Return/credit-only accounts,-150.406,1.0,1,1,8.0,8,1
+CPK04807,Fahaheel co-op - Branch 6 - Block 2,0,Return/credit-only accounts,-105.253,1.0,1,1,6.0,6,1
+CPK04809,Fahaheel co-op - Branch 2,2,Regular mid-size customers,61.226,0.7171212212216838,6,6,3.6666666666666665,21,6
+CPK04901,Fintas co-op Main-Warehouse,3,Key accounts,71808.417,0.0,21,21,15.904761904761905,64,5
+CPK04902,Fintas co-op - Main Market,3,Key accounts,21413.789,0.06715703481785511,23,23,30.043478260869566,192,16
+CPK04904,Fintas co-op - Fendass Branch 1 - Block 1,0,Return/credit-only accounts,-3.338,1.0,1,1,1.0,1,1
+CPK04905,Fintas co-op - Fendass Branch 3 - Block 3,0,Return/credit-only accounts,-13.287,1.0,2,2,1.5,3,2
+CPK04906,Fintas co-op - Al-Fentas - Abd-Al-latif Branch,0,Return/credit-only accounts,-6.402,1.0,1,1,1.0,1,1
+CPK05001,ABDULLAH AL-MUBARAK Co-op. Society Warehouse,3,Key accounts,72675.746,0.000393937713827365,21,21,16.666666666666668,48,4
+CPK05002,ABDULLAH AL-MUBARAK Co-op. Society - Main Market 1,3,Key accounts,23079.016,0.04181473744293043,19,19,25.210526315789473,177,16
+CPK05003,ABDULLAH AL-MUBARAK Co-op. Society - Main Market 2,3,Key accounts,9701.922,0.11801591074998341,17,17,24.294117647058822,163,15
+CPK05005,ABDULLAH AL-MUBARAK Co-op. Society - Branch 3,0,Return/credit-only accounts,-9.875,1.0,1,1,2.0,2,2
+CPK05006,ABDULLAH AL-MUBARAK Co-op. Society - Branch 4,0,Return/credit-only accounts,-49.734,1.0,3,3,2.0,5,2
+CPK05007,ABDULLAH AL-MUBARAK Co-op. Society - Branch 5,0,Return/credit-only accounts,-28.904,1.0,2,2,2.5,3,2
+CPK05008,ABDULLAH AL-MUBARAK Co-op. Society - Branch 6,0,Return/credit-only accounts,-24.468,1.0,2,2,2.5,5,1
+CPK05009,ABDULLAH AL-MUBARAK Co-op. Society - Branch 7,0,Return/credit-only accounts,-61.611,1.0,4,4,3.0,9,2
+CPK05010,ABDULLAH AL-MUBARAK Co-op. Society - Branch 8,0,Return/credit-only accounts,-62.871,1.0,4,4,1.5,3,2
+CPK05011,ABDULLAH AL-MUBARAK Co-op. Society - Branch 9,0,Return/credit-only accounts,-143.355,1.0,5,5,1.8,5,2
+CPK05012,ABDULLAH AL-MUBARAK Co-op. Society - Branch 1,0,Return/credit-only accounts,-19.339,1.0,2,2,2.5,4,2
+CPK05101,Qairawan CO-OP Warehouse,2,Regular mid-size customers,30788.085,0.0,12,12,6.5,15,3
+CPK05102,Qairawan CO-OP - Main Market,3,Key accounts,59503.176,0.06423811833771136,24,24,35.916666666666664,224,18
+CPK05104,Qairawan CO-OP - Branch 3,0,Return/credit-only accounts,-16.005,1.0,2,2,1.0,1,1
+CPK05105,Qairawan CO-OP - Branch 2,0,Return/credit-only accounts,-3.201,1.0,1,1,1.0,1,1
+CPK05201,Jaber Al- Ahmed co-op Warehouse,3,Key accounts,85709.547,0.0,15,15,23.666666666666668,58,4
+CPK05202,Jaber Al- Ahmed co-op MAIN MARKET,3,Key accounts,1877.631,0.19817508413770013,19,19,9.105263157894736,100,15
+CPK05203,Jaber Al- Ahmed co-op Branch 1,0,Return/credit-only accounts,-70.977,1.0,4,4,2.25,7,2
+CPK05204,Jaber Al- Ahmed co-op Branch 2,0,Return/credit-only accounts,-15.332,1.0,2,2,2.5,5,2
+CPK05205,Jaber Al- Ahmed co-op Branch 3,0,Return/credit-only accounts,-77.573,1.0,6,6,3.3333333333333335,17,4
+CPK05206,Jaber Al- Ahmed co-op Branch 4,0,Return/credit-only accounts,-58.14,1.0,3,3,4.333333333333333,11,2
+CPK05207,Jaber Al- Ahmed co-op Branch 5,0,Return/credit-only accounts,-80.682,1.0,6,6,3.6666666666666665,11,4
+CPK05208,Jaber Al- Ahmed co-op Branch 10,0,Return/credit-only accounts,-85.64,1.0,6,6,2.5,9,1
+CPK05211,Jaber Al- Ahmed co-op Branch 11,0,Return/credit-only accounts,-12.535,1.0,2,2,1.5,3,2
+CPK05212,Jaber Al- Ahmed co-op Branch 12,0,Return/credit-only accounts,-37.968,1.0,5,5,1.6,6,1
+CPK05213,Jaber Al- Ahmed co-op Branch 13,0,Return/credit-only accounts,-9.122,1.0,1,1,2.0,2,1
+CPK05214,Jaber Al- Ahmed co-op Branch 16,0,Return/credit-only accounts,-65.567,1.0,5,5,1.8,7,2
+CPK05215,Jaber AL-Ahmed co-op souk 7,0,Return/credit-only accounts,-8.071,1.0,1,1,1.0,1,1
+CPK05216,Jaber AL-Ahmed co-op souk 5,0,Return/credit-only accounts,-19.481,1.0,2,2,2.0,4,2
+CPK05217,Jaber AL-Ahmed co-op souk 6,3,Key accounts,9585.261,0.015090842937006474,20,20,14.85,98,12
+CPK05218,Jaber AL-Ahmed co-op Branch 14,0,Return/credit-only accounts,-27.837,1.0,3,3,3.0,7,1
+CPK05219,Jaber AL-Ahmed co-op Branch 6,0,Return/credit-only accounts,-17.635,1.0,2,2,2.5,5,3
+CPK05221,Jaber AL-Ahmed co-op Branch 18,0,Return/credit-only accounts,-10.688,1.0,1,1,3.0,3,1
+CPK05224,Jaber AL-Ahmed co-op Branch 15,0,Return/credit-only accounts,-5.794,1.0,1,1,2.0,2,1
+CPK05225,Jaber AL-Ahmed co-op souk Metla,0,Return/credit-only accounts,-70.874,1.0,3,3,3.0,8,2
+CPK05301,Fahd Al-Al Ahmed co-op Warehouse,3,Key accounts,89850.65,0.009277768166500113,20,20,19.45,118,9
+CPK05302,Fahd Al-Al Ahmed co-op Main Market,3,Key accounts,11755.671,0.1607598263132574,21,21,15.666666666666666,127,17
+CPK05303,Fahd Al-Al Ahmed co-op BRANCH 1,0,Return/credit-only accounts,-45.055,1.0,4,4,3.25,12,2
+CPK05304,Fahd Al-Al Ahmed co-op BRANCH 2,0,Return/credit-only accounts,-18.533,1.0,3,3,2.3333333333333335,7,3
+CPK05305,Fahd Al-Al Ahmed co-op BRANCH 3,0,Return/credit-only accounts,-19.343,1.0,3,3,1.3333333333333333,4,2
+CPK05306,Fahd Al-Al Ahmed co-op BRANCH 4 A,0,Return/credit-only accounts,-24.921,1.0,4,4,2.0,8,2
+CPK05307,Fahd Al-Al Ahmed co-op BRANCH 4B,0,Return/credit-only accounts,-10.183,1.0,3,3,2.0,6,3
+CPK05308,Fahd Al-Al Ahmed co-op Warehouse 2,1,Occasional small buyers,4668.036,0.0010398264887184496,4,4,5.0,17,6
+CPK05401,Subah Al Ahmed co-op Warehouse  Market 1,3,Key accounts,85248.28,0.031492027143991866,20,20,15.1,105,11
+CPK05402,Subah Al Ahmed co-op - Main Market 1,3,Key accounts,7958.387,0.2127552572344006,18,18,21.055555555555557,191,18
+CPK05403,Subah Al Ahmed co-op - Branch 5 A,0,Return/credit-only accounts,-84.904,1.0,2,2,4.0,8,2
+CPK05404,Subah Al Ahmed co-op - Branch 1 A,0,Return/credit-only accounts,-86.288,1.0,4,4,2.75,11,4
+CPK05405,Subah Al Ahmed co-op - Branch 2 A,0,Return/credit-only accounts,-11.076,1.0,2,2,1.5,3,2
+CPK05406,Subah Al Ahmed co-op - Branch 3 B,0,Return/credit-only accounts,-64.896,1.0,3,3,2.3333333333333335,7,3
+CPK05407,Subah Al Ahmed co-op - Branch 1 D,0,Return/credit-only accounts,-60.857,1.0,4,4,3.75,12,2
+CPK05408,Subah Al Ahmed co-op Warehouse Market 2,3,Key accounts,83751.585,0.02447013569392727,23,23,14.565217391304348,97,7
+CPK05409,Subah Al Ahmed co-op - Main Market 2,3,Key accounts,8255.504,0.13525911051824197,18,18,17.833333333333332,180,16
+CPK05410,Subah Al Ahmed co-op - Branch E 2,0,Return/credit-only accounts,-141.063,1.0,4,4,2.75,9,3
+CPK05411,Subah Al Ahmed co-op - Branch C 2,0,Return/credit-only accounts,-169.308,1.0,2,2,6.0,12,1
+CPK05412,Subah Al Ahmed co-op - Branch B 5,0,Return/credit-only accounts,-32.139,1.0,2,2,2.5,5,3
+CPK05413,Subah Al Ahmed co-op - Branch D 4,0,Return/credit-only accounts,-96.531,1.0,5,5,3.0,13,4
+CPK05414,Subah Al Ahmed co-op - Branch E 1,0,Return/credit-only accounts,-61.222,1.0,2,2,4.0,8,3
+CPK05416,Subah Al Ahmed Co-op -Branch C 4,0,Return/credit-only accounts,-88.999,1.0,4,4,2.75,11,2
+CPK05417,Subah Al Ahmed Co-op - souk ( C ),3,Key accounts,3724.792,0.24722021806570266,9,9,25.88888888888889,158,15
+CPK05418,Subah Al Ahmed Co-op - store  ( C ),3,Key accounts,27673.105,0.06612947858278186,11,11,11.181818181818182,80,8
+CPK05419,Subah Al Ahmed co-op - Branch 3 D,0,Return/credit-only accounts,-100.296,1.0,3,3,4.0,12,2
+CPK05420,Subah Al Ahmed co-op - Branch 5 D,0,Return/credit-only accounts,-92.522,1.0,2,2,4.5,9,2
+CPK05421,Subah Al Ahmed co-op - Branch 4 E,0,Return/credit-only accounts,-81.836,1.0,2,2,3.5,7,2
+CPK05422,Subah Al Ahmed co-op - Branch C 1,0,Return/credit-only accounts,-49.833,1.0,2,2,4.0,8,2
+CPK05423,Subah Al Ahmed co-op - Khairan branch,0,Return/credit-only accounts,-151.348,1.0,3,3,6.333333333333333,17,2
+CPK05424,Subah Al Ahmed co-op - Branch 3E,0,Return/credit-only accounts,-5.734,1.0,2,2,1.5,3,2
+CPK05425,Subah Al Ahmed co-op - Main Market D,3,Key accounts,16463.499,0.06264333854425515,21,21,17.047619047619047,194,18
+CPK05426,Subah Al Ahmed co-op Warehouse Market D,3,Key accounts,52748.9,0.02470019074673561,23,23,10.0,94,8
+CPK05427,Subah Al Ahmed co-op - Main Market E,3,Key accounts,3377.287,0.3083254604098617,18,18,13.777777777777779,157,17
+CPK05428,Subah Al Ahmed co-op Warehouse Market E,3,Key accounts,57625.525,0.06013859424762761,21,21,15.285714285714286,99,8
+CPK05429,Subah Al Ahmed co-op - Branch B 4,0,Return/credit-only accounts,-193.339,1.0,4,4,5.5,19,4
+CPK05430,Subah Al Ahmed co-op - Branch B2 -BLOCK 2,0,Return/credit-only accounts,-105.26,1.0,1,1,9.0,9,1
+CPK05431,Subah Al Ahmed co-op - Branch B 1 -BLOCK 2,0,Return/credit-only accounts,-26.398,1.0,1,1,4.0,4,1
+CPK05500,Abu Fatiera Co-op,0,Return/credit-only accounts,-2.368,1.0,1,1,1.0,1,1
+CPK05501,Abu Fatiera Co-op Warehouse,3,Key accounts,56998.982,0.04428437728993343,19,19,22.210526315789473,118,7
+CPK05502,Abu Fatiera Co-op - Main Market,3,Key accounts,3636.315,0.24745089866570694,20,20,11.6,154,13
+CPK05602,Ghernata Co-op  Main market,3,Key accounts,6856.878,0.02171651074297651,19,19,17.36842105263158,167,10
+CPK06900,Equila co-op,1,Occasional small buyers,606.76,0.0,1,1,12.0,12,4
+CPK06901,Aquila Co-op Main Market,3,Key accounts,13115.003,0.15119193594338573,22,22,22.681818181818183,181,16
+CPK06902,Aquila Co-op Store,3,Key accounts,50958.755,0.05254074397448789,21,21,15.80952380952381,72,5
+CPK06903,Aquila Co-op Branch 1,0,Return/credit-only accounts,-5.978,1.0,2,2,1.0,2,2
+CPK06904,Aquila Co-op Branch 2,0,Return/credit-only accounts,-18.072,1.0,4,4,1.25,4,2
+CPK06905,Aquila Co-op Branch 3,0,Return/credit-only accounts,0.0,1.0,3,3,1.6666666666666667,4,1
+CPK07001,Hetteen co-op -  Main Market,3,Key accounts,6200.513,0.20210110575776685,19,19,20.68421052631579,157,13
+CPK07002,Hetteen co-op -  Warehouse,2,Regular mid-size customers,47517.575,0.029722493005355177,18,18,13.444444444444445,43,4
+CPK07003,Hetteen co-op -  Branch 3,0,Return/credit-only accounts,-29.797,1.0,4,4,1.5,6,3
+CPK07006,Hetteen co-op -  Branch BL 2B,0,Return/credit-only accounts,-3.126,1.0,2,2,1.5,3,2
+CPK07100,Al-Shohada co-op,0,Return/credit-only accounts,-13.17,1.0,1,1,2.0,2,1
+CPK07101,Al-Shohada co-op - Warehouse,3,Key accounts,36009.58,0.011660131178191164,22,22,12.863636363636363,44,6
+CPK07102,Al-Shohada co-op - Main Market,3,Key accounts,6007.274,0.08107945217884527,19,19,15.894736842105264,128,17
+CPK07103,Al-Shohada co-op - Branch BL 5,0,Return/credit-only accounts,-47.476,1.0,3,3,2.6666666666666665,6,2
+CPK07104,Al-Shohada co-op - Branch BL 4,0,Return/credit-only accounts,-30.385,1.0,3,3,2.3333333333333335,7,2
+CPK07201,Wafraa Co-op -Main,3,Key accounts,16094.693,0.16208688129972879,16,16,25.125,168,17
+CPK07202,Wafraa Co-op -Main store,3,Key accounts,26562.14,0.05712382466784218,19,19,9.947368421052632,67,5
+CPK07203,Wafraa Co-op branch 7,0,Return/credit-only accounts,-41.873,1.0,1,1,5.0,5,1
+CPK07204,Wafraa Co-op branch 1-Block 5,0,Return/credit-only accounts,-170.916,1.0,1,1,13.0,13,1
+CPK07205,Wafraa Co-op branch 2-Block 5,0,Return/credit-only accounts,-84.423,1.0,1,1,4.0,4,1
+CPK07206,Wafraa Co-op branch 3 Block 6,0,Return/credit-only accounts,-161.277,1.0,1,1,8.0,8,1
+CPK07301,North West sulibikhat co-op Main market,3,Key accounts,3950.827,0.4745206503407586,20,20,19.0,164,14
+CPK07302,North West sulibikhat co-op - Warehouse,3,Key accounts,46098.89,0.06758785541357672,19,19,26.526315789473685,113,7
+CPK07303,North West sulibikhat co-op - Branch 1,0,Return/credit-only accounts,-67.183,1.0,1,1,5.0,5,1
+CPK07304,North West sulibikhat co-op - Branch 4,0,Return/credit-only accounts,-106.076,1.0,1,1,5.0,5,1
+CPK07401,Al-Salam co-op- Warehouse,3,Key accounts,29105.335,0.028467850850752617,11,11,14.909090909090908,67,5
+CPK07402,Al-Salam co-op- Main Market Souk,3,Key accounts,1214.58,0.5255170624858143,11,11,17.636363636363637,141,11
+CPK07403,Al-Salam co-op- Block 7 Branch,0,Return/credit-only accounts,-15.531,1.0,2,2,1.5,3,2
+CPK07405,Al-Salam co-op- Block 2 Branch,0,Return/credit-only accounts,0.0,1.0,1,1,1.0,1,1
+CPK07406,Al-Salam co-op- Block 1 Branch,0,Return/credit-only accounts,-40.988,1.0,2,2,4.0,6,1
+CPK07501,Al Masayel CO-OP Society - Main Market,3,Key accounts,3758.565,0.028056449070754247,11,11,7.909090909090909,64,14
+CPK07502,Al Masayel CO-OP Society - Main Warehouse,3,Key accounts,26350.025,0.0,14,14,14.357142857142858,63,8
+CPK07600,AL- Seddeq co-op Society,0,Return/credit-only accounts,-10.029,1.0,1,1,3.0,3,2
+CPK07601,AL- Seddeq co-op Society - Main Market,3,Key accounts,4497.075,0.08537515467213574,17,17,15.882352941176471,123,13
+CPK07602,AL- Seddeq co-op Society  - Warehouse,3,Key accounts,19446.275,0.0034853945493276976,17,17,10.058823529411764,44,11
+CPK07701,Rabyia - Co-Op  Warehouse,2,Regular mid-size customers,10868.162,0.07663916619414654,6,6,19.333333333333332,57,4
+CPK07702,Rabyia - Co-Op  - Main Market,3,Key accounts,261.878,0.8202383706283675,6,6,15.5,85,10
+CPK07703,Rabyia - Co-Op  - Brance 1 - Rabia,0,Return/credit-only accounts,-39.878,1.0,3,3,2.3333333333333335,4,1
+CPK07704,Rabyia - Co-Op  - Brance 2 - Rabia,0,Return/credit-only accounts,-7.177,1.0,1,1,1.0,1,1
+CPK07705,Rabyia - Co-Op  - Brance 4 - New,0,Return/credit-only accounts,-14.068,1.0,1,1,3.0,3,1
+CPN05701,Al-Salam co-op- Direct Sales Warehouse,2,Regular mid-size customers,38976.49,0.0,11,11,17.09090909090909,43,5
+CPN05702,Al-Salam co-op- Direct Sales - Main Market Souk,3,Key accounts,3324.67,0.04029293455591462,13,13,13.461538461538462,85,11
+CPN05703,Al-Salam co-op- Direct Sales - Block 7,0,Return/credit-only accounts,-30.711,1.0,4,4,2.25,7,3
+CPN05704,Al-Salam co-op- Direct Sales - Block 5 Branch,0,Return/credit-only accounts,-11.646,1.0,1,1,1.0,1,1
+CPN05705,Al-Salam co-op- Direct Sales - Block 2,0,Return/credit-only accounts,-0.81,1.0,2,2,1.0,1,1
+CPN05706,Al-Salam co-op- Direct Sales - Block 1,0,Return/credit-only accounts,-4.94,1.0,1,1,1.0,1,1
+CPN05802,Al-Shohada co-op- Direct Sales - Main Market,0,Return/credit-only accounts,-21.362,1.0,1,1,3.0,3,1
+CPN06000,Ministry of interior,0,Return/credit-only accounts,-26.491,1.0,2,2,4.5,9,5
+CPN06002,Ministry of interior - Main Market,3,Key accounts,152429.804,0.009380109464321036,24,24,81.25,230,16
+CPN06003,Ministry of interior - Wholesale,1,Occasional small buyers,446.798,0.0,1,1,11.0,11,4
+CPN06101,Ministry of Defense - Direct Sales Warehouse,1,Occasional small buyers,3353.264,0.0005174366616989568,4,4,1.5,3,1
+CPN06102,Ministry of Defense. - Main Market,3,Key accounts,421851.952,0.006627341504923203,24,24,97.95833333333333,290,19
+CPN06103,Ministry of Defense. - Showroom,3,Key accounts,511412.268,0.006865557801503291,24,24,44.0,160,13
+CPN06104,Ministry of Defense. - Branch Sabhan,3,Key accounts,117926.593,0.019504378193666193,24,24,45.25,203,13
+CPN06106,Ministry of Defense - bneid Al Gar Branch - Gulf street,2,Regular mid-size customers,2076.64,0.005762502178413502,6,6,8.833333333333334,45,13
+CPN06107,Ministry of Defense - Al Subiya Branch,1,Occasional small buyers,590.575,0.0,1,1,22.0,22,10
+CPN06109,Ministry of Defense.-Al Qaeda Al Bahria Branch,1,Occasional small buyers,631.084,0.0,1,1,12.0,12,5
+CPN06111,Ministry of Defense.Military Jaber Hosbital  Branch Sabhan,1,Occasional small buyers,183.0,0.0,1,1,1.0,1,1
+CPN06112,Ministry of Defense. Air Defense Branch Qurain,1,Occasional small buyers,183.0,0.0,1,1,1.0,1,1
+CPN06113,Ministry of Defense.  Air Forces Branch Qurain,1,Occasional small buyers,183.0,0.0,1,1,1.0,1,1
+CPN06202,National Guard Society - Main Market,3,Key accounts,81871.245,0.021569399850528387,24,24,44.416666666666664,190,16
+CPN06301,ABU HULIFA CO OP SOCIETY- Direct Sale - D Warehouse,3,Key accounts,60457.212,0.0868628607462061,21,21,19.61904761904762,139,11
+CPN06302,ABU HULIFA CO OP SOCIETY- Direct Sale - D - Main Market,3,Key accounts,2349.936,0.5130863170213498,20,20,16.2,179,18
+CPN06303,ABU HULIFA CO OP SOCIETY- Direct Sale - BRANCH 1 BLOCK 2,0,Return/credit-only accounts,-33.483,1.0,3,3,2.3333333333333335,6,2
+CPN06402,Jaleeb Al-Shyoukh COOP Society - Direct Sales - Main Market,0,Return/credit-only accounts,-52.693,1.0,4,4,1.5,4,2
+CPN06404,Jaleeb Al-Shyoukh COOP Society - Direct Sales - Branch 3,0,Return/credit-only accounts,-6.403,1.0,2,2,1.0,2,1
+CPN06405,Jaleeb Al-Shyoukh COOP Society - Direct Sales - Branch 4,0,Return/credit-only accounts,-2.664,1.0,1,1,1.0,1,1
+CPN06406,Jaleeb Al-Shyoukh COOP Society - Direct Sales - BRANCH 1,0,Return/credit-only accounts,-3.201,1.0,1,1,1.0,1,1
+CPN06501,Rabyia - Co-Op - Direct Sales Warehouse,2,Regular mid-size customers,32981.409,0.0147857670286542,17,17,10.647058823529411,43,5
+CPN06502,Rabyia - Co-Op D. S. - D - Main Market,3,Key accounts,6486.822,0.018609412924120404,15,15,16.666666666666668,97,11
+CPN06503,Rabyia - Co-Op D. S. - D - Brance 1 - Rabia,0,Return/credit-only accounts,0.0,1.0,1,1,2.0,2,1
+CPN06504,Rabyia - Co-Op D. S. - D - Brance 2 - Rabia,0,Return/credit-only accounts,-9.255,1.0,1,1,1.0,1,1
+CPN06506,Rabyia - Co-Op D. S. - D - Branch 4 - New,0,Return/credit-only accounts,-5.318,1.0,1,1,1.0,1,1
+CPN06601,Eshbilia co-op - Direct Sales Warehouse,3,Key accounts,146254.905,0.02249064972650206,22,22,24.863636363636363,101,7
+CPN06602,Eshbilia co-op Society- Direct Sales - Main Market,3,Key accounts,22178.88,0.044683091423793,24,24,35.0,198,17
+CPN06603,Eshbilia co-op Society- Direct Sales - Eshbilia Branch 1,0,Return/credit-only accounts,-328.445,1.0,6,6,2.8333333333333335,15,3
+CPN06604,Eshbilia co-op Society- Direct Sales - Eshbilia Branch 3,0,Return/credit-only accounts,-276.182,1.0,6,6,2.6666666666666665,13,3
+CPN06605,Eshbilia co-op Society- Direct Sales - Eshbilia Branch 5,0,Return/credit-only accounts,-182.918,1.0,8,8,2.5,17,3
+CPN06606,Eshbilia co-op Society- Direct Sales - Eshbilia Branch 7,0,Return/credit-only accounts,-156.737,1.0,2,2,5.5,11,2
+CPN06607,Eshbilia co-op Society- Direct Sales - Eshbilia Branch 8,0,Return/credit-only accounts,-133.445,1.0,5,5,3.2,13,4
+CPN06901,AL- Seddeq co-op - Main Market,3,Key accounts,3702.982,0.0035262908339580945,4,4,28.25,79,7
+CPN06902,AL- Seddeq co-op - Warehouse,2,Regular mid-size customers,8253.91,0.04589939758304979,5,5,13.8,41,9
+CPN07001,WEST ABDULLAH AL-MUBARAK Co-op. Society-Direct Sales - Main Market,3,Key accounts,11022.004,0.036031354245142505,8,8,34.375,111,15
+CPN07002,WEST ABDULLAH AL-MUBARAK Co-op.Society - Direct Sales - Warehouse,3,Key accounts,72127.341,0.0017965694636528455,12,12,41.083333333333336,130,9
+CPN07003,WEST ABDULLAH AL-MUBARAK Co-op.Society - Direct Sales -BRANCH B3,0,Return/credit-only accounts,-283.305,1.0,1,1,14.0,14,1
+CPN07004,WEST ABDULLAH AL-MUBARAK Co-op.Society - Direct Sales - BRANCH B6,0,Return/credit-only accounts,-27.007,1.0,1,1,3.0,3,1
+CPN07005,WEST ABDULLAH AL-MUBARAK Co-op.Society - Direct Sales - BRANCH A4,0,Return/credit-only accounts,-10.888,1.0,1,1,1.0,1,1
+CPN07006,WEST ABDULLAH AL-MUBARAK Co-op.Society - Direct Sales - BRANCH B4,0,Return/credit-only accounts,-29.146,1.0,1,1,2.0,2,1
+CPN07007,WEST ABDULLAH AL-MUBARAK Co-op.Society - Direct Sales - BRANCH A5,0,Return/credit-only accounts,-213.051,1.0,1,1,8.0,8,1
+CPN07008,WEST ABDULLAH AL-MUBARAK Co-op.Society - Direct Sales - BRANCH  2,0,Return/credit-only accounts,-25.332,1.0,1,1,2.0,2,1
+CPN07009,WEST ABDULLAH AL-MUBARAK Co-op.Society - Direct Sales - BRANCH  7,0,Return/credit-only accounts,-4.076,1.0,1,1,1.0,1,1
+CSH00100,Cash Sales -MTCD,3,Key accounts,7148.998,0.004257222897828183,24,24,20.5,163,24
+CVN00004,AL HILAL  Market,2,Regular mid-size customers,6614.708,0.0,23,23,5.826086956521739,36,10
+CVN00014,TAHABEESH RESTURANT,2,Regular mid-size customers,8283.275,0.0,22,22,4.318181818181818,13,4
+CVN00075,NOOR ELSABAH FAHAHEEL SABAH MARKET,2,Regular mid-size customers,6885.087,0.0,7,7,3.142857142857143,13,5
+CVN00173,key Line Company,2,Regular mid-size customers,1918.5,0.0,16,16,1.6875,3,2
+CVN00200,AL Noor Al Mushriq (1),2,Regular mid-size customers,15955.0,0.0,18,18,1.3888888888888888,3,1
+CVN00247,AL Minyawi ALBronzi ( Mangaf),1,Occasional small buyers,420.125,0.0,4,4,2.5,7,3
+CVN00254,Rumaithiya co-op Branch 5 STREET 5 H 26,2,Regular mid-size customers,2750.298,0.10977689218268118,12,12,1.75,9,4
+CVN00270,Asia Pak CO.,2,Regular mid-size customers,9565.5,0.0,22,22,4.2727272727272725,31,6
+CVN00279,Naz Vape CO.,1,Occasional small buyers,605.625,0.0,5,5,1.0,1,1
+CVN00280,Forpick company for Plastic & Paper Products ( VAN 3 MISBAH ),2,Regular mid-size customers,7309.225,0.0,20,20,1.95,14,5
+CVN00285,Saloum Zaman,1,Occasional small buyers,5987.5,0.0,7,7,1.0,2,1
+CVN00296,Bakalat Dandoush,3,Key accounts,18272.312,0.0,22,22,13.727272727272727,63,10
+CVN00322,AL Kema ALAMIYA  CO.,2,Regular mid-size customers,14890.5,0.0,24,24,3.4583333333333335,9,4
+CVN00346,Rawan General TRADING CO,1,Occasional small buyers,6250.0,0.0,5,5,1.0,1,1
+CVN00361,AL Baraka Market,2,Regular mid-size customers,6969.75,0.0,10,10,3.1,17,4
+CVN00393,AL -Taj  Italian CO,2,Regular mid-size customers,4693.25,0.0,16,16,1.4375,5,2
+CVN00395,Galaxy Kuwait Company,1,Occasional small buyers,1139.0,0.0,1,1,14.0,14,8
+CVN00403,Dunya AL Kadi MARKET,2,Regular mid-size customers,9638.5,0.0,21,21,3.0952380952380953,9,3
+CVN00411,UC Farm GENERAL TRADING  CO,1,Occasional small buyers,1346.8,0.0,4,4,2.25,4,3
+CVN00432,vijay Bhaskar العارضية,1,Occasional small buyers,72.996,0.0,2,2,1.0,2,2
+CVN00462,National Medical company,1,Occasional small buyers,8800.0,0.0,7,7,1.1428571428571428,2,1
+CVN00480,Super star (1 ),2,Regular mid-size customers,2808.905,0.020913902691096428,14,14,5.642857142857143,45,9
+CVN00496,AL Noor Al Mushriq (2),1,Occasional small buyers,4516.5,0.0,5,5,1.2,2,1
+CVN00508,Bab Alkhair,1,Occasional small buyers,446.5,0.0,6,6,1.8333333333333333,4,3
+CVN00521,Palace Pack CO.,2,Regular mid-size customers,1330.0,0.0,10,10,1.1,2,2
+CVN00523,AL MASAR ALS,2,Regular mid-size customers,11017.5,0.0,9,9,1.3333333333333333,3,2
+CVN00537,WHITE PACK,1,Occasional small buyers,487.5,0.0,1,1,4.0,4,1
+CVN00553,Basateen international CO .,1,Occasional small buyers,3500.0,0.0,5,5,1.0,1,1
+CVN00568,Super star (2 ),1,Occasional small buyers,184.3,0.0,2,2,2.0,3,3
+CVN00574,Sheikha AL Wahib institution,1,Occasional small buyers,689.0,0.0,1,1,8.0,8,1
+HYN00201,City Hyper Shuwaikh,3,Key accounts,81284.316,0.006259790779891092,24,24,55.833333333333336,190,17
+HYN00202,City Hyper Dajeej,3,Key accounts,29280.438,0.006762630912103573,24,24,38.5,150,15
+HYN00203,City Hyper Salmya,3,Key accounts,112275.244,0.00640737750587121,24,24,55.0,196,16
+HYN00204,City Hyper Dasama,3,Key accounts,82009.739,0.009387990197777809,24,24,43.75,187,17
+HYN00205,City Hyper Jahra,3,Key accounts,191628.156,0.0021976647795317788,24,24,72.41666666666667,201,16
+HYN00206,City Hyper Bnidqar,3,Key accounts,6919.937,0.0,24,24,11.583333333333334,63,14
+HYN00207,City Hyper Warehouse Amghara,3,Key accounts,333957.255,0.0,24,24,12.25,71,11
+HYN00208,City Hyper Yaal Mall Fahaheel,3,Key accounts,29394.618,0.013000326273191561,24,24,38.75,182,16
+HYN00209,City Hyper -Zaraiya Jahra branch,2,Regular mid-size customers,1862.472,0.0,12,12,5.916666666666667,32,7
+HYN00210,City Hyper Market -Hawally branch,3,Key accounts,3159.112,0.03247480128766025,18,18,11.444444444444445,78,14
+HYN00211,City Hyper -Zaraiya Salmiya branch,1,Occasional small buyers,228.228,0.027111361194946035,4,4,2.75,10,4
+HYN00212,City Hyper -AHMADI,3,Key accounts,5143.987,0.013293335550743496,15,15,16.533333333333335,129,15
+HYN00503,IFA FOOD ONCOST CASH & CARRY Fahaheel - 3,2,Regular mid-size customers,3665.995,0.02255355432647289,14,14,11.642857142857142,35,6
+HYN00505,IFA FOOD ONCOST CASH & CARRY SALMYIA - MINI - 1,1,Occasional small buyers,79.81,0.0,2,2,3.5,4,1
+HYN00506,IFA FOOD ONCOST CASH & CARRY SALMYIA - MINI - 2,2,Regular mid-size customers,1371.366,0.008437958231022186,14,14,6.214285714285714,15,4
+HYN00509,IFA FOOD ONCOST CASH & CARRY HAWALLY - 3,2,Regular mid-size customers,1990.912,0.22086499157628212,15,15,8.466666666666667,33,7
+HYN00510,IFA FOOD CO. GULFMART  SHUWAIKH - 1,2,Regular mid-size customers,1912.261,0.011646201094276703,15,15,4.533333333333333,23,6
+HYN00513,IFA FOOD ONCOST CASH & CARRY FARWANIYA - 2,2,Regular mid-size customers,324.213,0.15516068762263618,9,9,4.555555555555555,21,5
+HYN00515,IFA FOOD ONCOST CASH & CARRY ABBASIYA - 2,2,Regular mid-size customers,2335.237,0.021106326825923,13,13,7.153846153846154,26,6
+HYN00516,IFA FOOD ONCOST CASH & CARRY KHITAN,2,Regular mid-size customers,1879.918,0.01024806476629516,12,12,6.5,25,6
+HYN00517,IFA FOOD ONCOST CASH & CARRY SALWA,2,Regular mid-size customers,1262.089,0.0,13,13,5.769230769230769,14,2
+HYN00518,IFA FOOD ONCOST CASH & CARRY JAHRA,2,Regular mid-size customers,7192.161,0.015373088169641176,19,19,12.736842105263158,27,6
+HYN00520,IFA FOOD ONCOST CASH & CARRY QURAIN,2,Regular mid-size customers,9451.209,0.004070249904239642,14,14,15.357142857142858,30,6
+HYN00521,IFA FOOD ONCOST CASH & CARRY SULAIBIYA,2,Regular mid-size customers,10354.031,0.014103777407123552,20,20,9.15,31,6
+HYN00522,IFA FOOD ONCOST CASH & CARRY MAHBOULA,2,Regular mid-size customers,695.893,0.004386523386922552,6,6,9.0,22,5
+HYN00523,IFA FOOD ONCOST TIBA MARKET - SULAIBIKHAT,1,Occasional small buyers,72.965,0.0,1,1,2.0,2,1
+HYN00524,IFA FOOD ONCOST CASH & CARRY HAWALLY 4,2,Regular mid-size customers,4869.749,0.0012576188795419738,19,19,9.526315789473685,23,3
+HYN00525,IFA FOOD ONCOST TIBA MARKET - Warehouse,1,Occasional small buyers,601.13,0.0,5,5,1.2,3,2
+HYN00526,IFA FOOD ONCOST CASH & CARRY FINTAS,1,Occasional small buyers,61.51,0.0,1,1,3.0,3,1
+HYN00800,Grand Hyper center,0,Return/credit-only accounts,-1.073,1.0,1,1,1.0,1,1
+HYN00801,Grand Hyper center - Fahaheel,2,Regular mid-size customers,1103.722,0.13840982522643905,17,17,7.882352941176471,39,10
+HYN00802,Grand Hyper - Hawali,2,Regular mid-size customers,534.973,0.21038244510405027,13,13,7.0,40,10
+HYN00803,Grand Hyper - Jaleeb AL Shyoukh,2,Regular mid-size customers,909.973,0.07705500813939925,11,11,8.0,35,11
+HYN00804,Grand Hyper - Kuwait,2,Regular mid-size customers,357.696,0.010733536701726049,5,5,7.4,26,10
+HYN00806,Grand Hyper - AL Mangaf,2,Regular mid-size customers,605.893,0.09947906216326682,11,11,6.363636363636363,28,9
+HYN00807,Grand Hyper center - Hasawy,2,Regular mid-size customers,378.666,0.003565592427786885,5,5,6.8,17,7
+HYN00808,Grand Hyper - Khetan,2,Regular mid-size customers,366.071,0.08876813397986717,6,6,9.333333333333334,29,9
+HYN00809,Grand Hyper - Store,2,Regular mid-size customers,67864.495,0.06899915175609207,19,19,6.894736842105263,32,7
+HYN00810,Grand Hyper - Mahboula 1,2,Regular mid-size customers,689.975,0.050923251297118555,10,10,7.0,30,9
+HYN00811,Grand Hyper - Farwaniya,2,Regular mid-size customers,509.562,0.27052864848769426,13,13,7.6923076923076925,37,8
+HYN00812,Grand Hyper - AL RAI,2,Regular mid-size customers,409.207,0.13981543765240056,9,9,4.888888888888889,26,8
+HYN00813,Grand Hyper - Costo Khaitan,1,Occasional small buyers,62.777,0.21298548253641902,3,3,5.333333333333333,12,4
+HYN00815,Grand Hyper - Salmiya,1,Occasional small buyers,202.089,0.044017332563838135,4,4,5.25,14,8
+HYN00816,Grand Hyper - Riggai,2,Regular mid-size customers,215.936,0.07257531116589501,4,4,7.25,19,9
+HYN00817,Grand Hyper - Hawali Tunis Street,2,Regular mid-size customers,287.787,0.3405476131007349,10,10,7.2,38,9
+HYN00818,Grand Hyper - Hawali 3,2,Regular mid-size customers,392.643,0.20414665934275308,13,13,5.846153846153846,36,10
+HYN00819,Grand Hyper - Jahara,2,Regular mid-size customers,565.027,0.09542853026167282,14,14,5.857142857142857,31,10
+HYN00820,Grand Hyper - Souk Al Kabeer,1,Occasional small buyers,40.493,0.2877721884124248,2,2,9.0,18,7
+HYN00822,Grand Hyper - Costo Fahaheel,0,Return/credit-only accounts,-8.4,1.0,1,1,2.0,2,1
+HYN00824,Grand Hyper - Mahboula 2,2,Regular mid-size customers,1030.235,0.06856172625758429,13,13,8.307692307692308,33,11
+HYN00825,Grand Hyper - Shuwaikh,2,Regular mid-size customers,309.959,0.020360239063719775,4,4,6.25,23,8
+HYN00826,Grand Hyper - Sulaibiya,2,Regular mid-size customers,315.357,0.0507499616214703,5,5,8.0,24,9
+HYN00827,Grand Hyper - Hawali 4,0,Return/credit-only accounts,-3.896,1.0,2,2,1.5,3,3
+HYN00830,Grand Hyper -Egaila branch,3,Key accounts,4337.354,0.029284479689038294,18,18,15.944444444444445,48,10
+HYN00831,Grand Hyper-Mirqab,1,Occasional small buyers,86.368,0.0,1,1,10.0,10,6
+HYN00832,Grand Hyper -City-2(Al Watiya),1,Occasional small buyers,42.752,0.26731790916880893,3,3,3.3333333333333335,10,5
+HYN00833,Grand Hyper -Hawally-6,1,Occasional small buyers,249.401,0.07349592287831788,4,4,6.75,22,6
+HYN00834,Grand Hyper Farwaniya-3,2,Regular mid-size customers,144.285,0.4079789591163485,6,6,7.666666666666667,29,8
+HYN00835,Grand Hyper -Shaab,1,Occasional small buyers,200.765,0.05307121598739724,2,2,9.0,17,8
+HYN00836,Grand Hyper -Salwa,1,Occasional small buyers,15.216,0.0,1,1,2.0,2,2
+HYN00901,‎‪‪‪Lulu Hypermarket-Alrai.,3,Key accounts,17950.004,0.01172691735946705,24,24,17.375,70,11
+HYN00902,LuLu Hypermarket Dajeej,3,Key accounts,17031.037,0.03861815786746315,24,24,24.166666666666668,87,13
+HYN00903,LuLu Hypermarket Qurain,3,Key accounts,42970.85,0.007662921516973258,24,24,28.041666666666668,86,13
+HYN00904,Lulu Hypermarket-Egaila,3,Key accounts,31783.902,0.014227711681558591,24,24,25.958333333333332,81,13
+HYN00905,Lulu Hypermarket-Salmiya,3,Key accounts,6956.263,0.05086909188006637,24,24,11.916666666666666,68,12
+HYN00906,LuLu Hypermarket Jahra,3,Key accounts,30236.335,0.010482596127690445,24,24,28.0,90,13
+HYN00907,LuLu Hypermarket  -Warehouse Mina Abdullah,3,Key accounts,600859.211,4.243409695419625e-05,24,24,36.125,107,10
+HYN00908,Lulu Hypermarket-Khaitan,2,Regular mid-size customers,1122.679,0.14297415744318004,17,17,6.0,36,5
+HYN00909,LuLu Hypermarket - Express  - Farwaniya,2,Regular mid-size customers,538.628,0.37135947825315646,17,17,4.764705882352941,36,7
+HYN00910,LuLu Hypermarket  - Fahaheel,3,Key accounts,9503.95,0.05896202291752417,23,23,20.652173913043477,87,12
+HYN00911,LuLu Hypermarket Fahaheel International,0,Return/credit-only accounts,-28.187,1.0,1,1,6.0,6,2
+HYN00912,LuLu Hypermarket Xpress Salmiya,3,Key accounts,7347.744,0.009465675199111345,23,23,12.652173913043478,49,11
+HYN00914,Lulu Hypermarket Khairan branch,3,Key accounts,7672.358,0.021887933373176707,23,23,14.304347826086957,63,12
+HYN00915,LuLu Hypermarket - Express  - Kuwait City,1,Occasional small buyers,139.015,0.1619493727355482,3,3,5.0,13,4
+HYN00916,LuLu Hypermarket -Sabahiya,3,Key accounts,11956.784,0.006839698024640986,24,24,13.5,56,8
+HYN00917,LuLu Hypermarket - Hawali,3,Key accounts,6421.044,0.04173190884024239,23,23,12.565217391304348,61,11
+HYN01001,MAF Retail KWT Avenues,3,Key accounts,68882.152,0.00675280288687911,24,24,44.708333333333336,190,17
+HYN01002,MAF Retail KWT  360,3,Key accounts,59129.16,0.0029411041606966786,23,23,49.21739130434783,192,17
+HYN01003,MAF Retail KWT   Farwania,3,Key accounts,7620.362,0.036035384169720554,21,21,13.428571428571429,104,15
+HYN01004,MAF Retail KWT Salmya,3,Key accounts,29865.719,0.019017754447907518,23,23,30.52173913043478,133,15
+HYN01006,MAF Retail KWT  Sulibakhat,3,Key accounts,34647.606,0.00270175679675491,23,23,30.695652173913043,142,15
+HYN01007,MAF Retail KWT  Fintas,0,Return/credit-only accounts,-26.005,1.0,1,1,5.0,5,3
+HYN01008,MAF Retail KWT Hawally,1,Occasional small buyers,111.368,0.05218723404255319,2,2,1.5,3,3
+HYN01009,MAF Retail KWT Khiran,3,Key accounts,7741.044,0.005569217500083822,21,21,14.380952380952381,103,14
+HYN01101,Highway Center Warehouse,2,Regular mid-size customers,9439.473,0.0008246832098690161,9,9,4.888888888888889,20,8
+HYN01201,Al Ayesh Market-Dahar,3,Key accounts,45255.96,0.00994917081200866,23,23,47.95652173913044,171,21
+HYN01202,Al Ayesh Market Amghara,3,Key accounts,10003.228,0.0191228924811399,22,22,17.59090909090909,143,19
+HYN01203,AL Ayesh Market - Jaleeb Al Shuyoukh,3,Key accounts,5305.496,0.010486556371255354,17,17,14.0,75,16
+HYN01204,AL Ayesh Market - Warehouse Ahmadi,3,Key accounts,48705.157,0.0038997184975072623,17,17,8.941176470588236,52,12
+HYN04100,Golden Oscar,3,Key accounts,68755.718,0.00034187645479961156,13,13,48.38461538461539,148,16
+HYN04101,Golden Oscar -ABU HULIFA,3,Key accounts,43262.066,0.00013867039955055998,12,12,42.0,122,15
+HYN04102,Golden Oscar -Qurain,3,Key accounts,31622.225,0.0008547430641148611,12,12,40.5,100,13
+HYN04103,Golden Oscar -Shuwaikh,3,Key accounts,25466.472,0.0013826903450051807,12,12,35.666666666666664,98,12
+HYN04104,Golden Oscar -Jahra,2,Regular mid-size customers,2283.391,0.0,5,5,9.4,38,9
+HYN04105,Golden Oscar -Dajeej,3,Key accounts,4992.862,0.0,12,12,11.333333333333334,54,9
+HYN04500,London Central Market,3,Key accounts,9927.956,0.07987862277386498,16,16,24.5,69,7
+HYN06100,Yahaal Company,3,Key accounts,366096.456,0.0007969901585111042,24,24,68.29166666666667,143,5
+HYN06500,Al Mamlka Central market,3,Key accounts,10503.995,0.006542785216888061,19,19,14.105263157894736,78,12
+HYN07100,Alazezia marketing center,2,Regular mid-size customers,7334.991,0.004471671721450425,15,15,9.666666666666666,61,6
+HYN07400,Almajdaly market center,2,Regular mid-size customers,3210.04,0.0,7,7,10.857142857142858,48,5
+HYN07600,BAB AL HEND MARKET,2,Regular mid-size customers,1916.229,0.013080273955952381,20,20,3.55,11,5
+HYN08000,City Star Market,1,Occasional small buyers,190.732,0.0,1,1,8.0,8,4
+HYN08600,Jaeed Alharby market,3,Key accounts,31716.477,0.00019547530003614447,24,24,24.708333333333332,100,10
+HYN08700,JAMIEA.COM,0,Return/credit-only accounts,-16.884,1.0,2,2,1.0,2,1
+HYN08800,KARAZ for General Trading & Contracting Co.,2,Regular mid-size customers,4592.553,0.00017677672033465663,8,8,7.625,12,5
+HYN10000,Taw9eel,3,Key accounts,221772.988,0.0006710693774525998,24,24,69.91666666666667,170,17
+HYN10600,GAMEITCOM FOR DELIVERY,3,Key accounts,126398.021,0.005993387503400141,23,23,24.956521739130434,89,6
+HYN10800,Maqadhe Forfood catering,3,Key accounts,65154.735,0.002781478833252493,24,24,59.958333333333336,207,18
+HYN11500,KUWAIT MIDDLE EAST CENTRAL MARKET (PARENT),3,Key accounts,24343.773,0.0020221292915672587,11,11,24.90909090909091,106,20
+HYN11501,KUWAIT MIDDLE EAST CENTRAL MARKET (Showiakh),3,Key accounts,18040.378,0.001546574164440948,10,10,23.2,108,19
+HYN11502,KUWAIT MIDDLE EAST CENTRAL MARKET (Jahra),3,Key accounts,6899.854,0.0,6,6,15.333333333333334,43,11
+HYN11600,TIBA CENTRAL MARKET,2,Regular mid-size customers,3594.55,0.0,15,15,1.3333333333333333,5,2
+HYN11700,BUBYAN SHARKIYA CO,3,Key accounts,33768.235,0.006912100127784772,24,24,20.041666666666668,115,10
+HYN12000,DROPS GT CO,3,Key accounts,96270.122,0.0007513816953413048,18,18,73.11111111111111,219,19
+HYN12200,BUBYAN SHARKIYA CO ( BRANCH 2),3,Key accounts,15698.352,0.003915088108200644,19,19,12.421052631578947,79,9
+HYN12300,RAMEZ CENTRAL MARKET,3,Key accounts,41675.822,0.008817650636648779,3,3,54.666666666666664,82,14
+HYN12301,RAMEZ CENTRAL MARKET -Shouwaikh,3,Key accounts,116040.017,0.002855841418973396,22,22,51.13636363636363,116,14
+HYN12302,RAMEZ CENTRAL MARKET -Qurain,3,Key accounts,108919.595,0.002155953966640883,22,22,58.36363636363637,138,15
+HYN12303,RAMEZ CENTRAL MARKET -AL-AHMADY,3,Key accounts,65543.579,0.0018969926532574368,22,22,44.5,134,16
+HYN12304,RAMEZ CENTRAL MARKET -Al-Jahra,3,Key accounts,47071.026,0.005980311912651331,22,22,36.09090909090909,103,13
+HYN12305,RAMEZ CENTRAL MARKET -HAWALLY,3,Key accounts,6170.083,0.0145987546420638,22,22,9.136363636363637,61,13
+HYN12306,RAMEZ CENTRAL MARKET -SALMIYA,3,Key accounts,7966.752,0.017705161073872672,22,22,13.772727272727273,91,14
+HYN12307,RAMEZ CENTRAL MARKET -WHAREHOUSE,2,Regular mid-size customers,60529.3,0.0,15,15,4.0,16,5
+HYN12308,RAMEZ CENTRAL MARKET -West Jaleeb branch,2,Regular mid-size customers,1178.987,0.0,3,3,17.333333333333332,43,8
+HYN12400,GIFRANKO GEN TRAD CONTREST,3,Key accounts,19312.512,0.0,19,19,18.105263157894736,95,12
+HYN12600,GIFRANKO GEN TRAD CONTREST 2,3,Key accounts,19210.187,0.0093469091537672,23,23,14.608695652173912,87,12
+HYN12700,Yuehlia General Trading Company,3,Key accounts,14977.957,0.0003812817554043836,24,24,13.916666666666666,89,6
+HYN13001,SULTAN CENTER - KIB - WAREHOUSE,3,Key accounts,219093.251,0.0037260384297849456,22,22,27.0,148,15
+HYN13002,SULTAN CENTER - KIB - SALMIYA,2,Regular mid-size customers,519.114,0.13627832684436458,11,11,3.090909090909091,15,3
+HYN13003,SULTAN CENTER - KIB - SHARQ,2,Regular mid-size customers,1833.943,0.01230988797931926,15,15,4.933333333333334,40,8
+HYN13004,SULTAN CENTER - KIB - HAWALLY,3,Key accounts,4363.332,0.20046469568021752,18,18,14.11111111111111,115,14
+HYN13006,SULTAN CENTER - KIB - BOULEVARD SALMIYA,3,Key accounts,5441.366,0.12559716443211588,18,18,13.833333333333334,102,14
+HYN13007,SULTAN CENTER - KIB - MANGAF,3,Key accounts,6356.31,0.08581960487644569,23,23,12.695652173913043,121,14
+HYN13008,SULTAN CENTER - KIB - EGAILA,3,Key accounts,4866.394,0.029612179395145984,15,15,13.8,78,13
+HYN13009,SULTAN CENTER - KIB - FAHAHEEL,3,Key accounts,1520.292,0.15285896975117225,11,11,9.909090909090908,59,10
+HYN13011,SULTAN CENTER - KIB - AL-KOUT,3,Key accounts,2177.744,0.26275011637256146,18,18,10.11111111111111,101,14
+HYN13012,SULTAN CENTER - KIB - DHAJEEJ,3,Key accounts,7998.774,0.06352465374077972,20,20,16.1,118,14
+HYN13013,SULTAN CENTER - KIB - SHUWAIKH,3,Key accounts,6029.474,0.07456864690439997,21,21,13.380952380952381,96,14
+HYN13014,SULTAN CENTER - KIB - JAHRA,3,Key accounts,10258.749,0.01791903640939581,23,23,14.652173913043478,130,13
+HYN13015,SULTAN CENTER - KIB - SULAIBIYA,3,Key accounts,4095.244,0.15699155106782944,20,20,9.25,85,13
+HYN13016,SULTAN CENTER - KIB - SALWA,1,Occasional small buyers,130.16,0.18895846963890706,3,3,2.6666666666666665,5,1
+HYN13017,SULTAN CENTER - KIB - JABRIYA,1,Occasional small buyers,310.832,0.018869353871405575,7,7,2.4285714285714284,8,1
+HYN13018,SULTAN CENTER - KIB - Adailiya,1,Occasional small buyers,276.102,0.003547647833697241,4,4,2.25,5,1
+HYN13019,SULTAN CENTER - KIB - GATE MALL,1,Occasional small buyers,68.645,0.0,1,1,4.0,4,2
+HYN13100,Golden Oscar - LuLuat Al Qurain,2,Regular mid-size customers,911.131,0.05997449605988887,6,6,6.166666666666667,32,7
+HYN13500,AL BARAKAT CARTIFIED,3,Key accounts,24848.844,0.0012225444004363474,15,15,22.533333333333335,92,13
+HYN13800,FURDTK Main Market,3,Key accounts,7271.208,0.0,17,17,17.58823529411765,60,9
+HYN14100,TIBA CENTRAL MARKET 2,1,Occasional small buyers,1982.5,0.0,6,6,1.0,2,2
+HYN14200,Nuvac International commercial Co,2,Regular mid-size customers,20490.5,0.0,12,12,6.083333333333333,16,5
+HYN14600,AL NADER,3,Key accounts,26844.961,0.011864380701434857,24,24,29.583333333333332,153,18
+HYN14800,WADI AL BAHA,2,Regular mid-size customers,961.296,0.0,4,4,12.25,32,10
+HYN15100,"Baqal Refrigeration, Warehousing and Supermarket Co.",1,Occasional small buyers,1033.316,0.05695594876081934,2,2,18.5,35,5
+HYN15200,SUHAIB GROUP,2,Regular mid-size customers,3650.25,0.0,10,10,2.1,9,4
+HYN15300,Value Market,0,Return/credit-only accounts,60.705,0.9269253640791307,2,2,17.0,33,10
+HYN15600,4 Save Mart,1,Occasional small buyers,400.0,0.0,1,1,2.0,2,2
+HYN15700,Kazma Plus General Trading Co.,3,Key accounts,51123.519,0.002157743902792495,24,24,45.333333333333336,181,19
+HYN16000,Mango Hyper Central Market.,2,Regular mid-size customers,3020.667,0.00019528295672959962,15,15,7.6,39,7
+HYN16100,National care,2,Regular mid-size customers,57207.933,0.0008839204698617473,24,24,11.291666666666666,30,6
+HYN16300,General Ocean General Trading Company,1,Occasional small buyers,4685.0,0.0,1,1,7.0,7,4
+HYN16400,Metro Pack for household and consumer tools and pots,2,Regular mid-size customers,35959.5,0.0,24,24,4.666666666666667,20,4
+HYN16500,SOUQ AL SARHAN,2,Regular mid-size customers,3656.614,0.0,8,8,4.0,23,7
+HYN16600,ORCHIDIA COMPANY,1,Occasional small buyers,2576.1,0.0,1,1,11.0,11,6
+HYN16700,Central Gulf Corner Food Market,1,Occasional small buyers,247.491,0.0,2,2,6.5,8,2
+HYN16800,EMIRAIN  GENERAL TRADING COMPANY,1,Occasional small buyers,12950.0,0.0,11,11,1.0,1,1
+HYN16900,FRUITELLO COMPANY FOR PACKAGING AND PACKAGING,1,Occasional small buyers,180.915,0.0,1,1,3.0,3,2
+HYN17100,BASMA HOME CENTRAL MARKET COMPANY,1,Occasional small buyers,538.25,0.0,2,2,5.0,6,3
+HYN17200,MITHAQ GROUP FOR WHOLESALE AND RETAIL TRADING CO.,1,Occasional small buyers,191.097,0.10763634325953668,2,2,14.5,27,11
+HYN17300,AL TAWHID AND ALNOOR COMPANY FOR RETAIL FOODSTUFFS,1,Occasional small buyers,113.782,0.0,1,1,7.0,7,3
+HYN17400,TOP HAWK COMPANY FOR GENERAL TRADE AND CONTRACTING,1,Occasional small buyers,6022.5,0.0,1,1,10.0,10,5
+HYN17501,MEEM CENTRAL MARKET COMPANY-ALRAIE,3,Key accounts,7040.136,0.018866935841269115,4,4,38.25,115,13
+HYN17503,MEEM CENTRAL MARKET COMPANY QURAIN,3,Key accounts,4823.885,0.0,3,3,44.333333333333336,110,13
+HYN17600,NINJA CART CO FOR Wholesale Retail  And Retail Trade Of Foodstuffs,3,Key accounts,16321.572,0.0,2,2,117.5,151,16
+HYN17700,SAAF KUWAIT FOODSTUFF COMPANY (QURAIN),3,Key accounts,1387.996,0.0,1,1,56.0,56,13
+INK21800,MISHREF CO-OP.Private Label,2,Regular mid-size customers,33627.269,0.0011211046388786268,17,17,15.411764705882353,25,6
+INK22000,Saad Al-Abdulla co-op - Private.L,1,Occasional small buyers,64553.79,0.0,3,3,4.666666666666667,5,3
+INK22300,Sabah Al-Salem Co-op Private Lable,2,Regular mid-size customers,167029.4,0.0,7,7,6.0,7,4
+INK22400,Al-Khaldiya co-op - PL,2,Regular mid-size customers,124581.924,0.0,10,10,4.7,5,3
+INN00100,Afrah Al-Khalij Restaurants,2,Regular mid-size customers,8901.96,0.0,11,11,1.3636363636363635,5,2
+INN00500,AL KHALEEJ EXPO,2,Regular mid-size customers,42769.25,0.0,16,16,6.75,28,6
+INN00700,Al- Saif Hospital,1,Occasional small buyers,3168.0,0.0,3,3,1.0,1,1
+INN01000,AL-Amanah CO.,2,Regular mid-size customers,100095.25,0.0,23,23,4.695652173913044,30,7
+INN01100,AL-Arabi hotels Supply,1,Occasional small buyers,15473.75,0.0,2,2,15.5,23,4
+INN02100,AL-KHARAFI GLOBAL TRAD. & CONT. CO.,1,Occasional small buyers,143.75,0.0,4,4,1.0,1,1
+INN02600,Al-Muwasat Hospital,2,Regular mid-size customers,16831.12,0.0,23,23,1.608695652173913,3,3
+INN02700,AL-RAWI CO.,2,Regular mid-size customers,16269.001,0.0,7,7,7.714285714285714,31,8
+INN04200,AL WAHA FOR cigarettes and tobacco co.,1,Occasional small buyers,10687.5,0.0,3,3,1.0,1,1
+INN04900,Bihar Al-Baraka Restaurants,2,Regular mid-size customers,3811.25,0.0,10,10,2.1,9,4
+INN05600,CROWNE PLAZA HOTEL,1,Occasional small buyers,231.23,0.46378962502608817,4,4,1.75,4,3
+INN05900,FALCON PALACE CO.,1,Occasional small buyers,2363.425,0.0,4,4,6.0,18,4
+INN06500,FOODEX INTERNATIONAL TRADING CO.,2,Regular mid-size customers,17792.5,0.0,10,10,1.4,5,2
+INN06800,Gulf Medical Services,2,Regular mid-size customers,28336.784,0.0,23,23,9.304347826086957,29,2
+INN06900,Hadi Hospital,1,Occasional small buyers,163.2,0.0,2,2,1.0,1,1
+INN07000,Hashim Hashim rest.,1,Occasional small buyers,1456.0,0.0,4,4,4.25,11,4
+INN07200,Hilton kuwait resort,1,Occasional small buyers,580.25,0.0,8,8,1.0,3,3
+INN07800,JAMAL TRADING CO. WLL-2,2,Regular mid-size customers,48750.0,0.0,12,12,1.0,1,1
+INN07900,Jumeirah Messilah Beach Hotel & Spa,2,Regular mid-size customers,13515.1,0.0,20,20,1.1,2,2
+INN08300,Koushary Abou Tarek,2,Regular mid-size customers,2687.65,0.0,7,7,4.571428571428571,15,3
+INN08400,KOUSHARY AL-SOHAJI RESTAURANTS CO.,1,Occasional small buyers,595.45,0.0,3,3,10.666666666666666,15,4
+INN08600,Koushary Jouha – Beirut Street,2,Regular mid-size customers,4987.487,0.0,19,19,11.947368421052632,22,7
+INN08700,Koushary Jouha - El Masry Restaurant,2,Regular mid-size customers,621.25,0.0,10,10,6.4,16,3
+INN08800,Koushary Jouha - Farwaniya,2,Regular mid-size customers,1981.45,0.0,15,15,12.0,22,5
+INN09500,Maxeem Trading Co.,1,Occasional small buyers,4473.75,0.0,5,5,2.2,6,3
+INN10000,Naz restaurants,2,Regular mid-size customers,5234.7,0.0,15,15,10.333333333333334,15,6
+INN10600,Royal Jet Plastic Products,1,Occasional small buyers,700.0,0.0,1,1,1.0,1,1
+INN10800,Saif Al-Arbiya Co.,2,Regular mid-size customers,257877.0,0.0,20,20,8.2,36,4
+INN11000,AL-NAHDAH INTERNATIONAL CO.,2,Regular mid-size customers,67032.883,0.0,18,18,5.666666666666667,30,7
+INN11200,Shisha King,2,Regular mid-size customers,3543.75,0.0,16,16,1.3125,2,1
+INN11300,Shisha Star,1,Occasional small buyers,534.375,0.0,3,3,1.0,1,1
+INN11800,Taiba Clinic,1,Occasional small buyers,991.45,0.0,9,9,1.0,1,1
+INN12000,The Regency Hotel,1,Occasional small buyers,989.5,0.0,5,5,1.4,4,3
+INN12200,Wok N Roll Restaurant,2,Regular mid-size customers,4177.75,0.0,10,10,1.3,5,2
+INN12500,Zafeer Rest.-Salmiya,2,Regular mid-size customers,3328.75,0.0,7,7,10.714285714285714,21,5
+INN12600,Abo hulaifa pharmacy,2,Regular mid-size customers,9658.189,0.014021386884801404,22,22,5.636363636363637,22,4
+INN13100,MOHAMED AL HAMMAD FINANCE MARKET **,1,Occasional small buyers,1100.525,0.0,2,2,2.5,4,3
+INN13800,Alahliya group Co.,1,Occasional small buyers,712.5,0.0,3,3,1.0,1,1
+INN13900,Al-Taleb Foodstuff Est.,2,Regular mid-size customers,8250.25,0.0,14,14,2.357142857142857,11,3
+INN14100,Haneel co.,2,Regular mid-size customers,7123.75,0.0,8,8,2.25,9,4
+INN14500,RAYAN MARKET,2,Regular mid-size customers,2648.125,0.0,12,12,1.0833333333333333,2,2
+INN14600,Shahrayar market,2,Regular mid-size customers,6108.75,0.0,8,8,1.125,5,3
+INN14800,Zafaraniya Central market,2,Regular mid-size customers,52829.7,0.0,23,23,2.608695652173913,22,6
+INN15300,Al-Rawdah co.,1,Occasional small buyers,7705.0,0.0,3,3,6.333333333333333,8,2
+INN15500,Castel Center,2,Regular mid-size customers,6924.2,0.0,9,9,5.0,32,8
+INN15600,Furat Al-Sham co.,2,Regular mid-size customers,3227.5,0.0,12,12,1.3333333333333333,7,2
+INN15800,Hot Pack co.,2,Regular mid-size customers,12755.0,0.0,10,10,3.7,9,3
+INN15900,Jalboot Al-Kuwait for general trading,3,Key accounts,53117.215,0.0,23,23,6.260869565217392,51,10
+INN16000,Jana co.,2,Regular mid-size customers,79859.562,0.0,24,24,5.833333333333333,35,7
+INN16100,Kuwait agriculture co.,2,Regular mid-size customers,9931.0,0.0,19,19,1.8421052631578947,10,5
+INN16200,Kuwait agriculture co. (Bakery),1,Occasional small buyers,3600.0,0.0,5,5,1.2,3,1
+INN16400,RAMCO PACK CO.,2,Regular mid-size customers,19389.625,0.0,10,10,4.1,20,6
+INN16600,TOP PACK CO. FOR PAPER & PLASTIC PRODUCTS,2,Regular mid-size customers,102387.9,0.0,23,23,4.913043478260869,32,8
+INN16700,Yabroud International Co.,3,Key accounts,235414.389,0.0,24,24,14.375,49,8
+INN16800,TAGZIA GROUP,2,Regular mid-size customers,65144.0,0.0,24,24,1.75,5,3
+INN16900,Al Firdous National Pastry and Sweets Co. {CLOSED},2,Regular mid-size customers,13476.2,0.0,8,8,3.0,5,3
+INN17100,Al-Fidar Trading Co.,1,Occasional small buyers,500.0,0.0,1,1,1.0,1,1
+INN17200,Al-Ghunaim Trading Co. Ltd,1,Occasional small buyers,2005.0,0.0,4,4,1.5,2,2
+INN17600,Baker Group,2,Regular mid-size customers,16585.0,0.0,19,19,1.2105263157894737,3,2
+INN18200,Americana Kuwait Company for Restaurants WLL.,2,Regular mid-size customers,34482.25,0.0,18,18,1.8888888888888888,4,2
+INN18300,Naif Food Co. W.L.L,2,Regular mid-size customers,53558.65,0.0,24,24,3.1666666666666665,5,2
+INN18400,United Foodstuff Industries Group Co. k.s.c.c. (Sable),2,Regular mid-size customers,2090.29,0.0,12,12,1.3333333333333333,2,2
+INN18700,Al-Aqsa Int.Co. Hotels & Rest. Equipments W.L.L,2,Regular mid-size customers,53739.575,0.0,10,10,1.9,13,5
+INN18800,Alwazzan catering services,2,Regular mid-size customers,24079.25,0.0,22,22,1.7727272727272727,4,3
+INN18900,Ceasar Restaurants,2,Regular mid-size customers,40291.0,0.0,24,24,5.375,9,4
+INN19000,DRAIEH KUWAIT READY FOODSTUFF,1,Occasional small buyers,6114.75,0.0,4,4,3.0,6,4
+INN19600,Livestock transport trading co.,2,Regular mid-size customers,19411.2,0.0,19,19,1.0,2,1
+INN20000,Tariq Al-Ghanim Ltd.,2,Regular mid-size customers,8626.0,0.0,7,7,5.285714285714286,12,3
+INN20600,AL-KHALEEJ AL-ZAHABY FOR HOTELS & RESTAURANTS STUFF,2,Regular mid-size customers,18134.0,0.0,8,8,5.625,36,5
+INN20700,DAR JASSEM RESTAURANT COMPANY,2,Regular mid-size customers,26231.05,0.0015700947385649524,24,24,11.458333333333334,22,4
+INN20800,LAYALY UNITED TRADING CO.,1,Occasional small buyers,1725.85,0.0,3,3,5.0,14,5
+INN21000,QUALITY BAZAR,2,Regular mid-size customers,32108.75,0.0,22,22,2.7272727272727275,16,3
+INN21300,NETHAL INTERNATIONAL CO. FOR GEN. TRAD. & CONT,1,Occasional small buyers,1415.45,0.0,2,2,9.5,11,2
+INN21500,AL HAKIMI SUPER MARKET,3,Key accounts,3643.528,0.0,18,18,7.277777777777778,45,11
+INN21600,B2B FOOD STUFF CO. WLL,2,Regular mid-size customers,15459.5,0.04272578098393139,24,24,2.4166666666666665,11,2
+INN21800,Al-Daeyat finance food (KOUT),2,Regular mid-size customers,1380.146,0.0,7,7,6.285714285714286,29,4
+INN22000,SAF AL KUWAIT FOOD STUFF CO.,2,Regular mid-size customers,31235.0,0.0,18,18,3.2222222222222223,11,2
+INN22200,Dewan El Mamlaka resturant,2,Regular mid-size customers,2341.875,0.0,12,12,1.3333333333333333,5,4
+INN22400,Amal El Sham Restaurant,2,Regular mid-size customers,13034.15,0.0,24,24,1.9583333333333333,5,2
+INN22600,HAYA ELANDALUS RESTAURANT,2,Regular mid-size customers,2786.195,0.0,17,17,6.470588235294118,15,7
+INN23100,Al-Qotof General Trading Corporation,1,Occasional small buyers,1870.5,0.0,5,5,8.4,9,1
+INN24000,HAYA ELREKAY RESTAURANT,2,Regular mid-size customers,3568.0,0.0,14,14,1.6428571428571428,5,3
+INN24200,Alwensh-Jleeb,2,Regular mid-size customers,1750.85,0.0,15,15,6.133333333333333,15,3
+INN24300,Alzad Resturant - Jaber Al Ahmed,1,Occasional small buyers,1030.0,0.0,8,8,1.625,3,2
+INN24800,AL-REEF ALMASRY - SALMIYA,1,Occasional small buyers,400.1,0.0,2,2,3.5,5,4
+INN24900,AL-REEF ALMASRY - FARWANIYA,2,Regular mid-size customers,13731.2,0.0023069182115752797,22,22,8.181818181818182,25,5
+INN25000,KUWAIT TOWERS FOOD STUFF,2,Regular mid-size customers,8362.5,0.0,12,12,1.5833333333333333,3,2
+INN25100,SMASCO GENERAL TRADING CO.,2,Regular mid-size customers,9135.0,0.0,9,9,2.444444444444444,11,4
+INN25300,HAYA SAAD AL ABDALLA RESTAURANT,1,Occasional small buyers,1335.0,0.0,8,8,1.5,3,2
+INN25400,KOSHARY ABO TAREK-ALFARWANYA 2,2,Regular mid-size customers,3422.75,0.0,9,9,2.888888888888889,11,3
+INN25500,SHISHA AL-BAIRAQ,1,Occasional small buyers,356.25,0.0,2,2,1.0,1,1
+INN25800,AL-SHEMAM RESTAURANT AL -SHUWAIKH,1,Occasional small buyers,1350.0,0.0,2,2,1.5,3,1
+INN26200,NOUR SEN united general trading co.,2,Regular mid-size customers,29473.25,0.0,24,24,4.458333333333333,22,5
+INN26300,AL-BARAKA GROUP CO.,1,Occasional small buyers,1400.0,0.0,1,1,2.0,2,2
+INN26400,Shisha tag alex,1,Occasional small buyers,3206.25,0.0,5,5,1.0,1,1
+INN26600,Rukn al tayib For Houshold,2,Regular mid-size customers,20082.0,0.0,19,19,2.473684210526316,18,3
+INN26700,KOSHARY ABO TAREK-ALJALEEB,2,Regular mid-size customers,3309.75,0.0,8,8,2.875,11,3
+INN28900,Maysara al Kuwait,1,Occasional small buyers,3078.0,0.0,2,2,4.5,8,3
+INN29100,Maysaloun Central Market CO.,2,Regular mid-size customers,3624.55,0.0,19,19,3.5789473684210527,17,3
+INN29700,Aryana foodstuff,1,Occasional small buyers,2431.5,0.0,4,4,3.0,9,6
+INN30100,Gulf Mudeer Pack Co.,2,Regular mid-size customers,25708.8,0.002376790111000949,22,22,6.318181818181818,22,4
+INN30300,AL - Shemam resturant 2,2,Regular mid-size customers,6774.965,0.0,10,10,2.1,9,6
+INN30500,Koshary abo tarek Alsalmya resturant,2,Regular mid-size customers,3613.7,0.0,7,7,4.857142857142857,11,2
+INN31500,Al shemam Trading company ( Parent ),3,Key accounts,83298.3,0.0,11,11,14.454545454545455,43,10
+INN31501,AL-SHEMAM RESTAURANT AL -SHUWAIKH,2,Regular mid-size customers,11467.9,0.0,8,8,3.125,11,5
+INN31507,AL-SHEMAM RESTAURANT AL MUBARKYIA,2,Regular mid-size customers,21487.5,0.0,15,15,3.4,7,4
+INN31508,AL-SHEMAM RESTAURANT AL JAHRA,1,Occasional small buyers,1345.0,0.0,1,1,3.0,3,2
+INN31509,Al shemam Trading company,3,Key accounts,85770.76,0.012520398175141893,13,13,14.0,37,7
+INN31900,Koshry-abotarek Sharq,1,Occasional small buyers,2048.25,0.0,5,5,5.0,10,2
+INN32700,Kuwait Dairy Company K.S.C.- kdcow,2,Regular mid-size customers,145730.96,0.0,24,24,5.291666666666667,11,5
+INN34100,Koshary Abo tarek-Mahbulla,2,Regular mid-size customers,2438.25,0.0,8,8,3.375,10,2
+INN35800,Canary Islands Restaurant co.,2,Regular mid-size customers,1629.7,0.0,6,6,3.6666666666666665,10,6
+INN35900,BANQUIT INTERNATIONAL CATERING COMPANY,1,Occasional small buyers,4745.0,0.0,7,7,4.142857142857143,5,2
+INN36100,Divan Plus Co,2,Regular mid-size customers,46532.39,0.0,17,17,4.176470588235294,34,4
+INN36400,SAWSAN COMPANY,2,Regular mid-size customers,4421.5,0.0,23,23,3.5217391304347827,8,2
+INN36700,steek Restaurants Co2,1,Occasional small buyers,1151.1,0.0,5,5,4.0,8,1
+INN37100,Saif Al-Arbiya Co.  2,2,Regular mid-size customers,14216.25,0.0,15,15,2.3333333333333335,10,2
+INN37300,JAWHART TYBA CO.,2,Regular mid-size customers,1138.125,0.0,7,7,1.8571428571428572,7,5
+INN37400,CORDOBA CO.,2,Regular mid-size customers,6707.5,0.0,15,15,3.2,13,5
+INN37600,Wok N Roll Algabrya restaurant co.,1,Occasional small buyers,2112.5,0.0,5,5,1.4,4,2
+INN38400,AREEJ ALHUDA CO.,1,Occasional small buyers,1583.75,0.0,3,3,2.3333333333333335,5,3
+INN39300,PHARMAZONE,2,Regular mid-size customers,124391.628,0.0,18,18,11.0,50,3
+INN39400,GRAND SHAMALI CO.,1,Occasional small buyers,2667.0,0.0,3,3,2.0,6,5
+INN39500,Al-zad Resturant - Saad al abdullah,1,Occasional small buyers,1625.0,0.0,7,7,2.2857142857142856,3,3
+INN39900,Asnaf Trading Co.,3,Key accounts,611935.6,0.0,23,23,19.52173913043478,54,11
+INN40000,AKYAS MARKET CO.,1,Occasional small buyers,1321.25,0.0,1,1,7.0,7,2
+INN40001,AKYAS MARKET CO.-Kuwait Pack Market,2,Regular mid-size customers,44518.75,0.0,8,8,6.375,27,3
+INN40200,I Pack,2,Regular mid-size customers,13207.0,0.0,12,12,1.0,3,2
+INN40400,AL-SEEDAWI SWEETS FACTORIES CO,2,Regular mid-size customers,35356.0,0.0,22,22,1.0,1,1
+INN40500,Massad Company,1,Occasional small buyers,4515.0,0.0,10,10,1.0,1,1
+INN40600,Raad Trading and marketing company,2,Regular mid-size customers,6440.0,0.0,13,13,1.0,1,1
+INN40700,Arabian Beverage CO . Ltd,2,Regular mid-size customers,151312.75,0.0,24,24,3.8333333333333335,9,2
+INN40800,Arwa universal,2,Regular mid-size customers,1149.295,0.0,13,13,1.1538461538461537,2,2
+INN40900,jawad Abdullah alsaffar general trading and contracting Est,2,Regular mid-size customers,31653.65,0.0,14,14,2.357142857142857,5,4
+INN41000,SAFWAN MOHAMED JAMAL,2,Regular mid-size customers,54662.5,0.0,19,19,1.0526315789473684,2,1
+INN41100,MR. CLEAVERS FOR SALE MEAT AND POULTRY,2,Regular mid-size customers,2400.0,0.0,14,14,1.0,2,1
+INN41900,NEW SAFWA CO.,1,Occasional small buyers,150.0,0.0,2,2,1.0,1,1
+INN42100,Al-Huda Meat Company,1,Occasional small buyers,4480.0,0.0,9,9,1.0,2,1
+INN42200,B2B FOOD STUFF CO. WLL-Muhbulla,2,Regular mid-size customers,35439.975,0.0,24,24,8.125,26,7
+INN42500,Alex Pack General Trading Co.,2,Regular mid-size customers,51753.875,0.0,12,12,5.833333333333333,23,7
+INN42600,International Hospital,2,Regular mid-size customers,7692.08,0.0,22,22,1.0,1,1
+INN42800,OZ Meat Factory,1,Occasional small buyers,834.0,0.0,6,6,2.6666666666666665,5,4
+INN43000,Bubyian Home Co.,1,Occasional small buyers,4167.0,0.0,2,2,30.5,37,6
+INN43300,Ashraf Hamed Co.,1,Occasional small buyers,695.0,0.0,2,2,1.0,2,2
+INN43800,Zahrat tunis,1,Occasional small buyers,1929.8,0.0,6,6,3.6666666666666665,6,4
+INN43900,Al- Mantiq Est. For Plastic & Paper Products,2,Regular mid-size customers,8455.35,0.0,19,19,3.0526315789473686,18,4
+INN44100,Abraaj Water Company K.S.C.C,2,Regular mid-size customers,139572.34,0.0,24,24,1.7083333333333333,5,2
+INN44200,Nogum Halab,1,Occasional small buyers,483.5,0.0,5,5,5.0,9,5
+INN44300,Al-shemam restaurant Aljahra,1,Occasional small buyers,4305.0,0.0,6,6,2.1666666666666665,7,4
+INN44400,plactic world co.,1,Occasional small buyers,847.388,0.0,5,5,2.4,10,5
+INN44500,ARYANA 2 CO.,1,Occasional small buyers,1262.75,0.0,2,2,5.0,7,5
+INN44700,Watanyia Catering group,2,Regular mid-size customers,13690.4,0.0,11,11,1.9090909090909092,6,4
+INN44900,AL KARAM ALEARABIU,1,Occasional small buyers,890.4,0.0,1,1,1.0,1,1
+INN45100,Quality Z Pack,2,Regular mid-size customers,48856.25,0.0,19,19,3.8947368421052633,16,3
+INN45200,AL-Barqawi foundation for cleaning materials and tools,1,Occasional small buyers,1436.925,0.0,5,5,4.8,6,2
+INN45400,AL Madina International House Wares Co,2,Regular mid-size customers,3491.05,0.0,17,17,5.294117647058823,25,4
+INN45500,Kairouan special for household tools,2,Regular mid-size customers,2930.6,0.0,7,7,3.5714285714285716,14,5
+INN45600,Master Pack Market,1,Occasional small buyers,6905.0,0.0,5,5,1.6,5,3
+INN45700,CITY PACK,1,Occasional small buyers,825.0,0.0,2,2,1.0,1,1
+INN45800,Arkan integrated general trading and contracting co,2,Regular mid-size customers,20411.5,0.0,17,17,1.0,2,1
+INN45900,AL-HAMDAN RK CO.,1,Occasional small buyers,5700.0,0.0,8,8,1.0,1,1
+INN46000,Imani box co.,1,Occasional small buyers,91.25,0.0,2,2,1.0,2,2
+INN46200,Dar elbarka alasly,2,Regular mid-size customers,2501.5,0.0,15,15,3.4,18,8
+INN46300,Anwar Al Jazeera general trading co.,1,Occasional small buyers,1212.8,0.0,4,4,1.5,4,2
+INN46400,Tyba meat company,2,Regular mid-size customers,2945.0,0.0,16,16,1.0,2,1
+INN46500,Diamond Jewel Est.,1,Occasional small buyers,137.5,0.0,1,1,1.0,1,1
+INN46600,JANAT Company,1,Occasional small buyers,724.5,0.0,4,4,3.5,10,5
+INN46700,Rukn alssabil alhadi resturant.,2,Regular mid-size customers,3245.05,0.0,24,24,5.416666666666667,11,4
+INN46900,The Chinese Kuwaiti company,1,Occasional small buyers,100.0,0.0,1,1,4.0,4,1
+INN47000,Al waha Center for plastic and Paper products,2,Regular mid-size customers,21427.5,0.0,14,14,1.8571428571428572,7,2
+INN47100,Brence Embaba resturant,1,Occasional small buyers,84.5,0.0,2,2,3.0,4,3
+INN47200,Layaly Al zaman Algameel resturant,1,Occasional small buyers,129.0,0.0,4,4,3.75,7,5
+INN47400,Tobacco land cigarette co,1,Occasional small buyers,1853.75,0.0,3,3,1.6666666666666667,2,1
+INN47700,Loa'loat Al- Mawashi,1,Occasional small buyers,50.0,0.0,1,1,1.0,1,1
+INN47900,Fintas Co- Op Epic,1,Occasional small buyers,325.0,0.0,7,7,1.0,1,1
+INN48000,Nour almizan for meat,1,Occasional small buyers,50.0,0.0,1,1,1.0,1,1
+INN48200,Worood al misk company,2,Regular mid-size customers,3867.5,0.0,11,11,1.1818181818181819,2,2
+INN48300,AL MAWADA SOCIAL CHARIABLE ASSOCIATION,2,Regular mid-size customers,11141.957,0.0051110807319489065,10,10,4.7,20,3
+INN48400,CAKE HOUSE,2,Regular mid-size customers,1155.0,0.0,18,18,1.0555555555555556,2,1
+INN48500,Family Care Center,1,Occasional small buyers,700.0,0.0,1,1,1.0,1,1
+INN48600,Gift Star Co,1,Occasional small buyers,49.75,0.0,1,1,8.0,8,5
+INN48700,Tazweed United for Catering Services CO. W.L.L.,1,Occasional small buyers,308.0,0.0,3,3,1.0,1,1
+INN48800,alwazaan pharmacy,1,Occasional small buyers,1575.175,0.0,2,2,6.5,8,1
+INN48900,Asl National co.,2,Regular mid-size customers,11382.214,0.0,8,8,2.5,11,4
+INN49000,SUKANI CO .,1,Occasional small buyers,4200.0,0.0,2,2,1.0,1,1
+INN49100,AL-Ula Company,1,Occasional small buyers,87.0,0.0,1,1,1.0,1,1
+INN49200,Shah Khanh Resturant,1,Occasional small buyers,205.0,0.0,1,1,2.0,2,1
+INN49300,FALCON FOR MEAT,1,Occasional small buyers,500.0,0.0,1,1,1.0,1,1
+INN49400,Mohammed Nasser Al-Sanousi And Sons Trading Company,2,Regular mid-size customers,33049.8,0.0,15,15,1.9333333333333333,3,1
+INN49500,AL MELYUN CATERING,1,Occasional small buyers,500.0,0.0,1,1,1.0,1,1
+INN49700,CRAMELLO FLOWER COMPANY,2,Regular mid-size customers,8022.4,0.0,13,13,2.0,6,2
+INN49800,KUWAIT UNITED DAIRY COMPANY (KUDC),2,Regular mid-size customers,6940.36,0.0,10,10,1.3,4,3
+INN49900,ALHEZAM ALARBY MARKET CENTER COMPANY,1,Occasional small buyers,1065.0,0.0,4,4,3.0,7,2
+INN50000,KOUSHARY JOUHA ELMASRY RESTAURANT BLOCK 6,1,Occasional small buyers,134.75,0.0,2,2,6.5,11,2
+INN50100,NOOR AL-ASIL COMPANY,1,Occasional small buyers,1621.8,0.0,5,5,6.2,16,2
+INN50200,RIGHT SOURCE GENERAL TRADING COMPANY,1,Occasional small buyers,137.5,0.0,2,2,1.0,2,2
+INN50300,AL-BAYT ALAMER,1,Occasional small buyers,349.25,0.0,3,3,3.3333333333333335,5,2
+INN50400,SHAH KHANH COMPANY,1,Occasional small buyers,30.75,0.0,1,1,2.0,2,1
+INN50500,ENTREPRENEUR RESTAURANT MANAGEMENT COMPANY (ERMC ),1,Occasional small buyers,3820.7,0.0,7,7,1.1428571428571428,3,2
+INN50600,GOLDEN AL AISTABRAQ CO,1,Occasional small buyers,871.25,0.0,2,2,2.0,4,2
+INN50700,TDC GENERAL TRADING COMPANY,1,Occasional small buyers,225.0,0.0,1,1,1.0,1,1
+INN50800,UNITED BEVERAGES COMPANY,1,Occasional small buyers,66318.0,0.0,5,5,4.6,8,1
+INN51000,LAMI INTERNATIONAL COMPANY FOR WHOLESALE OF FRUITS AND VEGETABLES,2,Regular mid-size customers,6292.6,0.0,9,9,2.6666666666666665,4,3
+INN51100,S.K TECHNICAL GENERAL TRADING CO.,1,Occasional small buyers,300.0,0.0,1,1,1.0,1,1
+INN51200,KINGDOM RESTAURANTS COMPANY,2,Regular mid-size customers,568.05,0.7113640405477504,7,7,6.0,12,6
+INN51300,ALBAIRAK RESTAURANT,1,Occasional small buyers,3284.25,0.0055411727301630555,3,3,4.333333333333333,8,4
+INN51400,MAGIC PACK MARKET COMPANY,1,Occasional small buyers,550.0,0.0,1,1,1.0,1,1
+INN51500,STAR PACK WHOLESALE CO.FOR PLASTICS & PAPER PRODUCTS,1,Occasional small buyers,1055.0,0.0,3,3,1.3333333333333333,4,2
+INN51600,STAR FOR PLASTIC AND PAPER PRODUCTS,1,Occasional small buyers,272.75,0.0,2,2,5.0,6,3
+INN51700,MAROUJ AL KHAIR WHOLESALE AND RETAIL TRADE COMPANY,1,Occasional small buyers,500.0,0.0,1,1,1.0,1,1
+INN51900,SAAF KUWAIT COMPANY FOR WHOLESALE,1,Occasional small buyers,1640.0,0.0,2,2,2.5,4,2
+INN52000,WISSAM AL-KHAIR CO .,1,Occasional small buyers,4935.0,0.0,1,1,7.0,7,2
+INN52100,KUWAIT POLYMER COMPANY FOR PAPER AND PLASTIC PRODUCTS AND DERIVATIVES COMPANY,1,Occasional small buyers,250.0,0.0,1,1,1.0,1,1
+KUWLEBANEMBAS,LEBANESE EMBASSY KUWAIT,1,Occasional small buyers,3153.0,0.0,1,1,5.0,5,2
+MAR00100,Marketing Department,3,Key accounts,0.0,1.0,8,8,10.625,79,19
+MNG00100,FREE MANAGEMENT DEPARTMENT,3,Key accounts,0.0,1.0,12,12,8.75,75,20
+MOH00100,Moh-hpi,2,Regular mid-size customers,588316.268,0.003977883482510623,16,16,1.8125,10,2
+SAM00100,Sales Samples,3,Key accounts,0.0,1.0,23,23,29.695652173913043,323,23
+YA HALA BOOTH  PROD,YA HALA BOOTH  PRODUCTS,3,Key accounts,3054.981,0.30161135607572176,2,2,109.5,124,16

@@ -1,0 +1,11 @@
+{
+  "best_window_k": 12,
+  "mean_val_rmse": 171424.99337068637,
+  "val_r2": 0.21735587165372405,
+  "test_monthly_rmse": 182055.17697968474,
+  "test_monthly_r2": -1.5098025326870306,
+  "test_quarter_actual": 1872823.0129999998,
+  "test_quarter_predicted": 2305755.724,
+  "test_quarter_error_pct": 23.116584321895033,
+  "val_test_gap_pct": 6.201069867339501
+}

@@ -1,0 +1,10 @@
+# Dataset: contains real customer names and sales, so it is not published.
+# Put "Order_Items_2024_2025_Final Version.xlsx" in the project root to run the pipeline.
+*.xlsx
+data/
+
+# Python / OS
+__pycache__/
+*.pyc
+.DS_Store
+.env
