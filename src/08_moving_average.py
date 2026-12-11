@@ -45,6 +45,12 @@ def rmse(a, b):
     return float(np.sqrt(mean_squared_error(a, b)))
 
 
+def mape(actual, predicted):
+    """Mean absolute % error over the months (errors cannot cancel out)."""
+    actual, predicted = np.asarray(actual, float), np.asarray(predicted, float)
+    return float(np.mean(np.abs(predicted - actual) / np.abs(actual)) * 100)
+
+
 def load_data():
     df = pd.read_sql("SELECT month_index, net_sales FROM v_ma_monthly_sales ORDER BY month_index",
                      get_engine())
@@ -87,14 +93,13 @@ def main():
     monthly = pd.DataFrame({"actual": sales[TEST_MONTHS], "predicted": fc[TEST_MONTHS]})
     test_rmse = rmse(monthly.actual, monthly.predicted)
     gap = abs(test_rmse - best.mean_val_rmse) / best.mean_val_rmse
-    q_act, q_pred = monthly.actual.sum(), monthly.predicted.sum()
+    test_mape = mape(monthly.actual, monthly.predicted)
     metrics = {
         "best_window_k": k,
         "mean_val_rmse": float(best.mean_val_rmse), "val_r2": float(best.val_r2),
         "test_monthly_rmse": test_rmse,
         "test_monthly_r2": float(r2_score(monthly.actual, monthly.predicted)),
-        "test_quarter_actual": float(q_act), "test_quarter_predicted": float(q_pred),
-        "test_quarter_error_pct": float((q_pred - q_act) / q_act * 100),
+        "test_monthly_mape": test_mape, "test_monthly_accuracy": 100 - test_mape,
         "val_test_gap_pct": float(gap * 100),
         "test_minus_val_pct": float((test_rmse - best.mean_val_rmse) / best.mean_val_rmse * 100),
     }
@@ -102,8 +107,7 @@ def main():
     print("Test months (actual vs predicted):\n", monthly.round(0))
     print(f"Test monthly RMSE: {test_rmse:,.0f} | validation RMSE: {best.mean_val_rmse:,.0f} "
           f"| gap {gap*100:.1f}%")
-    print(f"Quarter total: actual {q_act:,.0f} vs predicted {q_pred:,.0f} "
-          f"({metrics['test_quarter_error_pct']:+.1f}%)")
+    print(f"Test monthly MAPE: {test_mape:.1f}% -> monthly accuracy {100 - test_mape:.1f}%")
 
     monthly.to_csv(RESULTS_DIR / "ma_test_monthly_predictions.csv")
     (RESULTS_DIR / "ma_summary.json").write_text(json.dumps(metrics, indent=2))
@@ -112,7 +116,7 @@ def main():
     rf = json.loads((RESULTS_DIR / "rf_summary.json").read_text())
     rf_monthly = pd.read_csv(RESULTS_DIR / "rf_test_monthly_predictions.csv", index_col="month_index")
     keys = ["mean_val_rmse", "val_r2", "test_monthly_rmse", "test_monthly_r2",
-            "test_quarter_error_pct", "val_test_gap_pct", "test_minus_val_pct"]
+            "test_monthly_mape", "test_monthly_accuracy", "val_test_gap_pct", "test_minus_val_pct"]
     comparison = pd.DataFrame({"Moving Average": [metrics[x] for x in keys],
                                "Random Forest": [rf[x] for x in keys]}, index=keys)
     comparison.to_csv(RESULTS_DIR / "model_comparison.csv")

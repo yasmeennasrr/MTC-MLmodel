@@ -48,7 +48,8 @@ def main():
         rows.append({"random_state": seed, "mean_val_rmse": val_rmse, "test_monthly_rmse": test_rmse,
                      "test_minus_val_pct": (test_rmse - val_rmse) / val_rmse * 100,
                      "gap_pct": abs(test_rmse - val_rmse) / val_rmse * 100,
-                     "quarter_error_pct": (m.predicted.sum() - m.actual.sum()) / m.actual.sum() * 100})
+                     "test_monthly_mape": rf.mape(m.actual, m.predicted),
+                     "test_monthly_accuracy": 100 - rf.mape(m.actual, m.predicted)})
     res = pd.DataFrame(rows)
     res.to_csv(RESULTS_DIR / "rf_seed_check.csv", index=False)
     print(res.round(1).to_string(index=False))
@@ -57,7 +58,7 @@ def main():
     print(f"\nPass one-sided rule (test at most 5% worse): {res.passes_one_sided_rule.sum()} of {N_SEEDS} | "
           f"absolute gap within 5%: {(res.gap_pct <= 5).sum()} of {N_SEEDS} seeds | "
           f"test better than validation: {(res.test_minus_val_pct < 0).sum()} of {N_SEEDS} | "
-          f"|quarter error| max {res.quarter_error_pct.abs().max():.1f}%")
+          f"monthly accuracy {res.test_monthly_accuracy.min():.1f}-{res.test_monthly_accuracy.max():.1f}%")
 
 
 if __name__ == "__main__":

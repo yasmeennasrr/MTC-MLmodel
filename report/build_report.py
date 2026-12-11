@@ -368,12 +368,14 @@ bullets([
     "We chose **expanding-window time-series cross-validation** (3 folds of one quarter each) plus a final "
     "untouched test quarter, because the forecast must predict the future from the past, the business plans "
     "by quarter, and only 24 months exist.",
-    f"The tuned Random Forest (grid search over 108 settings) missed the Q4 2025 total by only "
-    f"**{rf['test_quarter_error_pct']:+.1f}%**, against **{ma['test_quarter_error_pct']:+.1f}%** for the Moving "
-    f"Average. It passes our **one-sided overfitting rule**: the test error is only "
+    f"The tuned Random Forest (grid search over 108 settings) reached a **monthly accuracy of "
+    f"{rf['test_monthly_accuracy']:.1f}%** on the untouched test months (average absolute monthly error "
+    f"{rf['test_monthly_mape']:.1f}%), against **{ma['test_monthly_accuracy']:.1f}%** for the Moving Average. "
+    "Accuracy is 100% minus the average absolute error per month, so an over-forecast in one month cannot "
+    "cancel an under-forecast in another. It passes our **one-sided overfitting rule**: the test error is only "
     f"{rf['test_minus_val_pct']:+.2f}% above the validation error (limit +5%). A check with 20 random seeds "
-    f"confirms it: every seed passes (at most {seeds.test_minus_val_pct.max():+.1f}%), the quarter error always "
-    "stays within ±5%, and the model always beats the Moving Average (section 7.10).",
+    f"confirms it: every seed passes (at most {seeds.test_minus_val_pct.max():+.1f}%), monthly accuracy stays between "
+    f"{seeds.test_monthly_accuracy.min():.1f}% and {seeds.test_monthly_accuracy.max():.1f}%, and the model always beats the Moving Average (section 7.10).",
 ])
 
 # ----------------------------------------------------------------- 2
@@ -436,7 +438,7 @@ table(["Model", "Type", "How we check it", "Why this check"],
         "The goal is to describe what is bought together, not to predict a number, so rule strength is the measure"],
        ["Random Forest", "Supervised regression (forecast)",
         "**Expanding-window time-series cross-validation**, 3 folds of one quarter, then one untouched test "
-        "quarter. Monthly RMSE, R², quarter error %, one-sided 5% overfitting rule",
+        "quarter. Monthly RMSE, R², monthly accuracy (100% − MAPE), one-sided 5% overfitting rule",
         "Forecasts must be tested on the future, never on the past. See section 7.5"],
        ["Moving Average", "Baseline forecast",
         "Same 3 folds and same test quarter as the Random Forest",
@@ -821,7 +823,7 @@ table(["Segment", "Bundle strategy (from its influencers)", "Bundle ideas from s
 h1("7. Model 3: Sales forecast (Random Forest)")
 h2("7.1 The business question")
 para("Can we forecast next quarter's net sales, so that purchasing and warehouse planning can be done on "
-     "numbers rather than gut feeling? The answer is judged on **monthly and quarterly totals**, because "
+     "numbers rather than gut feeling? The answer is judged on **monthly totals**, because "
      "that is the level at which the business plans.")
 h2("7.2 How a Random Forest works")
 para("A Random Forest is a group of decision trees. Each tree learns a set of yes/no questions about the "
@@ -938,8 +940,12 @@ bullets([
 ], numbered=True)
 para("The best setting is then retrained on months 1–21 and scored once on months 22–24. Three measures are "
      "reported: **monthly RMSE** (typical miss per month, in currency, punishing large misses more), **R²** "
-     "(share of the month-to-month variation explained) and **quarter error %** (how far the quarter total is "
-     "off, the number a planner cares about).")
+     "(share of the month-to-month variation explained) and **monthly accuracy = 100% − MAPE**, where MAPE is "
+     "the mean absolute percentage error of the three test months. Monthly accuracy is our headline "
+     "performance number because it is easy to read and uses **absolute** errors: a month that is 10% too "
+     "high and a month that is 10% too low count as two 10% misses, not as zero. We deliberately do not use "
+     "the error on the quarter total as a performance number, because there over- and under-forecasts "
+     "cancel each other out and the model looks better than it is.")
 para("**Overfitting rule (one-sided).** The test RMSE may be at most **5% worse** than the mean validation RMSE: "
      "(test RMSE − validation RMSE) ÷ validation RMSE ≤ +5%. A much larger test error would mean the settings "
      "were fitted to the validation months rather than to the real pattern. A test error that is **lower** than "
@@ -1003,20 +1009,22 @@ h2("7.9 Results on the test quarter")
 table(["Month", "Actual", "Random Forest", "Error"],
       [[m, n0(a), n0(p_), f"{(p_ - a) / a:+.0%}"] for m, a, p_ in
        zip(["Oct 2025", "Nov 2025", "Dec 2025"], rf_pred.actual, rf_pred.predicted)]
-      + [["**Quarter**", f"**{n0(rf['test_quarter_actual'])}**", f"**{n0(rf['test_quarter_predicted'])}**",
-          f"**{rf['test_quarter_error_pct']:+.1f}%**"]],
+      + [["**Average absolute error (MAPE)**", "", "", f"**{rf['test_monthly_mape']:.1f}%**"],
+         ["**Monthly accuracy**", "", "", f"**{rf['test_monthly_accuracy']:.1f}%**"]],
       [3.0, 3.5, 3.5, 2.5], title="Random Forest on the test quarter.", align=["l", "r", "r", "r"])
 table(["Measure", "Validation (3 folds)", "Test (Oct–Dec 2025)"],
       [["Monthly RMSE", n0(rf["mean_val_rmse"]), n0(rf["test_monthly_rmse"])],
        ["R² (monthly)", f"{rf['val_r2']:.2f}", f"{rf['test_monthly_r2']:.2f}"],
+       ["Monthly accuracy (100% − MAPE)", "", f"{rf['test_monthly_accuracy']:.1f}%"],
        ["Test vs validation RMSE", "", f"{rf['test_minus_val_pct']:+.2f}% (limit +5%) → not overfitted"]],
       [4.0, 4.0, 6.0], title="Validation and test scores.", align=["l", "r", "r"])
 para(f"The test RMSE ({n0(rf['test_monthly_rmse'])}) is almost identical to the validation RMSE "
      f"({n0(rf['mean_val_rmse'])}), only {rf['test_minus_val_pct']:+.2f}% higher, well inside the +5% limit of the one-sided rule. The "
-     f"quarter total is off by only {rf['test_quarter_error_pct']:+.1f}%. The months are less accurate: the "
-     "model under-predicted October and November and over-predicted December by about 135K, because it had "
-     "never seen a return wave like the one in late 2025. Part of the quarter's accuracy therefore comes from "
-     "errors cancelling out, which is why we recommend using it for quarters, not single months. The lower "
+     f"three test months are missed by 10%, 8% and 29% in absolute terms, an average of "
+     f"{rf['test_monthly_mape']:.1f}%, so the **monthly accuracy is {rf['test_monthly_accuracy']:.1f}%**. The model "
+     "under-predicted October and November and over-predicted December by about 135K, because it had never "
+     "seen a return wave like the one in late 2025. December is the weak point; the absolute error keeps it "
+     "fully visible in the score instead of letting it be offset by the two under-forecasts. The lower "
      "test R² (0.33) reflects that the three test months are close together, so there is little variation to explain.")
 figure("rf_feature_importance.png", "Random Forest feature importance (final model).", width=12)
 para("The 30-day rolling average (≈0.16) and the month number (≈0.14) are the most used features: the "
@@ -1038,14 +1046,14 @@ table(["Measure over 20 seeds", "Median", "Range (min – max)"],
        ["Test vs validation RMSE", f"{seeds.test_minus_val_pct.median():+.0f}%",
         f"{seeds.test_minus_val_pct.min():+.0f}% – {seeds.test_minus_val_pct.max():+.1f}%"],
        ["Passes one-sided 5% rule", f"{int(seeds.passes_one_sided_rule.sum())} of {len(seeds)}", ""],
-       ["Q4 2025 total, error", f"{seeds.quarter_error_pct.median():+.1f}%",
-        f"{seeds.quarter_error_pct.min():+.1f}% – {seeds.quarter_error_pct.max():+.1f}%"]],
+       ["Monthly accuracy (100% − MAPE)", f"{seeds.test_monthly_accuracy.median():.1f}%",
+        f"{seeds.test_monthly_accuracy.min():.1f}% – {seeds.test_monthly_accuracy.max():.1f}%"]],
       [5.5, 3.0, 4.5], title="The chosen Random Forest refitted with 20 random seeds.", align=["l", "r", "r"])
 n_ok = int((seeds.gap_pct <= 5).sum())
 n_better = int((seeds.test_minus_val_pct < 0).sum())
 bullets([
-    f"**The quarter forecast is robust.** The Q4 total error stays between {seeds.quarter_error_pct.min():+.1f}% "
-    f"and {seeds.quarter_error_pct.max():+.1f}% for every seed, and the test RMSE ({k(seeds.test_monthly_rmse.min())}–"
+    f"**The accuracy is robust.** Monthly accuracy stays between {seeds.test_monthly_accuracy.min():.1f}% "
+    f"and {seeds.test_monthly_accuracy.max():.1f}% for every seed (our main run: {rf['test_monthly_accuracy']:.1f}%), and the test RMSE ({k(seeds.test_monthly_rmse.min())}–"
     f"{k(seeds.test_monthly_rmse.max())}) is always about half the Moving Average's {k(ma['test_monthly_rmse'])}. "
     "The conclusion that the Random Forest is the better forecast does not depend on luck.",
     f"**No sign of overfitting.** In {n_better} of {len(seeds)} seeds the **test error is lower** than the "
@@ -1083,8 +1091,8 @@ table(["Window k (months)", "Fold 1", "Fold 2", "Fold 3", "Mean RMSE", "R²"], r
       align=["c", "r", "r", "r", "r", "r"], fills=[NEW_FILL] + [None] * (len(rows) - 1))
 para(f"k = 12 is best: a full year evens out the January peak. Short windows fail badly in fold 1, where "
      f"they average the weak autumn months and miss January. On the test quarter the 12-month average "
-     f"over-forecast every month, because it keeps averaging the stronger 2024 months, and missed the "
-     f"quarter by {ma['test_quarter_error_pct']:+.1f}%.")
+     f"over-forecast every month, because it keeps averaging the stronger 2024 months: an average absolute "
+     f"error of {ma['test_monthly_mape']:.1f}%, so a monthly accuracy of {ma['test_monthly_accuracy']:.1f}%.")
 
 # ----------------------------------------------------------------- 9 comparison
 h1("9. Comparing the forecasting models")
@@ -1093,12 +1101,14 @@ table(["Measure", "Moving Average (k = 12)", "Random Forest"],
        ["Validation R²", f"{ma['val_r2']:.2f}", f"{rf['val_r2']:.2f}"],
        ["Test RMSE, monthly", n0(ma["test_monthly_rmse"]), n0(rf["test_monthly_rmse"])],
        ["Test R², monthly", f"{ma['test_monthly_r2']:.2f}", f"{rf['test_monthly_r2']:.2f}"],
-       ["Q4 2025 total, error", f"{ma['test_quarter_error_pct']:+.1f}%", f"{rf['test_quarter_error_pct']:+.1f}%"],
+       ["Test MAPE (average absolute monthly error)", f"{ma['test_monthly_mape']:.1f}%", f"{rf['test_monthly_mape']:.1f}%"],
+       ["**Monthly accuracy (100% − MAPE)**", f"**{ma['test_monthly_accuracy']:.1f}%**", f"**{rf['test_monthly_accuracy']:.1f}%**"],
        ["Test vs validation RMSE", f"{ma['test_minus_val_pct']:+.1f}%", f"{rf['test_minus_val_pct']:+.2f}%"]],
       [5.0, 4.5, 4.5], title="Both models on the same folds and the same test quarter.", align=["l", "r", "r"])
 figure("model_comparison_test.png", "Test quarter (Oct to Dec 2025): actual net sales against both models.", width=13)
-para("The Random Forest roughly halves the monthly error of the Moving Average on both validation and test, "
-     "and its quarter total is almost exact. It wins because it combines the current level (rolling "
+para(f"The Random Forest roughly halves the monthly error of the Moving Average on both validation and test, "
+     f"and its monthly accuracy is {rf['test_monthly_accuracy'] - ma['test_monthly_accuracy']:.0f} points higher "
+     f"({rf['test_monthly_accuracy']:.1f}% against {ma['test_monthly_accuracy']:.1f}%). It wins because it combines the current level (rolling "
      "averages) with the season (month number), while the Moving Average can only look backwards at a fixed "
      "window. We therefore recommend the Random Forest for quarterly planning, with the Moving Average kept "
      "as a simple sanity check.")
@@ -1129,7 +1139,8 @@ bullets([
     "**Make the recommender suggest other lines.** When an order is entered, suggest products from a different "
     f"line (Table {rec_table_no}) instead of another size of the same product.",
     "**Plan stock with the quarterly forecast.** Use the Random Forest for quarterly purchasing and warehouse "
-    "planning, with extra stock ahead of January, but not for single months. Retrain it every quarter with "
+    "planning, with extra stock ahead of January. Expect a single month to be off by about 16% on average "
+    "(monthly accuracy 84%), so keep a safety margin. Retrain it every quarter with "
     "the same expanding-window procedure as new data comes in.",
     "**Look closely at Baby Diapers and Facial Tissue.** Together they lost about 1.5M of gross sales in a "
     "year. Asking key accounts about price, competition and range would show whether demand has moved "
@@ -1139,7 +1150,7 @@ bullets([
 # ----------------------------------------------------------------- 11 limitations
 h1("11. Limitations and next steps")
 bullets([
-    "**Synthetic days.** Day-level patterns mean nothing, which is why we only report months and quarters.",
+    "**Synthetic days.** Day-level patterns mean nothing, which is why we only report monthly results.",
     "**Two years of data.** Each calendar month has been seen just twice, so seasonality is learned from two examples.",
     "**One test quarter.** Three months is a small test. Single runs vary with the random seed and slightly "
     "between scikit-learn versions; the one-sided rule passes for all 20 seeds tested (section 7.10).",

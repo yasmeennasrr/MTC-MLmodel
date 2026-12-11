@@ -280,7 +280,8 @@ frame(s, "Forecasting · testing method", "Why we test on the future: time-based
       "everything up to a point, validate on the next quarter, three times, then test once on the final "
       "quarter. It matches how the business will use the model, validates on quarters because the business "
       "plans by quarter, keeps every month of our short history, and covers three different seasons. We score "
-      "monthly RMSE, R squared and the quarter error, and the Moving Average is tested on exactly the same folds.")
+      "monthly RMSE, R squared and monthly accuracy, which is one hundred percent minus the average absolute "
+      "monthly error, so misses in different months cannot cancel out, and the Moving Average is tested on exactly the same folds.")
 rows = [["Random train/test split", "Uses the future to predict the past; lags leak", "Rejected"],
         ["Shuffled k-fold CV", "Same leakage; trains on 2025 to predict 2024", "Rejected"],
         ["Leave-one-out", "Leakage; scores single synthetic days", "Rejected"],
@@ -300,7 +301,7 @@ text(s, 8138160, 2240280, 3474720, 3931920,
       "**Same folds for the Moving Average:** a fair comparison."],
      size=11, color=INK, spacing=8)
 text(s, X0, 5303520, 7315200, 822960,
-     ["**Scored on monthly totals** (daily predictions summed): monthly RMSE, R², quarter error %. "
+     ["**Scored on monthly totals** (daily predictions summed): monthly RMSE, R², monthly accuracy = 100% − MAPE (absolute errors, so they cannot cancel out). "
       "**One-sided 5% rule:** test RMSE at most 5% above validation RMSE."],
      size=11, color=MUTED)
 new_slides["testing"] = s
@@ -505,15 +506,15 @@ for sh in res_slide.shapes:
         p.space_before = Pt(6)
         for t, b, c in [("Seed check (20 runs): ", True, GREEN),
                         (f"all {int(seeds.passes_one_sided_rule.sum())} pass the one-sided rule (test at most "
-                         f"{seeds.test_minus_val_pct.max():+.1f}% above validation); quarter error always within "
-                         f"±{seeds.quarter_error_pct.abs().max():.0f}%.", False, INK)]:
+                         f"{seeds.test_minus_val_pct.max():+.1f}% above validation); monthly accuracy always "
+                         f"{seeds.test_monthly_accuracy.min():.0f}–{seeds.test_monthly_accuracy.max():.0f}%.", False, INK)]:
             r = p.add_run()
             r.text = t
             r.font.name, r.font.size, r.font.bold = "Arial", Pt(11), b
             r.font.color.rgb = rgb(c)
 notes = res_slide.notes_slide.notes_text_frame
-notes.text = notes.text + (" We also refitted the chosen model with 20 different random seeds. The quarter error "
-    "always stayed within five percent, it always beat the moving average, and every run passed our one-sided "
+notes.text = notes.text + (" We also refitted the chosen model with 20 different random seeds. Monthly accuracy "
+    "always stayed between 83 and 87 percent, it always beat the moving average, and every run passed our one-sided "
     "rule. In 18 of 20 runs the test error was even lower than validation, because the January validation "
     "fold is the hardest to forecast. That is why the rule only fails a model whose test error is more than "
     "five percent worse, not one that does better.")
@@ -564,8 +565,26 @@ replace_text(slides[10], "0.03%", f"{rf['test_minus_val_pct']:+.2f}%")
 replace_notes(slides[10], "Validation and test errors are almost identical, so it passes our five percent rule.",
               "The test error is almost identical to validation, only 0.03 percent higher, so it passes our "
               "one-sided five percent rule.")
-replace_text(slides[12], "One test quarter. Three months is a small test; the 5% check can move by chance.",
-             "One test quarter. Three months is a small test; single runs vary with the random seed.")
+replace_text(slides[12], "Three months is a small test; the 5% check can move by chance.",
+             "Three months is a small test; single runs vary with the random seed.")
+replace_text(slides[12], "Only monthly and quarterly results are meaningful.", "Only monthly results are meaningful.")
+replace_notes(slides[12], "we only trust monthly and quarterly results.", "we only trust monthly results.")
+
+# ================================================================= performance = monthly accuracy (no cancelling errors)
+replace_text(slides[9], "Train on days, judge on quarters", "Train on days, judge on months")
+replace_notes(slides[9], "only monthly and quarterly totals.", "only monthly totals.")
+replace_text(slides[10], "Q4 total error", "Monthly accuracy")
+replace_text(slides[10], "+23.1%", f"{ma_sum['test_monthly_accuracy']:.1f}%")
+replace_text(slides[10], "+0.3%", f"{rf['test_monthly_accuracy']:.1f}%")
+replace_text(slides[10], "months are less accurate than the quarter. December was over-predicted by 135K.",
+             f"December was over-predicted by 135K (+29%). Monthly accuracy = 100% − average absolute monthly "
+             f"error, so this miss is counted in full.")
+replace_notes(slides[10], "and it missed the quarter by 23 percent.",
+              f"so its monthly accuracy is only {ma_sum['test_monthly_accuracy']:.0f} percent.")
+replace_notes(slides[10], "The Random Forest has half the error and got the quarter total within 0.3 percent.",
+              f"The Random Forest has half the error and a monthly accuracy of {rf['test_monthly_accuracy']:.0f} "
+              "percent: on average each month is off by about 16 percent. We use absolute monthly errors on "
+              "purpose, so an over-forecast in one month cannot hide an under-forecast in another.")
 replace_notes(slides[12], "so the five percent check can move by chance.",
               "so single runs vary with the random seed, although all 20 seeds we tried pass the one-sided rule.")
 

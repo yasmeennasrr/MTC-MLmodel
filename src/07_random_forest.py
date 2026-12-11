@@ -4,8 +4,10 @@
 Random Forest Regression to forecast sales.
 
   * Data comes from the PostgreSQL view v_rf_features (one row per synthetic day).
-  * The model learns DAILY net sales, but we only EVALUATE on monthly / quarterly
+  * The model learns DAILY net sales, but we only EVALUATE on monthly
     totals (daily predictions are summed up), because that is the business question.
+  * Headline performance = monthly accuracy = 100% - MAPE (mean absolute % error of the
+    test months). Absolute errors are used so over- and under-forecasts cannot cancel out.
 
 Time splits (month_index 1..24):
   Fold 1: train  1-12  | validate 13-15
@@ -86,6 +88,13 @@ def rmse(a, b):
     return float(np.sqrt(mean_squared_error(a, b)))
 
 
+def mape(actual, predicted):
+    """Mean absolute % error over the months. Each month's miss counts in full, so over- and
+    under-forecasts cannot cancel out (unlike a quarter-total error)."""
+    actual, predicted = np.asarray(actual, float), np.asarray(predicted, float)
+    return float(np.mean(np.abs(predicted - actual) / np.abs(actual)) * 100)
+
+
 def fit_predict(params, train, other):
     model = RandomForestRegressor(**params, random_state=RANDOM_STATE, n_jobs=-1)
     model.fit(train[FEATURES], train[TARGET])
@@ -122,13 +131,12 @@ def evaluate_on_test(df, params):
     test = df[df.month_index.isin(TEST_MONTHS)]
     model, pred = fit_predict(params, train, test)
     monthly = monthly_totals(test, pred)
-    quarter_actual, quarter_pred = monthly.actual.sum(), monthly.predicted.sum()
+    test_mape = mape(monthly.actual, monthly.predicted)
     metrics = {
         "test_monthly_rmse": rmse(monthly.actual, monthly.predicted),
         "test_monthly_r2": float(r2_score(monthly.actual, monthly.predicted)),
-        "test_quarter_actual": float(quarter_actual),
-        "test_quarter_predicted": float(quarter_pred),
-        "test_quarter_error_pct": float((quarter_pred - quarter_actual) / quarter_actual * 100),
+        "test_monthly_mape": test_mape,
+        "test_monthly_accuracy": 100 - test_mape,   # headline performance number
         "test_daily_rmse": rmse(test[TARGET], pred),
         "test_daily_r2": float(r2_score(test[TARGET], pred)),
     }
@@ -182,8 +190,8 @@ def main():
 
     print("\nTest months (actual vs predicted):\n", monthly.round(0))
     print(f"Test monthly RMSE: {metrics['test_monthly_rmse']:,.0f} | R2: {metrics['test_monthly_r2']:.3f}")
-    print(f"Quarter total: actual {metrics['test_quarter_actual']:,.0f} vs predicted "
-          f"{metrics['test_quarter_predicted']:,.0f} ({metrics['test_quarter_error_pct']:+.1f}%)")
+    print(f"Test monthly MAPE: {metrics['test_monthly_mape']:.1f}% -> "
+          f"monthly accuracy {metrics['test_monthly_accuracy']:.1f}%")
     print(f"Test RMSE vs validation RMSE: {worse*100:+.1f}% -> "
           f"{'OVERFITTING (test more than 5% worse)' if worse > OVERFIT_LIMIT else 'OK (test at most 5% worse)'}")
 
