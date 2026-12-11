@@ -1,9 +1,8 @@
 {
   "test_monthly_rmse": 94348.1650321909,
   "test_monthly_r2": 0.32593713349378417,
-  "test_quarter_actual": 1872823.0129999998,
-  "test_quarter_predicted": 1878275.50252,
-  "test_quarter_error_pct": 0.2911374690588712,
+  "test_monthly_mape": 15.848158684938793,
+  "test_monthly_accuracy": 84.1518413150612,
   "test_daily_rmse": 17924.619754537012,
   "test_daily_r2": -0.01170639380663041,
   "mean_val_rmse": 94317.86895030808,
@@ -16,5 +15,6 @@
     "min_samples_leaf": 5,
     "max_features": "sqrt",
     "criterion": "absolute_error"
-  }
+  },
+  "test_minus_val_pct": 0.03212125360760202
 }

@@ -1,7 +1,9 @@
 """
-Database connection settings, shared by all scripts.
-Defaults match a fresh Postgres.app install (user = your Mac username, no password).
-Override any of them with environment variables, e.g.  export PGPASSWORD=secret
+PostgreSQL connection shared by all scripts.
+
+Settings come from the standard PostgreSQL environment variables (PGHOST, PGPORT, PGUSER,
+PGPASSWORD, PGDATABASE). Without them it connects to localhost:5432 as the current OS user,
+database mtc_project. The password is never stored in the code.
 """
 
 import getpass

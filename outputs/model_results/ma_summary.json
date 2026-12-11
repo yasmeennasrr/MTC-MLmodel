@@ -4,8 +4,8 @@
   "val_r2": 0.21735587165372405,
   "test_monthly_rmse": 182055.17697968474,
   "test_monthly_r2": -1.5098025326870306,
-  "test_quarter_actual": 1872823.0129999998,
-  "test_quarter_predicted": 2305755.724,
-  "test_quarter_error_pct": 23.116584321895033,
-  "val_test_gap_pct": 6.201069867339501
+  "test_monthly_mape": 27.960911343969723,
+  "test_monthly_accuracy": 72.03908865603027,
+  "val_test_gap_pct": 6.201069867339501,
+  "test_minus_val_pct": 6.201069867339501
 }

@@ -1,0 +1,29 @@
+segment,rank,feature,z_score,direction
+Return/credit-only accounts,1,return_share,1.2915844525917297,above average
+Return/credit-only accounts,2,net_sales,-1.2509120485948204,below average
+Return/credit-only accounts,3,n_orders,-0.7596660025708203,below average
+Return/credit-only accounts,4,active_months,-0.7596660025708203,below average
+Return/credit-only accounts,5,n_categories,-0.7128465355946986,below average
+Return/credit-only accounts,6,lines_per_order,-0.6479764606430607,below average
+Return/credit-only accounts,7,n_products,-0.6323805929641994,below average
+Occasional small buyers,1,n_orders,-0.8503335589156062,below average
+Occasional small buyers,2,active_months,-0.8503335589156062,below average
+Occasional small buyers,3,return_share,-0.7970528087076697,below average
+Occasional small buyers,4,n_products,-0.7832113829217081,below average
+Occasional small buyers,5,n_categories,-0.5985920618099472,below average
+Occasional small buyers,6,lines_per_order,-0.5230843608318209,below average
+Occasional small buyers,7,net_sales,0.3693381295536829,above average
+Regular mid-size customers,1,return_share,-0.7741773648344431,below average
+Regular mid-size customers,2,net_sales,0.7286599238710777,above average
+Regular mid-size customers,3,n_orders,0.6312788205866399,above average
+Regular mid-size customers,4,active_months,0.6312788205866399,above average
+Regular mid-size customers,5,lines_per_order,-0.1553128714363811,below average
+Regular mid-size customers,6,n_categories,0.09043554130032243,above average
+Regular mid-size customers,7,n_products,-0.015105406216938675,below average
+Key accounts,1,n_products,1.401260725292104,above average
+Key accounts,2,lines_per_order,1.377957102361539,above average
+Key accounts,3,n_categories,1.307976289377803,above average
+Key accounts,4,n_orders,1.072761691922683,above average
+Key accounts,5,active_months,1.072761691922683,above average
+Key accounts,6,net_sales,0.9105514365577743,above average
+Key accounts,7,return_share,-0.6582846379130207,below average

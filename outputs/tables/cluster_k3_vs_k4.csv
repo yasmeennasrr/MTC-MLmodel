@@ -1,0 +1,5 @@
+segment,customers,k3_group_of_Return/credit-only accounts,k3_group_of_Key accounts,k3_group_of_Occasional small buyers
+Key accounts,270,0,270,0
+Regular mid-size customers,230,0,102,128
+Occasional small buyers,171,0,0,171
+Return/credit-only accounts,381,381,0,0

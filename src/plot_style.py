@@ -49,5 +49,4 @@ def apply():
     })
 
 
-# y-axis in thousands, e.g. 750K
 thousands = FuncFormatter(lambda v, _: f"{v / 1000:,.0f}K")

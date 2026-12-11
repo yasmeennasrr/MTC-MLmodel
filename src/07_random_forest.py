@@ -4,8 +4,10 @@
 Random Forest Regression to forecast sales.
 
   * Data comes from the PostgreSQL view v_rf_features (one row per synthetic day).
-  * The model learns DAILY net sales, but we only EVALUATE on monthly / quarterly
+  * The model learns DAILY net sales, but we only EVALUATE on monthly
     totals (daily predictions are summed up), because that is the business question.
+  * Headline performance = monthly accuracy = 100% - MAPE (mean absolute % error of the
+    test months). Absolute errors are used so over- and under-forecasts cannot cancel out.
 
 Time splits (month_index 1..24):
   Fold 1: train  1-12  | validate 13-15
@@ -17,7 +19,9 @@ Only day 1 is dropped (it has no previous day at all). For the rest of month 1 t
 view fills missing lags with the average of the history so far, so January 2024
 (the only January before validation) stays in the training data.
 
-Overfitting rule: |test RMSE - mean validation RMSE| / mean validation RMSE must be <= 5%.
+Overfitting rule (one-sided): (test RMSE - mean validation RMSE) / mean validation RMSE must be <= 5%.
+  The test error may be at most 5% WORSE than the validation error. A test error that is lower than
+  validation is not overfitting (it usually means the test quarter was easier), so it always passes.
 """
 
 import json
@@ -59,17 +63,17 @@ FOLDS = [  # (last training month, validation months)
 TEST_MONTHS = [22, 23, 24]
 
 PARAM_GRID = {
-    "n_estimators":     [100, 300],                     # more trees = more stable, slower
-    "max_depth":        [5, 10, None],                  # limits how complex each tree gets
-    "min_samples_leaf": [1, 5, 10],                     # bigger leaves = smoother, less overfitting
-    "max_features":     ["sqrt", 0.5, 1.0],             # features tried per split (randomness)
-    "criterion":        ["squared_error", "absolute_error"],  # MSE vs MAE split rule
+    "n_estimators": [100, 300],
+    "max_depth": [5, 10, None],
+    "min_samples_leaf": [1, 5, 10],
+    "max_features": ["sqrt", 0.5, 1.0],
+    "criterion": ["squared_error", "absolute_error"],
 }
 
 
 def load_data():
     df = pd.read_sql("SELECT * FROM v_rf_features ORDER BY day_index", get_engine())
-    df = df.dropna(subset=FEATURES).reset_index(drop=True)   # drops day 1 only
+    df = df.dropna(subset=FEATURES).reset_index(drop=True)
     return df
 
 
@@ -82,6 +86,13 @@ def monthly_totals(df_part, daily_pred):
 
 def rmse(a, b):
     return float(np.sqrt(mean_squared_error(a, b)))
+
+
+def mape(actual, predicted):
+    """Mean absolute % error over the months. Each month's miss counts in full, so over- and
+    under-forecasts cannot cancel out (unlike a quarter-total error)."""
+    actual, predicted = np.asarray(actual, float), np.asarray(predicted, float)
+    return float(np.mean(np.abs(predicted - actual) / np.abs(actual)) * 100)
 
 
 def fit_predict(params, train, other):
@@ -103,7 +114,7 @@ def grid_search(df):
             m = monthly_totals(val, pred)
             fold_rmse.append(rmse(m.actual, m.predicted))
             val_months.append(m)
-        pooled = pd.concat(val_months)  # all 9 validation months together
+        pooled = pd.concat(val_months)
         rows.append({**params,
                      "fold1_rmse": fold_rmse[0], "fold2_rmse": fold_rmse[1], "fold3_rmse": fold_rmse[2],
                      "mean_val_rmse": np.mean(fold_rmse),
@@ -120,13 +131,12 @@ def evaluate_on_test(df, params):
     test = df[df.month_index.isin(TEST_MONTHS)]
     model, pred = fit_predict(params, train, test)
     monthly = monthly_totals(test, pred)
-    quarter_actual, quarter_pred = monthly.actual.sum(), monthly.predicted.sum()
+    test_mape = mape(monthly.actual, monthly.predicted)
     metrics = {
         "test_monthly_rmse": rmse(monthly.actual, monthly.predicted),
         "test_monthly_r2": float(r2_score(monthly.actual, monthly.predicted)),
-        "test_quarter_actual": float(quarter_actual),
-        "test_quarter_predicted": float(quarter_pred),
-        "test_quarter_error_pct": float((quarter_pred - quarter_actual) / quarter_actual * 100),
+        "test_monthly_mape": test_mape,
+        "test_monthly_accuracy": 100 - test_mape,
         "test_daily_rmse": rmse(test[TARGET], pred),
         "test_daily_r2": float(r2_score(test[TARGET], pred)),
     }
@@ -153,11 +163,9 @@ def main():
     df = load_data()
     print(f"Rows used: {len(df)} days (months {df.month_index.min()}-{df.month_index.max()})")
 
-    # 1) grid search on the 3 validation folds
     results = grid_search(df)
     results.to_csv(RESULTS_DIR / "rf_grid_search.csv", index=False)
 
-    # squared_error vs absolute_error: best of each
     best_by_criterion = results.groupby("criterion").first()[["mean_val_rmse", "val_r2"]]
     print("\nBest validation RMSE per criterion:\n", best_by_criterion.round(1))
 
@@ -169,19 +177,20 @@ def main():
     print("\nBest parameters:", best_params)
     print(f"Mean validation monthly RMSE: {best.mean_val_rmse:,.0f} | validation R2: {best.val_r2:.3f}")
 
-    # 2) final model: train on months 1-21, test once on 22-24
     model, monthly, metrics = evaluate_on_test(df, best_params)
-    gap = abs(metrics["test_monthly_rmse"] - best.mean_val_rmse) / best.mean_val_rmse
+    worse = (metrics["test_monthly_rmse"] - best.mean_val_rmse) / best.mean_val_rmse
+    gap = abs(worse)
     metrics.update({"mean_val_rmse": float(best.mean_val_rmse), "val_r2": float(best.val_r2),
-                    "val_test_gap_pct": float(gap * 100), "overfitting": bool(gap > OVERFIT_LIMIT),
+                    "val_test_gap_pct": float(gap * 100), "test_minus_val_pct": float(worse * 100),
+                    "overfitting": bool(worse > OVERFIT_LIMIT),
                     "best_params": best_params})
 
     print("\nTest months (actual vs predicted):\n", monthly.round(0))
     print(f"Test monthly RMSE: {metrics['test_monthly_rmse']:,.0f} | R2: {metrics['test_monthly_r2']:.3f}")
-    print(f"Quarter total: actual {metrics['test_quarter_actual']:,.0f} vs predicted "
-          f"{metrics['test_quarter_predicted']:,.0f} ({metrics['test_quarter_error_pct']:+.1f}%)")
-    print(f"Validation vs test RMSE gap: {gap*100:.1f}% -> "
-          f"{'OVERFITTING (> 5%)' if gap > OVERFIT_LIMIT else 'OK (<= 5%)'}")
+    print(f"Test monthly MAPE: {metrics['test_monthly_mape']:.1f}% -> "
+          f"monthly accuracy {metrics['test_monthly_accuracy']:.1f}%")
+    print(f"Test RMSE vs validation RMSE: {worse*100:+.1f}% -> "
+          f"{'OVERFITTING (test more than 5% worse)' if worse > OVERFIT_LIMIT else 'OK (test at most 5% worse)'}")
 
     imp = plot_results(monthly, model)
     print("\nTop features:\n", imp.head(5).round(3))

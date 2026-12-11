@@ -37,8 +37,7 @@ from db_config import get_engine
 
 ps.apply()
 
-# numpy on macOS prints harmless "divide by zero in matmul" warnings; results are unaffected
-warnings.filterwarnings("ignore", category=RuntimeWarning)
+warnings.filterwarnings("ignore", message=".*encountered in matmul", category=RuntimeWarning)
 
 ROOT = Path(__file__).resolve().parents[1]
 FIG_DIR = ROOT / "outputs" / "figures"
@@ -62,7 +61,7 @@ def load_customers():
 
 def prepare(df):
     X = df[FEATURES].copy()
-    X["net_sales"] = np.sign(X.net_sales) * np.log1p(X.net_sales.abs())   # signed log
+    X["net_sales"] = np.sign(X.net_sales) * np.log1p(X.net_sales.abs())
     for c in ["n_orders", "active_months", "lines_per_order", "n_products", "n_categories"]:
         X[c] = np.log1p(X[c])
     return StandardScaler().fit_transform(X)
@@ -102,14 +101,13 @@ def main():
     # them, the elbow bends around 3-4, and silhouette (0.42) is still reasonable.
     K = 4
     km = KMeans(n_clusters=K, n_init=10, random_state=RANDOM_STATE).fit(X)
-    # rename clusters 0..3 by median net sales so names are stable and readable
+    # order clusters by median net sales so the names do not depend on K-Means' random labels
     order = df.assign(c=km.labels_).groupby("c").net_sales.median().sort_values().index
     names = ["Return/credit-only accounts", "Occasional small buyers",
              "Regular mid-size customers", "Key accounts"]
     df["cluster"] = pd.Series(km.labels_).map({c: i for i, c in enumerate(order)})
     df["segment"] = df.cluster.map(dict(enumerate(names)))
 
-    # cluster profiles in original units (medians are robust to the skew)
     profile = df.groupby(["cluster", "segment"]).agg(
         customers=("customer_id", "count"),
         total_net_sales=("net_sales", "sum"),
@@ -128,7 +126,6 @@ def main():
     pd.set_option("display.width", 200)
     print(f"\nCluster profiles (k={K}):\n", profile.round(2).T.to_string())
 
-    # PCA for the 2D picture
     pca = PCA(n_components=2, random_state=RANDOM_STATE)
     pcs = pca.fit_transform(X)
     var = pca.explained_variance_ratio_
