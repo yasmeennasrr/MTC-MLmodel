@@ -300,6 +300,19 @@ pairs = pd.read_csv(TAB / "mba_frequent_pairs.csv")
 PRODUCT_NAMES = set(pd.read_csv(TAB / "eda_product_sales.csv").product_name)
 recs_new = pd.read_csv(TAB / "mba_recommendations_new_lines.csv")
 bp = rf["best_params"]
+inf_main = pd.read_csv(TAB / "cluster_influencers_main.csv")
+inf_seg = pd.read_csv(TAB / "cluster_influencers_by_segment.csv")
+ranks = pd.read_csv(TAB / "cluster_feature_ranks.csv")
+anova = pd.read_csv(TAB / "cluster_feature_anova.csv")
+zsc = pd.read_csv(TAB / "cluster_feature_zscores.csv", index_col=0)
+basket = pd.read_csv(TAB / "cluster_basket_link.csv")
+chk = pd.read_csv(TAB / "cluster_influencer_checks.csv").iloc[0]
+seg_rules = (pd.read_csv(TAB / "mba_rules_by_segment.csv")
+             if (TAB / "mba_rules_by_segment.csv").exists() else None)
+
+
+def inf_seg_share(seg, feat):
+    return float(inf_seg[(inf_seg.segment == seg) & (inf_seg.feature == feat)]["share_%"].iloc[0])
 N_RULES = len(rules)
 n_same = (rules.group == "Same product line (sizes / packs)").sum()
 n_new = (~rules.already_sold).sum()
@@ -320,7 +333,7 @@ para("AI in Business, Final Project  |  Yasmeen Nasr, Judy Salim, Ann Rashed", s
 
 h2("Contents")
 for line in ["1. Summary", "2. Data and pipeline", "3. What the data shows",
-             "4. How we test each model, and why", "5. Model 1: Customer segmentation (K-Means and PCA)",
+             "4. How we test each model, and why", "5. Model 1: Customer segmentation (K-Means, PCA and influencers)",
              "6. Model 2: Market basket analysis (Apriori)", "7. Model 3: Sales forecast (Random Forest)",
              "8. Model 4: Moving Average baseline", "9. Comparing the forecasting models",
              "10. Recommendations", "11. Limitations and next steps",
@@ -339,6 +352,12 @@ bullets([
     "**Sales fell 17%** in 2025 (10.99M to 9.10M), led by Baby Diapers (−34%) and Facial Tissue (−36%). "
     "**Returns** rose from 0.7% to 4.0% of gross sales, almost all of it Baby Diapers in September to December 2025.",
     "**270 key accounts** (26% of customers) bring in **72% of net sales**. 381 accounts have only returns or credit notes.",
+    "**What decides a segment (SHAP on a surrogate model, 97% faithful to K-Means):** net_sales, return_share "
+    "and n_products carry about 63% of the influence. **Key accounts are defined by range** (n_products, "
+    "lines per order, categories), occasional buyers by **how rarely they order**, return-only accounts by "
+    "**negative sales and returns**. Key accounts place 51% of orders but 86% of order lines, so the basket "
+    "rules mostly describe their buying; regular mid-size customers are the target for range-widening bundles "
+    "and occasional buyers for small starter bundles.",
     f"**{n_same} of the {N_RULES:,} basket rules ({n_same / N_RULES:.0%})** only link sizes or pack types of one "
     "product line, which the business already sells as a range. None of the 10 combo SKUs it already sells "
     "(foil and cling film kits, the Camp Bundle) appears in any rule. "
@@ -421,7 +440,7 @@ table(["Model", "Type", "How we check it", "Why this check"],
       [2.6, 2.9, 5.4, 5.6], title="How each model is evaluated.")
 
 # ----------------------------------------------------------------- 5 K-Means
-h1("5. Model 1: Customer segmentation (K-Means and PCA)")
+h1("5. Model 1: Customer segmentation (K-Means, PCA and influencers)")
 h2("5.1 The business question")
 para("Who are our customers? We wanted a small number of groups that behave alike, so that each group "
      "can be served differently (account management, promotions, clean-up of the customer list).")
@@ -510,6 +529,88 @@ bullets([
     "around 128 products across 14 categories. They bought 16% less in 2025.",
     "**230 regular mid-size customers** add 26%. **171 occasional small buyers** add 2%.",
     "**381 return/credit-only accounts** (36% of the list) have no purchases at all, only returns or credit notes.",
+])
+
+# ----------------------------------------------------------------- 5.8 influencers
+SEG_ORDER = ["Key accounts", "Regular mid-size customers", "Occasional small buyers", "Return/credit-only accounts"]
+h2("5.8 Feature ranking and influencers")
+para("Knowing the four segments is not enough: we also want to know **which features decide** that a customer "
+     "belongs to a segment. K-Means has no feature importance of its own, so 10_cluster_influencers.py uses "
+     "three complementary methods on the same prepared features:")
+bullets([
+    "**Rank of features inside each cluster (z-scores).** Because the features are standardised, the average "
+    "of a cluster on each feature is a z-score: how many standard deviations the cluster sits above (+) or "
+    "below (−) all customers. Features are ranked by the size of that distance inside each cluster.",
+    "**Rank across all clusters (ANOVA F).** The F-statistic compares the spread between clusters with the "
+    "spread inside them, per feature. A high F means the feature separates the clusters well.",
+    "**Influencers (SHAP on a surrogate model).** We trained a Random Forest classifier that predicts each "
+    "customer's cluster from the 7 features, and explained it with SHAP values. SHAP splits every prediction "
+    "into the contribution of each feature. Averaged over all customers this gives the **main influencers**; "
+    "averaged over the customers of one cluster, for that cluster's prediction, it gives the **cluster-specific "
+    "influencers**. Permutation importance (how much accuracy drops when a feature is shuffled) is a second check.",
+])
+para(f"**Checks.** Refitting K-Means on the saved features reproduces the saved clusters exactly (adjusted Rand "
+     f"index {chk.kmeans_refit_ari:.2f}). The surrogate Random Forest predicts the K-Means cluster with "
+     f"**{chk.surrogate_cv_accuracy:.1%} accuracy** in 5-fold cross-validation (± {chk.surrogate_cv_std:.1%}), "
+     "so its explanations describe K-Means faithfully. Its settings (300 trees, depth 6) were fixed, not tuned: "
+     "the goal is to explain the clusters, not to predict new customers.")
+h3("Main influencers (all segments)")
+rows = []
+for r in inf_main.itertuples():
+    a = int(anova.loc[anova.feature == r.feature, "rank"].iloc[0])
+    pr = int(inf_main.permutation_importance.rank(ascending=False)[r.Index])
+    rows.append([int(r.rank), r.feature, f"{r._3:.0f}%", a, pr])
+table(["SHAP rank", "Feature", "Share of SHAP influence", "ANOVA F rank", "Permutation rank"], rows,
+      [2.0, 3.6, 3.6, 2.6, 2.8], title="Main influencers: how much each feature decides the segment.",
+      align=["c", "l", "r", "c", "c"], fills=[NEW_FILL] * 3 + [None] * 4)
+figure("cluster_influencers_main.png", "Main influencers: share of the total SHAP influence per feature.", width=12)
+top3 = inf_main.head(3)
+para(f"Three features do most of the work: **{top3.feature.iloc[0]}, {top3.feature.iloc[1]} and "
+     f"{top3.feature.iloc[2]}** together carry {top3['share_%'].sum():.0f}% of the influence. All three methods "
+     "agree on this top three, in slightly different order: ANOVA puts return_share first because the "
+     "return-only accounts are so far from everyone else, and permutation puts n_products first because it "
+     "alone tells key accounts from regular customers. n_categories is last: it moves together with "
+     "n_products, so once n_products is known it adds little.")
+h3("Rank of features across each cluster")
+zs = zsc.loc[SEG_ORDER]
+rows = []
+for seg in SEG_ORDER:
+    rr = ranks[ranks.segment == seg].sort_values("rank")
+    rows.append([seg] + [f"{f} ({'+' if v > 0 else '−'}{abs(v):.1f})" for f, v in zip(rr.feature, rr.z_score)][:4])
+table(["Segment", "Rank 1", "Rank 2", "Rank 3", "Rank 4"], rows, [3.4, 3.1, 3.1, 3.1, 3.1],
+      title="Most distinctive features per cluster (z-score: + above, − below the average customer).", size=8.5)
+figure("cluster_feature_heatmap.png", "Feature profile of each segment in z-scores (orange = above average, "
+       "purple = below).", width=15)
+h3("Cluster-specific influencers")
+rows = []
+for seg in SEG_ORDER:
+    rr = inf_seg[(inf_seg.segment == seg)].sort_values("rank").head(3)
+    rows.append([seg] + [f"{f} ({'avg' if abs(zs.loc[seg, f]) < 0.25 else 'high' if zs.loc[seg, f] > 0 else 'low'}) {s:.0f}%"
+                         for f, s in zip(rr.feature, rr["share_%"])])
+table(["Segment", "Influencer 1", "Influencer 2", "Influencer 3"], rows, [3.6, 4.1, 4.1, 4.1],
+      title="Top three influencers per segment (share of that segment's SHAP influence).", size=8.5,
+      fills=[NEW_FILL] * 4)
+figure("cluster_influencers_by_segment.png", "Cluster-specific influencers: how strongly each feature pushes "
+       "customers into their segment.", width=16)
+h2("5.9 Interpretation per segment")
+link = basket.set_index("segment") if "segment" in basket.columns else basket
+bullets([
+    "**Key accounts are decided by range, not only by money.** n_products (+1.4 SD) carries "
+    f"{inf_seg_share('Key accounts', 'n_products'):.0f}% of the push into this segment, followed by "
+    "lines_per_order (+1.4) and n_categories (+1.3). What makes a customer a key account is that it buys "
+    "**many products, in big orders, across many categories** (median 128 products, 21 lines per order, 14 "
+    "categories). Net sales follow from that. To grow an account into this segment, widen its range.",
+    "**Regular mid-size customers are the middle of the range.** n_products is again the top influencer, but "
+    "this time because it sits at the average (−0.0): wider than small buyers, much narrower than key "
+    "accounts. High net sales (+0.7), low returns and regular ordering (+0.6 active months) complete the "
+    "profile. They buy a median of 20 products in 5 categories: **loyal, but with room to widen**.",
+    "**Occasional small buyers are decided by how rarely they order.** Low return_share (they buy and keep), "
+    "low n_orders and low active_months (−0.9 each) are the top influencers: a median of 3 orders in two "
+    "years, 4 products in 2 categories. They are real buyers who simply do not come back often.",
+    "**Return/credit-only accounts are decided by two features.** Negative net sales (−1.3) and a return share "
+    f"near 100% (+1.3) carry {inf_seg_share('Return/credit-only accounts', 'net_sales') + inf_seg_share('Return/credit-only accounts', 'return_share'):.0f}% "
+    "of the push. Nothing else matters for them, which supports treating them as a data clean-up task, not a "
+    "customer group.",
 ])
 
 # ----------------------------------------------------------------- 6 MBA
@@ -644,6 +745,64 @@ rows = [[short(r.customer_buys), int(r["rank"]), short(r.recommend), pct(r.confi
 table(["Customer buys", "Rank", "Suggest (other line only)", "Confidence", "Lift"],
       rows, [5.0, 1.2, 5.5, 2.0, 1.4], title="Add-on suggestions from other product lines.",
       align=["l", "c", "l", "r", "r"])
+
+# ----------------------------------------------------------------- 6.9 segments x baskets
+h2("6.9 Linking the segment influencers to the basket rules")
+para("The two analyses meet in three features. **n_products, lines_per_order and n_categories**, the "
+     "influencers that define key accounts, describe exactly what Apriori looks at: how many different "
+     "products sit in one order. A customer that buys 128 products with 21 lines per order produces many "
+     "product pairs in every basket; a customer with 2 or 3 lines per order produces almost none. So the "
+     "segment influencers tell us **whose baskets the rules come from** and **who each bundle is for**.")
+rows = []
+for seg in SEG_ORDER:
+    r = link.loc[seg]
+    rows.append([seg, n0(r.customers), n0(r.orders), f"{r['share_of_orders_%']:.0f}%", f"{r['share_of_lines_%']:.0f}%",
+                 f"{r.median_products:.0f}", f"{r.median_categories:.0f}", f"{r.median_lines_per_order:.1f}",
+                 f"{r.share_3plus_categories:.0f}%"])
+table(["Segment", "Customers", "Orders", "Share of orders", "Share of order lines", "Median products",
+       "Median categories", "Median lines / order", "Buy ≥ 3 categories"], rows,
+      [3.3, 1.5, 1.4, 1.5, 1.6, 1.5, 1.6, 1.6, 1.6], size=8,
+      title="Segments seen through the basket: who places the orders and lines the rules are built on.",
+      align=["l", "r", "r", "r", "r", "r", "r", "r", "r"])
+ka = link.loc["Key accounts"]
+ob = link.loc["Occasional small buyers"]
+bullets([
+    f"**The rules mostly describe key-account baskets.** Key accounts place {ka['share_of_orders_%']:.0f}% of all "
+    f"orders but {ka['share_of_lines_%']:.0f}% of all order lines. Every one of them buys from 3 or more "
+    "categories. The cross-category rules (adult care, family care, mother and baby) are therefore their "
+    "buying pattern, driven by their top influencers n_products and lines_per_order.",
+    "**Regular mid-size customers are the gap.** They place 30% of orders but only 11% of lines (median 4.9 "
+    "lines per order, 5 categories). They know the business and order regularly, but buy a narrow range. "
+    "They are the best target for **range-widening bundles**: the bundle adds the line that key accounts "
+    "already buy next to the one they have.",
+    f"**Occasional small buyers barely appear in the rules.** All {n0(ob.orders)} of their orders together are "
+    "only slightly more than the 392 orders one rule needs at 5% support, and their median order has 2.5 lines. "
+    "Their top influencers are low n_orders and low active_months, so the lever is **frequency**: small "
+    "**starter bundles** of two lines from one need (paper, baby changing) that give a reason to reorder.",
+    "**Return/credit-only accounts** contribute almost no purchase lines; their orders are mostly returns, "
+    "which the basket view excludes. No bundle campaign.",
+])
+rows = [[seg, link.loc[seg].bundle_fit] for seg in SEG_ORDER]
+fit_ideas = {"Key accounts": "Adult care, family care, mother & baby (3-line versions)",
+             "Regular mid-size customers": "Adult care, paper bundle (add the missing line)",
+             "Occasional small buyers": "Paper bundle, baby changing (2 lines)",
+             "Return/credit-only accounts": "None"}
+table(["Segment", "Bundle strategy (from its influencers)", "Bundle ideas from section 6.7"],
+      [[s, f, fit_ideas[s]] for s, f in rows], [3.4, 7.6, 4.8],
+      title="Which bundle fits which segment.", size=8.5, fills=[NEW_FILL] * 3 + [OLD_FILL])
+if seg_rules is not None:
+    para(f"**Rules per segment.** Apriori was also rerun on each segment's own orders "
+         f"(outputs/tables/mba_rules_by_segment.csv, {len(seg_rules):,} rules). Strongest rule per segment:")
+    rows = []
+    for s, g in seg_rules.groupby("segment"):
+        r = g.sort_values("lift", ascending=False).iloc[0]
+        rows.append([s, short(r.if_bought) + " → " + short(r.then_buys), pct(r.confidence), f"{r.lift:.1f}", len(g)])
+    table(["Segment", "Strongest rule", "Conf.", "Lift", "Rules"], rows, [3.4, 7.8, 1.4, 1.2, 1.4], size=8.5)
+else:
+    para("**Next step: rules per segment.** 10_cluster_influencers.py also reruns Apriori separately on each "
+         "segment's orders when the database is available (it was not in the environment used for this "
+         "version). Rerunning it, then this report, adds a table of the strongest rule per segment here.",
+         color=MUTED)
 
 # ----------------------------------------------------------------- 7 RF
 h1("7. Model 3: Sales forecast (Random Forest)")
@@ -911,6 +1070,10 @@ bullets([
     "bundle** (hand towels + facial tissue + toilet paper), a **baby-bath bundle** (cotton roll + Darlings "
     "shampoo/cologne) and a **party/clean-up bundle** (table covers + garbage bags). Start with the 93 Active "
     "Shorts buyers without under pads and the 66 Facial Tissue buyers without hand towels.",
+    "**Match bundles to segments.** Pilot the 3-line bundles with key accounts (their wide baskets produce "
+    "these rules), offer range-widening bundles to the 230 regular mid-size customers, and small two-line "
+    "starter bundles to the 171 occasional buyers to make them reorder. Track n_products and lines per order "
+    "per customer: they are the features that move a customer into the key-account segment.",
     "**Make the recommender suggest other lines.** When an order is entered, suggest products from a different "
     f"line (Table {rec_table_no}) instead of another size of the same product.",
     "**Plan stock with the quarterly forecast.** Use the Random Forest for quarterly purchasing and warehouse "
@@ -931,6 +1094,9 @@ bullets([
     "**Bundles are associations, not proof.** A rule says products are bought together, not that a bundle will "
     "sell more. Test new bundles with a few key accounts first. Product lines were grouped by name, which can "
     "miss a line that is named differently.",
+    "**Influencers explain the clusters, not the customers' reasons.** SHAP explains how the surrogate model "
+    "reproduces K-Means; it shows which features separate the segments, not why customers behave as they do. "
+    "The basket link uses order and line counts per segment; segment-level rules need the database rerun.",
     "**Clustering features.** n_orders and active_months carry the same information here; a next version "
     "could replace one with recency (months since last order).",
     "**Missing context.** There is no data on promotions, competitor prices or stock levels, so we can describe "
@@ -965,7 +1131,8 @@ para("With the raw Excel file in the project root and PostgreSQL running:")
 for c in ["pip install -r requirements.txt", "python3 src/01_prepare_data.py", "python3 src/load_to_postgres.py",
           "python3 src/04_eda.py", "python3 src/05_market_basket_analysis.py", "python3 src/06_clustering_pca.py",
           "python3 src/07_random_forest.py", "python3 src/08_moving_average.py",
-          "python3 src/09_bundle_opportunities.py", "python3 report/build_report.py"]:
+          "python3 src/09_bundle_opportunities.py", "python3 src/10_cluster_influencers.py",
+          "python3 report/build_report.py"]:
     p = doc.add_paragraph()
     p.paragraph_format.space_after = Pt(0)
     r = p.add_run(c)

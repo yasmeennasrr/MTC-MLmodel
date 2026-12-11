@@ -380,22 +380,134 @@ text(s, 9052560, 2240280, 2587752, 3931920,
      size=11, spacing=8)
 new_slides["hyper"] = s
 
+# ================================================================= influencer slides (after K-Means detail)
+FIGS = ROOT / "outputs" / "figures"
+inf_main = pd.read_csv(TAB / "cluster_influencers_main.csv")
+inf_seg = pd.read_csv(TAB / "cluster_influencers_by_segment.csv")
+zsc = pd.read_csv(TAB / "cluster_feature_zscores.csv", index_col=0)
+blink = pd.read_csv(TAB / "cluster_basket_link.csv", index_col=0)
+chk = pd.read_csv(TAB / "cluster_influencer_checks.csv").iloc[0]
+SEG_ORDER = ["Key accounts", "Regular mid-size customers", "Occasional small buyers", "Return/credit-only accounts"]
+SEG_SHORT = {"Key accounts": "Key accounts", "Regular mid-size customers": "Regular mid-size",
+             "Occasional small buyers": "Occasional small", "Return/credit-only accounts": "Return/credit-only"}
+SEG_COL = {"Key accounts": GREEN, "Regular mid-size customers": "6E9C88",
+           "Occasional small buyers": "B08D1F", "Return/credit-only accounts": CORAL}
+
+
+def lvl(seg, f):
+    v = zsc.loc[seg, f]
+    return "avg" if abs(v) < 0.25 else "high" if v > 0 else "low"
+
+
+s = prs.slides.add_slide(BLANK)
+top3 = inf_main.head(3)
+frame(s, "Customers · influencers", "What decides each segment",
+      "Judy: K-Means tells us the groups but not why a customer lands in one. So we trained a Random Forest "
+      f"that predicts the cluster from the same seven features. It matches K-Means {chk.surrogate_cv_accuracy:.0%} "
+      "of the time in cross-validation, and explained it with SHAP values, which split each prediction into the "
+      "contribution of each feature. On the left, the main influencers across all segments: net sales, return "
+      f"share and number of products carry about {top3['share_%'].sum():.0f} percent of the decision. On the "
+      "right, the influencers per segment. Key accounts are decided by range: many products, big orders, many "
+      "categories; money follows from that. Regular mid-size customers sit in the middle of the range and order "
+      "regularly. Occasional buyers are decided by how rarely they order. And return-only accounts by negative "
+      "sales and returns, nothing else.")
+s.shapes.add_picture(str(FIGS / "cluster_influencers_main.png"), Emu(X0), Emu(1737360), width=Emu(4846320))
+text(s, X0, 4389120, 4846320, 1600200,
+     [f"**Surrogate Random Forest** predicts the K-Means cluster with {chk.surrogate_cv_accuracy:.0%} accuracy "
+      "(5-fold CV), explained with **SHAP**. Permutation importance and ANOVA give the same top three.",
+      "n_categories ranks last: it moves with n_products."],
+     size=11, color=MUTED, spacing=6)
+interp = {"Key accounts": "Decided by range: many products, big orders, many categories",
+          "Regular mid-size customers": "Middle of the range, regular ordering, high sales",
+          "Occasional small buyers": "Few orders, few months active; they buy and keep",
+          "Return/credit-only accounts": "Negative sales and ~100% returns; nothing else"}
+rows = []
+for seg in SEG_ORDER:
+    rr = inf_seg[inf_seg.segment == seg].sort_values("rank").head(3)
+    rows.append([SEG_SHORT[seg], "\n".join(f"{f} ({lvl(seg, f)}) {v:.0f}%" for f, v in zip(rr.feature, rr["share_%"])),
+                 interp[seg]])
+t = table(s, 5669280, 1737360, [1645920, 2286000, 2057400], ["Segment", "Top 3 influencers", "Interpretation"],
+          rows, size=10, row_h=0.95, colors={(i, 0): SEG_COL[sg] for i, sg in enumerate(SEG_ORDER)}, bold_cols=(0,))
+t.table.rows[0].height = Emu(int(0.36 * IN))
+text(s, 5669280, 5943600, 5989320, 320040, "% = share of the segment's SHAP influence. high/low/avg vs all customers.",
+     size=9, color=MUTED)
+new_slides["influencers"] = s
+
+s = prs.slides.add_slide(BLANK)
+frame(s, "Customers · feature ranking", "How each segment differs from the average customer",
+      "Judy: This heatmap ranks the features across the clusters. Each cell is a z-score: how many standard "
+      "deviations the segment sits above, in orange, or below, in purple, the average customer. Columns are "
+      "ordered by overall influence. Key accounts are far above average on everything to do with range: products, "
+      "lines per order and categories, all around plus 1.4. Regular customers are above average on sales and "
+      "regularity but exactly average on range. Occasional buyers are below average on frequency. Return-only "
+      "accounts are the mirror image: lowest net sales, highest return share. This is what we take into the "
+      "market basket analysis: range per order is what produces basket rules.")
+s.shapes.add_picture(str(FIGS / "cluster_feature_heatmap.png"), Emu(X0), Emu(1737360), width=Emu(7680960))
+bul = []
+for seg in SEG_ORDER:
+    rr = zsc.loc[seg].abs().sort_values(ascending=False).index[:3]
+    bul.append([(SEG_SHORT[seg] + ": ", {"bold": True, "color": SEG_COL[seg]}),
+                (", ".join(f"{f} {zsc.loc[seg, f]:+.1f}" for f in rr), {})])
+text(s, 8503920, 1828800, 3108960, 320040, "Top 3 features per segment", size=15, color=GREEN, bold=True)
+text(s, 8503920, 2286000, 3108960, 2743200, bul, size=11, spacing=10)
+text(s, 8503920, 4754880, 3108960, 1280160,
+     "Ranked by distance from the average (z-score). Range features (products, lines per order, categories) "
+     "set key accounts apart.", size=11, color=MUTED)
+new_slides["ranking"] = s
+
+# ================================================================= segments x baskets slide (after bundles)
+s = prs.slides.add_slide(BLANK)
+ka = blink.loc["Key accounts"]
+frame(s, "Market basket · segments", "Segments meet the basket rules",
+      "Judy: Here we link the two analyses. The features that define key accounts, number of products, lines "
+      "per order and categories, are exactly what basket rules are made of. Key accounts place "
+      f"{ka['share_of_orders_%']:.0f} percent of orders but {ka['share_of_lines_%']:.0f} percent of all order "
+      "lines, so the rules we found are mostly their buying pattern. That makes them the place to pilot the "
+      "three-line bundles. Regular mid-size customers order regularly but buy a narrow range, about 5 lines per "
+      "order, so they are the target for range-widening bundles that add the line key accounts already buy. "
+      "Occasional buyers barely appear in the rules; their problem is frequency, so small two-line starter "
+      "bundles give them a reason to come back. Return-only accounts get no campaign.")
+strategy = {"Key accounts": "Pilot 3-line bundles: adult care, family care, mother & baby",
+            "Regular mid-size customers": "Range-widening: add the missing line (adult care, paper)",
+            "Occasional small buyers": "2-line starter bundles (paper, baby changing) to reorder",
+            "Return/credit-only accounts": "No campaign; clean up accounts"}
+rows = []
+for seg in SEG_ORDER:
+    r = blink.loc[seg]
+    rows.append([SEG_SHORT[seg], f"{r['share_of_orders_%']:.0f}%", f"{r['share_of_lines_%']:.0f}%",
+                 f"{r.median_lines_per_order:.1f}", f"{r.median_categories:.0f}", strategy[seg]])
+table(s, X0, 1828800, [1828800, 1188720, 1371600, 1371600, 1188720, 4142232],
+      ["Segment", "Orders", "Order lines", "Lines / order", "Categories", "Bundle strategy"], rows,
+      size=11, row_h=0.55, colors={(i, 0): SEG_COL[sg] for i, sg in enumerate(SEG_ORDER)}, bold_cols=(0,),
+      fills=[LIGHT, None, None, GREYFILL])
+box(s, X0, 4846320, W, 1188720)
+text(s, X0 + 228600, 4983480, W - 457200, 960120,
+     [[("The link: ", {"bold": True, "color": GREEN}),
+       ("the influencers that define key accounts (n_products, lines_per_order, n_categories) are what Apriori "
+        f"counts. Key accounts place {ka['share_of_orders_%']:.0f}% of orders but {ka['share_of_lines_%']:.0f}% "
+        "of order lines, so the rules mostly describe their baskets.", {})],
+      "Orders and lines = share of all orders / order lines. Lines per order and categories = segment medians."],
+     size=12, spacing=6)
+new_slides["segbaskets"] = s
+
 # ================================================================= recommendations slide (old 12)
 rec = slides[11]
 for sh in rec.shapes:
     if sh.has_text_frame and sh.text_frame.text == "Sell the bundles":
         sh.text_frame.paragraphs[0].runs[0].text = "Launch new bundles"
     if sh.has_text_frame and sh.text_frame.text.startswith("Offer Under Pads"):
-        sh.text_frame.paragraphs[0].runs[0].text = ("Adult care, baby changing, paper, party: new pairs, "
-                                                    "not more sizes of one line.")
+        sh.text_frame.paragraphs[0].runs[0].text = ("New cross-line pairs. Pilot with key accounts, "
+                                                    "widen mid-size, starters for small buyers.")
 notes = rec.notes_slide.notes_text_frame
 notes.text = notes.text.replace(
     notes.text[notes.text.find("Fourth"):notes.text.find("Fifth")] if "Fourth" in notes.text and "Fifth" in notes.text else "~~",
     "Fourth, launch new bundles that cross product lines, such as adult care and baby changing, instead of "
-    "more sizes of one line, starting with the 93 Active Shorts buyers without under pads. ")
+    "more sizes of one line, matched to segments: pilot with key accounts, widen the range of mid-size "
+    "customers and give occasional buyers small starter bundles. ")
 
 # ================================================================= order and page numbers
-order = slides[:8] + [new_slides["kmeans"], slides[8], new_slides["bundles"], slides[9],
+order = slides[:8] + [new_slides["kmeans"], new_slides["influencers"], new_slides["ranking"], slides[8],
+                      new_slides["bundles"], new_slides["segbaskets"], slides[9],
                       new_slides["testing"], new_slides["features"], new_slides["hyper"]] + slides[10:]
 id_list = prs.slides._sldIdLst
 els = {int(el.get("id")): el for el in id_list}

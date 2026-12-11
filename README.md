@@ -23,6 +23,7 @@ src/
   07_random_forest.py        Random Forest sales forecast
   08_moving_average.py       Moving Average forecast + comparison with Random Forest
   09_bundle_opportunities.py splits basket rules into bundles already sold vs new bundle ideas
+  10_cluster_influencers.py  feature ranks per cluster, SHAP influencers, link segments to basket rules
 data/processed/              cleaned CSV (generated)
 outputs/
   figures/                   charts (generated)
@@ -33,7 +34,7 @@ report/
   build_report.py            rebuilds the report from outputs/
   figures/                   copies of the figures used in the report
 presentation/
-  Final_Presentation.pptx    18-slide deck with speaker notes
+  Final_Presentation.pptx    21-slide deck with speaker notes
   update_slides.py           adds the model-detail slides to the original 13-slide deck
   figures/                   copies of the figures used in the slides
 dashboard/                   Power BI file (to be added)
@@ -54,6 +55,7 @@ python3 src/06_clustering_pca.py
 python3 src/07_random_forest.py
 python3 src/08_moving_average.py
 python3 src/09_bundle_opportunities.py
+python3 src/10_cluster_influencers.py
 python3 report/build_report.py
 ```
 

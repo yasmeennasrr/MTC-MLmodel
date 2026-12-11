@@ -1,0 +1,5 @@
+segment,customers,orders,order_lines,median_products,median_categories,median_lines_per_order,share_3plus_categories,share_of_orders_%,share_of_lines_%,bundle_fit
+Key accounts,270,5358,136198.0,128.0,14.0,20.75877192982456,100.0,51.238404896241754,85.86487116927984,"Cross-category bundles of 2-3 lines (adult care, family care, mother & baby); their wide baskets create these rules. Use them as the first test accounts."
+Regular mid-size customers,230,3153,16947.0,20.0,5.0,4.920807453416149,80.0,30.152051257530843,10.684092069676394,"Range-widening bundles: add the missing line to what they already buy (adult care, paper). Most cross-sell gaps sit here."
+Occasional small buyers,171,546,1755.0,4.0,2.0,2.5,44.44444444444444,5.2213828057760345,1.1064248293079644,"Small starter bundles from one need (paper bundle, baby changing) to raise basket size and order frequency."
+Return/credit-only accounts,381,1400,3719.0,7.0,2.0,2.333333333333333,34.120734908136484,13.38816104045137,2.3446119317357947,No bundle campaign. Clean the accounts first.
