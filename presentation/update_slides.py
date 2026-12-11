@@ -465,19 +465,24 @@ frame(s, "Market basket · segments", "Segments meet the basket rules",
       "lines, so the rules we found are mostly their buying pattern. That makes them the place to pilot the "
       "three-line bundles. Regular mid-size customers order regularly but buy a narrow range, about 5 lines per "
       "order, so they are the target for range-widening bundles that add the line key accounts already buy. "
-      "Occasional buyers barely appear in the rules; their problem is frequency, so small two-line starter "
+      "When we rerun Apriori on each segment's own orders, key accounts produce 868 rules, 333 of them new "
+      "cross-line pairs. Mid-size customers produce only 13, and every one links sizes of the same line: they "
+      "never buy across lines, which is exactly why range-widening bundles fit them. "
+      "Occasional buyers produce no rules at all; their problem is frequency, so small two-line starter "
       "bundles give them a reason to come back. Return-only accounts get no campaign.")
 strategy = {"Key accounts": "Pilot 3-line bundles: adult care, family care, mother & baby",
             "Regular mid-size customers": "Range-widening: add the missing line (adult care, paper)",
             "Occasional small buyers": "2-line starter bundles (paper, baby changing) to reorder",
             "Return/credit-only accounts": "No campaign; clean up accounts"}
+seg_sum = pd.read_csv(TAB / "mba_rules_by_segment_summary.csv").set_index("segment")
 rows = []
 for seg in SEG_ORDER:
-    r = blink.loc[seg]
+    r, q = blink.loc[seg], seg_sum.loc[seg]
+    rules_txt = f"{q.rules:,} ({q.new_line_rules} new)" if q.rules else "0"
     rows.append([SEG_SHORT[seg], f"{r['share_of_orders_%']:.0f}%", f"{r['share_of_lines_%']:.0f}%",
-                 f"{r.median_lines_per_order:.1f}", f"{r.median_categories:.0f}", strategy[seg]])
-table(s, X0, 1828800, [1828800, 1188720, 1371600, 1371600, 1188720, 4142232],
-      ["Segment", "Orders", "Order lines", "Lines / order", "Categories", "Bundle strategy"], rows,
+                 f"{r.median_lines_per_order:.1f}", f"{r.median_categories:.0f}", rules_txt, strategy[seg]])
+table(s, X0, 1828800, [1828800, 1005840, 1188720, 1097280, 1005840, 1463040, 3502152],
+      ["Segment", "Orders", "Order lines", "Lines / order", "Categories", "Own rules", "Bundle strategy"], rows,
       size=11, row_h=0.55, colors={(i, 0): SEG_COL[sg] for i, sg in enumerate(SEG_ORDER)}, bold_cols=(0,),
       fills=[LIGHT, None, None, GREYFILL])
 box(s, X0, 4846320, W, 1188720)
@@ -486,9 +491,31 @@ text(s, X0 + 228600, 4983480, W - 457200, 960120,
        ("the influencers that define key accounts (n_products, lines_per_order, n_categories) are what Apriori "
         f"counts. Key accounts place {ka['share_of_orders_%']:.0f}% of orders but {ka['share_of_lines_%']:.0f}% "
         "of order lines, so the rules mostly describe their baskets.", {})],
-      "Orders and lines = share of all orders / order lines. Lines per order and categories = segment medians."],
+      "Own rules = Apriori rerun on each segment's own orders (new = cross-line pairs). Orders and lines = share "
+      "of all orders / lines; lines per order and categories = medians."],
      size=12, spacing=6)
 new_slides["segbaskets"] = s
+
+# ================================================================= results slide (old 11): seed check
+seeds = pd.read_csv(RES / "rf_seed_check.csv")
+res_slide = slides[10]
+for sh in res_slide.shapes:
+    if sh.has_text_frame and sh.text_frame.text.startswith("Best model"):
+        p = sh.text_frame.add_paragraph()
+        p.space_before = Pt(6)
+        for t, b, c in [("Seed check (20 runs): ", True, GREEN),
+                        (f"quarter error always within ±{seeds.quarter_error_pct.abs().max():.0f}%, test RMSE "
+                         f"{k(seeds.test_monthly_rmse.min())}–{k(seeds.test_monthly_rmse.max())}. The 0.03% gap was "
+                         f"lucky: median {seeds.gap_pct.median():.0f}%, test usually better than validation.", False, INK)]:
+            r = p.add_run()
+            r.text = t
+            r.font.name, r.font.size, r.font.bold = "Arial", Pt(11), b
+            r.font.color.rgb = rgb(c)
+notes = res_slide.notes_slide.notes_text_frame
+notes.text = notes.text + (" One more honest point: we refitted the chosen model with 20 different random seeds. "
+    "The quarter error always stayed within five percent and it always beat the moving average, but the "
+    "0.03 percent gap was a lucky draw; the typical gap is about 14 percent, and in 18 of 20 runs the test "
+    "error was lower than validation, because the January validation fold is the hardest to forecast.")
 
 # ================================================================= recommendations slide (old 12)
 rec = slides[11]

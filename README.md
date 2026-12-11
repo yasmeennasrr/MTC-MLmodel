@@ -24,6 +24,8 @@ src/
   08_moving_average.py       Moving Average forecast + comparison with Random Forest
   09_bundle_opportunities.py splits basket rules into bundles already sold vs new bundle ideas
   10_cluster_influencers.py  feature ranks per cluster, SHAP influencers, link segments to basket rules
+                             (+ Apriori per segment when the database is available)
+  11_rf_seed_check.py        refits the chosen Random Forest with 20 seeds (robustness check)
 data/processed/              cleaned CSV (generated)
 outputs/
   figures/                   charts (generated)
@@ -56,6 +58,7 @@ python3 src/07_random_forest.py
 python3 src/08_moving_average.py
 python3 src/09_bundle_opportunities.py
 python3 src/10_cluster_influencers.py
+python3 src/11_rf_seed_check.py
 python3 report/build_report.py
 ```
 

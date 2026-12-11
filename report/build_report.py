@@ -307,8 +307,9 @@ anova = pd.read_csv(TAB / "cluster_feature_anova.csv")
 zsc = pd.read_csv(TAB / "cluster_feature_zscores.csv", index_col=0)
 basket = pd.read_csv(TAB / "cluster_basket_link.csv")
 chk = pd.read_csv(TAB / "cluster_influencer_checks.csv").iloc[0]
-seg_rules = (pd.read_csv(TAB / "mba_rules_by_segment.csv")
-             if (TAB / "mba_rules_by_segment.csv").exists() else None)
+seg_rules = pd.read_csv(TAB / "mba_rules_by_segment.csv")
+seg_sum = pd.read_csv(TAB / "mba_rules_by_segment_summary.csv")
+seeds = pd.read_csv(RES / "rf_seed_check.csv")
 
 
 def inf_seg_share(seg, feat):
@@ -369,7 +370,10 @@ bullets([
     "by quarter, and only 24 months exist.",
     f"The tuned Random Forest (grid search over 108 settings) missed the Q4 2025 total by only "
     f"**{rf['test_quarter_error_pct']:+.1f}%**, against **{ma['test_quarter_error_pct']:+.1f}%** for the Moving "
-    f"Average. Its test error is within {rf['val_test_gap_pct']:.2f}% of its validation error, so it is not overfitted.",
+    f"Average. In our run its test error is within {rf['val_test_gap_pct']:.2f}% of its validation error. A check "
+    "with 20 random seeds shows the quarter error always stays within ±5% and the model always beats the Moving "
+    "Average, but the validation–test gap varies a lot (median 14%), mostly because the test quarter is easier "
+    "than the January validation fold (section 7.10).",
 ])
 
 # ----------------------------------------------------------------- 2
@@ -766,21 +770,43 @@ table(["Segment", "Customers", "Orders", "Share of orders", "Share of order line
       align=["l", "r", "r", "r", "r", "r", "r", "r", "r"])
 ka = link.loc["Key accounts"]
 ob = link.loc["Occasional small buyers"]
+h3("Apriori rerun on each segment's own orders")
+para("To test the link directly, 10_cluster_influencers.py reruns Apriori separately on the purchase orders of "
+     "each segment, with the same thresholds (support ≥ 5% of that segment's orders, confidence ≥ 50%, "
+     "lift ≥ 1.5, pairs of products), and sorts each rule into 'same product line' (already sold as a range) "
+     "or 'new cross-line pair', as in section 6.6.")
+rows = [[r.segment, n0(r.orders), n0(r.rules), n0(r.same_line_rules), n0(r.new_line_rules)]
+        for r in seg_sum.itertuples()]
+table(["Segment", "Purchase orders", "Rules", "Same line (already sold)", "New cross-line pairs"], rows,
+      [4.4, 2.6, 2.0, 3.4, 3.4], title="Basket rules found in each segment's own orders.",
+      align=["l", "r", "r", "r", "r"], fills=[NEW_FILL, None, None, OLD_FILL])
+ka_new = seg_rules[(seg_rules.segment == "Key accounts") & ~seg_rules.already_sold]
+ka_new = ka_new.assign(pair=ka_new.apply(lambda r: " + ".join(sorted([r.if_line, r.then_line])), axis=1))
+top_pairs = (ka_new.sort_values("lift", ascending=False).drop_duplicates("pair").head(6))
+rows = [[r.pair, short(r.if_bought) + " → " + short(r.then_buys), pct(r.confidence), f"{r.lift:.1f}"]
+        for r in top_pairs.itertuples()]
+table(["Product lines", "Strongest rule in key-account orders", "Conf.", "Lift"], rows, [5.0, 7.6, 1.4, 1.2],
+      title="Key accounts: strongest new cross-line pairs (one per pair of lines).", size=8.5,
+      align=["l", "l", "r", "r"], fills=[NEW_FILL] * len(rows))
+mid = seg_rules[seg_rules.segment == "Regular mid-size customers"]
+mid_lines = sorted(set(mid.if_line))
+ka_r, mid_r = seg_sum.set_index("segment").loc["Key accounts"], seg_sum.set_index("segment").loc["Regular mid-size customers"]
+ob_r = seg_sum.set_index("segment").loc["Occasional small buyers"]
+para("What this shows, segment by segment:")
 bullets([
-    f"**The rules mostly describe key-account baskets.** Key accounts place {ka['share_of_orders_%']:.0f}% of all "
-    f"orders but {ka['share_of_lines_%']:.0f}% of all order lines. Every one of them buys from 3 or more "
-    "categories. The cross-category rules (adult care, family care, mother and baby) are therefore their "
-    "buying pattern, driven by their top influencers n_products and lines_per_order.",
-    "**Regular mid-size customers are the gap.** They place 30% of orders but only 11% of lines (median 4.9 "
-    "lines per order, 5 categories). They know the business and order regularly, but buy a narrow range. "
-    "They are the best target for **range-widening bundles**: the bundle adds the line that key accounts "
-    "already buy next to the one they have.",
-    f"**Occasional small buyers barely appear in the rules.** All {n0(ob.orders)} of their orders together are "
-    "only slightly more than the 392 orders one rule needs at 5% support, and their median order has 2.5 lines. "
+    f"**The rules are key-account behaviour.** Key accounts place {ka['share_of_orders_%']:.0f}% of all orders but "
+    f"{ka['share_of_lines_%']:.0f}% of all order lines, and their own orders alone produce {n0(ka_r.rules)} rules, "
+    f"{n0(ka_r.new_line_rules)} of them new cross-line pairs. This is their top influencers (n_products, "
+    "lines_per_order, n_categories) seen from the basket side: wide orders create pairs.",
+    f"**Regular mid-size customers only buy within one line.** Their {n0(mid_r.orders)} purchase orders produce "
+    f"just {n0(mid_r.rules)} rules, and **all {n0(mid_r.same_line_rules)} link sizes of the same line** "
+    f"({', '.join(mid_lines)}). Not one cross-line pair. They place 30% of orders but only 11% of lines (median "
+    "4.9 lines per order). This is the clearest target for **range-widening bundles**: offer the line that key "
+    "accounts buy next to the one these customers already take, for example under pads next to Active Shorts.",
+    f"**Occasional small buyers produce no rules at all** ({n0(ob_r.orders)} purchase orders, median 2.5 lines). "
     "Their top influencers are low n_orders and low active_months, so the lever is **frequency**: small "
     "**starter bundles** of two lines from one need (paper, baby changing) that give a reason to reorder.",
-    "**Return/credit-only accounts** contribute almost no purchase lines; their orders are mostly returns, "
-    "which the basket view excludes. No bundle campaign.",
+    "**Return/credit-only accounts** have almost no purchase orders (10) and no rules. No bundle campaign.",
 ])
 rows = [[seg, link.loc[seg].bundle_fit] for seg in SEG_ORDER]
 fit_ideas = {"Key accounts": "Adult care, family care, mother & baby (3-line versions)",
@@ -790,19 +816,6 @@ fit_ideas = {"Key accounts": "Adult care, family care, mother & baby (3-line ver
 table(["Segment", "Bundle strategy (from its influencers)", "Bundle ideas from section 6.7"],
       [[s, f, fit_ideas[s]] for s, f in rows], [3.4, 7.6, 4.8],
       title="Which bundle fits which segment.", size=8.5, fills=[NEW_FILL] * 3 + [OLD_FILL])
-if seg_rules is not None:
-    para(f"**Rules per segment.** Apriori was also rerun on each segment's own orders "
-         f"(outputs/tables/mba_rules_by_segment.csv, {len(seg_rules):,} rules). Strongest rule per segment:")
-    rows = []
-    for s, g in seg_rules.groupby("segment"):
-        r = g.sort_values("lift", ascending=False).iloc[0]
-        rows.append([s, short(r.if_bought) + " → " + short(r.then_buys), pct(r.confidence), f"{r.lift:.1f}", len(g)])
-    table(["Segment", "Strongest rule", "Conf.", "Lift", "Rules"], rows, [3.4, 7.8, 1.4, 1.2, 1.4], size=8.5)
-else:
-    para("**Next step: rules per segment.** 10_cluster_influencers.py also reruns Apriori separately on each "
-         "segment's orders when the database is available (it was not in the environment used for this "
-         "version). Rerunning it, then this report, adds a table of the strongest rule per segment here.",
-         color=MUTED)
 
 # ----------------------------------------------------------------- 7 RF
 h1("7. Model 3: Sales forecast (Random Forest)")
@@ -993,10 +1006,10 @@ table(["Month", "Actual", "Random Forest", "Error"],
 table(["Measure", "Validation (3 folds)", "Test (Oct–Dec 2025)"],
       [["Monthly RMSE", n0(rf["mean_val_rmse"]), n0(rf["test_monthly_rmse"])],
        ["R² (monthly)", f"{rf['val_r2']:.2f}", f"{rf['test_monthly_r2']:.2f}"],
-       ["Validation–test gap", "", f"{rf['val_test_gap_pct']:.2f}% (limit 5%) → not overfitted"]],
+       ["Validation–test gap", "", f"{rf['val_test_gap_pct']:.2f}% (limit 5%) → passes (see 7.10)"]],
       [4.0, 4.0, 6.0], title="Validation and test scores.", align=["l", "r", "r"])
 para(f"The test RMSE ({n0(rf['test_monthly_rmse'])}) is almost identical to the validation RMSE "
-     f"({n0(rf['mean_val_rmse'])}), a gap of {rf['val_test_gap_pct']:.2f}%, far inside the 5% limit. The "
+     f"({n0(rf['mean_val_rmse'])}), a gap of {rf['val_test_gap_pct']:.2f}%, inside the 5% limit in this run (section 7.10 shows how much this depends on the random seed). The "
      f"quarter total is off by only {rf['test_quarter_error_pct']:+.1f}%. The months are less accurate: the "
      "model under-predicted October and November and over-predicted December by about 135K, because it had "
      "never seen a return wave like the one in late 2025. Part of the quarter's accuracy therefore comes from "
@@ -1007,6 +1020,39 @@ para("The 30-day rolling average (≈0.16) and the month number (≈0.14) are th
      "current sales level and the season. The short-term lags and rolling values follow. is_month_start and "
      "is_month_end are hardly used, which is expected: the synthetic day pattern is mild and the same every "
      "month, so it carries little information about monthly totals.")
+
+h2("7.10 Robustness check: how much is luck?")
+para("A Random Forest depends on random draws (bootstrap samples and feature subsets), fixed here by "
+     "random_state = 42. To see whether the result above depends on that one draw, 11_rf_seed_check.py refits "
+     f"the chosen settings with {len(seeds)} different random seeds on the same folds and test quarter. It was "
+     "run when the pipeline was rebuilt from the raw data in a second environment (scikit-learn 1.10), where "
+     "the same grid search picked exactly the same hyperparameters.")
+table(["Measure over 20 seeds", "Median", "Range (min – max)"],
+      [["Mean validation RMSE, monthly", n0(seeds.mean_val_rmse.median()),
+        f"{n0(seeds.mean_val_rmse.min())} – {n0(seeds.mean_val_rmse.max())}"],
+       ["Test RMSE, monthly", n0(seeds.test_monthly_rmse.median()),
+        f"{n0(seeds.test_monthly_rmse.min())} – {n0(seeds.test_monthly_rmse.max())}"],
+       ["Validation–test gap", f"{seeds.gap_pct.median():.0f}%", f"{seeds.gap_pct.min():.1f}% – {seeds.gap_pct.max():.0f}%"],
+       ["Q4 2025 total, error", f"{seeds.quarter_error_pct.median():+.1f}%",
+        f"{seeds.quarter_error_pct.min():+.1f}% – {seeds.quarter_error_pct.max():+.1f}%"]],
+      [5.5, 3.0, 4.5], title="The chosen Random Forest refitted with 20 random seeds.", align=["l", "r", "r"])
+n_ok = int((seeds.gap_pct <= 5).sum())
+n_better = int((seeds.test_minus_val_pct < 0).sum())
+bullets([
+    f"**The quarter forecast is robust.** The Q4 total error stays between {seeds.quarter_error_pct.min():+.1f}% "
+    f"and {seeds.quarter_error_pct.max():+.1f}% for every seed, and the test RMSE ({k(seeds.test_monthly_rmse.min())}–"
+    f"{k(seeds.test_monthly_rmse.max())}) is always about half the Moving Average's {k(ma['test_monthly_rmse'])}. "
+    "The conclusion that the Random Forest is the better forecast does not depend on luck.",
+    f"**The 0.03% gap does.** Only {n_ok} of {len(seeds)} seeds pass the 5% rule; the median gap is "
+    f"{seeds.gap_pct.median():.0f}%. But in {n_better} of {len(seeds)} seeds the **test error is lower** than the "
+    "validation error. Overfitting would show the opposite (good on validation, worse on new data). The gap "
+    "comes from fold 1 (January to March 2025, with the January peak) being much harder to forecast than the "
+    "test quarter, not from the model memorising the validation months.",
+    "**What this means for the 5% rule.** As defined (absolute gap), the rule also punishes a model that does "
+    "better on the test quarter. A one-sided rule (test RMSE may be at most 5% worse than validation) would match "
+    "the intent better and is passed by every seed in which the test was easier; averaging several seeds "
+    "would make the check stable.",
+])
 
 # ----------------------------------------------------------------- 8 MA
 h1("8. Model 4: Moving Average baseline")
@@ -1089,14 +1135,16 @@ h1("11. Limitations and next steps")
 bullets([
     "**Synthetic days.** Day-level patterns mean nothing, which is why we only report months and quarters.",
     "**Two years of data.** Each calendar month has been seen just twice, so seasonality is learned from two examples.",
-    "**One test quarter.** Three months is a small test; the 5% check can swing either way by chance.",
+    "**One test quarter.** Three months is a small test, and the 5% check depends on the random seed "
+    "(passed by 2 of 20 seeds, section 7.10). Results also shift slightly between scikit-learn versions.",
     "**Inputs known in time.** The forecast uses actual past daily sales, so it assumes sales are recorded as they happen.",
     "**Bundles are associations, not proof.** A rule says products are bought together, not that a bundle will "
     "sell more. Test new bundles with a few key accounts first. Product lines were grouped by name, which can "
     "miss a line that is named differently.",
     "**Influencers explain the clusters, not the customers' reasons.** SHAP explains how the surrogate model "
     "reproduces K-Means; it shows which features separate the segments, not why customers behave as they do. "
-    "The basket link uses order and line counts per segment; segment-level rules need the database rerun.",
+    "Segment rules use the same 5% support, so small segments (occasional buyers) cannot produce rules even if "
+    "they have patterns; a lower threshold for them would need more data.",
     "**Clustering features.** n_orders and active_months carry the same information here; a next version "
     "could replace one with recency (months since last order).",
     "**Missing context.** There is no data on promotions, competitor prices or stock levels, so we can describe "
@@ -1131,7 +1179,7 @@ para("With the raw Excel file in the project root and PostgreSQL running:")
 for c in ["pip install -r requirements.txt", "python3 src/01_prepare_data.py", "python3 src/load_to_postgres.py",
           "python3 src/04_eda.py", "python3 src/05_market_basket_analysis.py", "python3 src/06_clustering_pca.py",
           "python3 src/07_random_forest.py", "python3 src/08_moving_average.py",
-          "python3 src/09_bundle_opportunities.py", "python3 src/10_cluster_influencers.py",
+          "python3 src/09_bundle_opportunities.py", "python3 src/10_cluster_influencers.py", "python3 src/11_rf_seed_check.py",
           "python3 report/build_report.py"]:
     p = doc.add_paragraph()
     p.paragraph_format.space_after = Pt(0)

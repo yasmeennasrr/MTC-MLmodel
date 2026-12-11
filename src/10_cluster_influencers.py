@@ -180,7 +180,7 @@ def rules_by_segment(items, apriori, association_rules):
         basket = pd.crosstab(part.order_id, part.product_name).astype(bool)
         if len(basket) < 50:
             continue
-        freq = apriori(basket, min_support=MIN_SUPPORT_SEGMENT, use_colnames=True, max_len=2)
+        freq = apriori(basket, min_support=MIN_SUPPORT_SEGMENT, use_colnames=True, max_len=2)   # pairs only
         if freq.empty:
             continue
         r = association_rules(freq, metric="confidence", min_threshold=0.5)
@@ -190,8 +190,25 @@ def rules_by_segment(items, apriori, association_rules):
         r["then_buys"] = r.consequents.apply(lambda a: " + ".join(sorted(a)))
         out.append(r[["segment", "orders_in_segment", "if_bought", "then_buys", "support", "confidence", "lift"]])
     res = pd.concat(out).sort_values(["segment", "lift"], ascending=[True, False]) if out else pd.DataFrame()
+    if not res.empty:
+        # same product line (already sold as a range) or a new cross-line pair? (logic of 09_bundle_opportunities.py)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("bo", Path(__file__).with_name("09_bundle_opportunities.py"))
+        bo = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(bo)
+        res["if_line"] = res.if_bought.map(bo.product_line)
+        res["then_line"] = res.then_buys.map(bo.product_line)
+        res["already_sold"] = res.if_line == res.then_line
     res.to_csv(TAB_DIR / "mba_rules_by_segment.csv", index=False)
     print(f"Per-segment rules saved: {len(res)}")
+    summary = pd.DataFrame({"segment": SEGMENTS[::-1]})
+    orders = items.groupby("segment").order_id.nunique()
+    summary["orders"] = summary.segment.map(orders).fillna(0).astype(int)
+    for col, mask in [("rules", None), ("same_line_rules", True), ("new_line_rules", False)]:
+        cnt = (res if mask is None else res[res.already_sold == mask]).groupby("segment").size() if not res.empty else {}
+        summary[col] = summary.segment.map(cnt).fillna(0).astype(int)
+    summary.to_csv(TAB_DIR / "mba_rules_by_segment_summary.csv", index=False)
+    print(summary.to_string(index=False))
     return res
 
 
