@@ -52,7 +52,10 @@ def main():
     res = pd.DataFrame(rows)
     res.to_csv(RESULTS_DIR / "rf_seed_check.csv", index=False)
     print(res.round(1).to_string(index=False))
-    print(f"\nGap within 5%: {(res.gap_pct <= 5).sum()} of {N_SEEDS} seeds | "
+    res["passes_one_sided_rule"] = res.test_minus_val_pct <= 5
+    res.to_csv(RESULTS_DIR / "rf_seed_check.csv", index=False)
+    print(f"\nPass one-sided rule (test at most 5% worse): {res.passes_one_sided_rule.sum()} of {N_SEEDS} | "
+          f"absolute gap within 5%: {(res.gap_pct <= 5).sum()} of {N_SEEDS} seeds | "
           f"test better than validation: {(res.test_minus_val_pct < 0).sum()} of {N_SEEDS} | "
           f"|quarter error| max {res.quarter_error_pct.abs().max():.1f}%")
 

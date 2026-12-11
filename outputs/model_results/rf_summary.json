@@ -16,5 +16,6 @@
     "min_samples_leaf": 5,
     "max_features": "sqrt",
     "criterion": "absolute_error"
-  }
+  },
+  "test_minus_val_pct": 0.03212125360760202
 }

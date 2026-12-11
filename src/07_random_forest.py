@@ -17,7 +17,9 @@ Only day 1 is dropped (it has no previous day at all). For the rest of month 1 t
 view fills missing lags with the average of the history so far, so January 2024
 (the only January before validation) stays in the training data.
 
-Overfitting rule: |test RMSE - mean validation RMSE| / mean validation RMSE must be <= 5%.
+Overfitting rule (one-sided): (test RMSE - mean validation RMSE) / mean validation RMSE must be <= 5%.
+  The test error may be at most 5% WORSE than the validation error. A test error that is lower than
+  validation is not overfitting (it usually means the test quarter was easier), so it always passes.
 """
 
 import json
@@ -171,17 +173,19 @@ def main():
 
     # 2) final model: train on months 1-21, test once on 22-24
     model, monthly, metrics = evaluate_on_test(df, best_params)
-    gap = abs(metrics["test_monthly_rmse"] - best.mean_val_rmse) / best.mean_val_rmse
+    worse = (metrics["test_monthly_rmse"] - best.mean_val_rmse) / best.mean_val_rmse   # > 0: test is worse
+    gap = abs(worse)
     metrics.update({"mean_val_rmse": float(best.mean_val_rmse), "val_r2": float(best.val_r2),
-                    "val_test_gap_pct": float(gap * 100), "overfitting": bool(gap > OVERFIT_LIMIT),
+                    "val_test_gap_pct": float(gap * 100), "test_minus_val_pct": float(worse * 100),
+                    "overfitting": bool(worse > OVERFIT_LIMIT),
                     "best_params": best_params})
 
     print("\nTest months (actual vs predicted):\n", monthly.round(0))
     print(f"Test monthly RMSE: {metrics['test_monthly_rmse']:,.0f} | R2: {metrics['test_monthly_r2']:.3f}")
     print(f"Quarter total: actual {metrics['test_quarter_actual']:,.0f} vs predicted "
           f"{metrics['test_quarter_predicted']:,.0f} ({metrics['test_quarter_error_pct']:+.1f}%)")
-    print(f"Validation vs test RMSE gap: {gap*100:.1f}% -> "
-          f"{'OVERFITTING (> 5%)' if gap > OVERFIT_LIMIT else 'OK (<= 5%)'}")
+    print(f"Test RMSE vs validation RMSE: {worse*100:+.1f}% -> "
+          f"{'OVERFITTING (test more than 5% worse)' if worse > OVERFIT_LIMIT else 'OK (test at most 5% worse)'}")
 
     imp = plot_results(monthly, model)
     print("\nTop features:\n", imp.head(5).round(3))

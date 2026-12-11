@@ -11,7 +11,8 @@ Moving Average forecast of MONTHLY net sales, compared with the Random Forest.
   * The only setting is the window size k, tuned on the same 3 validation folds as the RF:
         Fold 1: validate 13-15 | Fold 2: validate 16-18 | Fold 3: validate 19-21
     and tested once on months 22-24.
-  * The val/test gap is reported for information only (the 5% overfitting rule applies to the RF).
+  * The test-vs-validation change is reported for information only (the one-sided 5% overfitting rule
+    applies to the RF).
 
 Run 07_random_forest.py first: this script reads its saved results for the comparison.
 """
@@ -95,6 +96,7 @@ def main():
         "test_quarter_actual": float(q_act), "test_quarter_predicted": float(q_pred),
         "test_quarter_error_pct": float((q_pred - q_act) / q_act * 100),
         "val_test_gap_pct": float(gap * 100),
+        "test_minus_val_pct": float((test_rmse - best.mean_val_rmse) / best.mean_val_rmse * 100),
     }
     print(f"\nBest window: k = {k} months")
     print("Test months (actual vs predicted):\n", monthly.round(0))
@@ -110,7 +112,7 @@ def main():
     rf = json.loads((RESULTS_DIR / "rf_summary.json").read_text())
     rf_monthly = pd.read_csv(RESULTS_DIR / "rf_test_monthly_predictions.csv", index_col="month_index")
     keys = ["mean_val_rmse", "val_r2", "test_monthly_rmse", "test_monthly_r2",
-            "test_quarter_error_pct", "val_test_gap_pct"]
+            "test_quarter_error_pct", "val_test_gap_pct", "test_minus_val_pct"]
     comparison = pd.DataFrame({"Moving Average": [metrics[x] for x in keys],
                                "Random Forest": [rf[x] for x in keys]}, index=keys)
     comparison.to_csv(RESULTS_DIR / "model_comparison.csv")

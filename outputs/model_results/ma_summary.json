@@ -7,5 +7,6 @@
   "test_quarter_actual": 1872823.0129999998,
   "test_quarter_predicted": 2305755.724,
   "test_quarter_error_pct": 23.116584321895033,
-  "val_test_gap_pct": 6.201069867339501
+  "val_test_gap_pct": 6.201069867339501,
+  "test_minus_val_pct": 6.201069867339501
 }
