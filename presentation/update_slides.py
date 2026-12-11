@@ -159,9 +159,7 @@ frame(s, "Customers · how the model works", "K-Means on seven customer features
       "giants and many small accounts, and K-Means works on distances, so we took logs, a signed log for net "
       "sales because it can be negative, and then standardised everything so no feature dominates just "
       "because its numbers are bigger. We created return share ourselves, because raw returns would just "
-      "repeat customer size. To choose k we looked at the elbow and the silhouette score for k from 2 to 8. "
-      "Two or three groups scored slightly higher, but they lumped small occasional buyers together with "
-      "steady mid-size customers, so we chose four. There is no accuracy for clustering, because there are no "
+      "repeat customer size. The next slide shows why we chose four groups. There is no accuracy for clustering, because there are no "
       "right answers to compare with, so we judge it by how compact and well separated the groups are, and "
       "whether they make business sense.")
 table(s, X0, 1828800, [1828800, 2743200, 1463040],
@@ -180,16 +178,12 @@ text(s, X0, 4846320, 6035040, 1371600,
       "equal weight.",
       "**Settings:** n_init = 10 random starts, random_state = 42."],
      size=11, color=MUTED, spacing=6)
-text(s, 7040880, 1828800, 4572000, 320040, "Choosing k", size=15, color=GREEN, bold=True)
-table(s, 7040880, 2194560, [1371600, 1600200, 1600200], ["k", "Inertia", "Silhouette"],
-      [[int(r.k), f"{r.inertia:,.0f}", f"{r.silhouette:.2f}"] for r in ksel.itertuples()],
-      size=11, row_h=0.3, fills=[LIGHT if r.k == 4 else None for r in ksel.itertuples()])
-text(s, 7040880, 4800600, 4572000, 1463040,
-     ["**k = 4 chosen:** the elbow bends at 3–4 and silhouette is still 0.42. k = 2 or 3 scored a little "
-      "higher but mixed occasional buyers with regular customers.",
+box(s, 7040880, 1828800, 4572000, 1371600)
+text(s, 7269480, 1965960, 4114800, 1097280,
+     [[("How many groups? ", {"bold": True, "color": GREEN}), ("k = 4 (why: next slide).", {})],
       [("No labels, so no accuracy: ", {"bold": True, "color": CORAL}),
        ("we judge clusters by elbow, silhouette, the PCA picture and business sense.", {})]],
-     size=11, color=MUTED, spacing=6)
+     size=13, spacing=12, anchor=MSO_ANCHOR.MIDDLE)
 new_slides["kmeans"] = s
 
 # update MBA slide (old 9)
@@ -588,8 +582,49 @@ replace_notes(slides[10], "The Random Forest has half the error and got the quar
 replace_notes(slides[12], "so the five percent check can move by chance.",
               "so single runs vary with the random seed, although all 20 seeds we tried pass the one-sided rule.")
 
+# why 4 clusters (after K-Means detail)
+k3 = pd.read_csv(TAB / "cluster_k3_vs_k4.csv", index_col="segment")
+s = prs.slides.add_slide(BLANK)
+frame(s, "Customers · choosing k", "Why 4 customer groups?",
+      "Judy: We tried two to eight groups. The elbow looks at how much tighter the groups get each time we "
+      "add one: the big gain is from two to three groups, after that it flattens, so the elbow says three or "
+      "four. The silhouette, which measures how clearly customers belong to their group, is best at two and "
+      "three and still good at four. So both say three or four. To decide, we ran it with three groups and "
+      "looked at what happens. Key accounts, occasional buyers and return-only accounts stay the same, but "
+      "the regular mid-size customers get split up: about a hundred are put with the key accounts and the "
+      "rest with the occasional buyers. They need their own plan, so we chose four groups.")
+drops = (-ksel.inertia.pct_change() * 100)
+text(s, X0, 1828800, 5029200, 320040, "1. Both checks say 3 or 4", size=15, color=GREEN, bold=True)
+table(s, X0, 2194560, [1280160, 1874520, 1874520], ["Groups", "Elbow: drop", "Silhouette"],
+      [[int(r.k), "" if pd.isna(d) else f"−{d:.0f}%", f"{r.silhouette:.2f}"]
+       for r, d in zip(ksel.itertuples(), drops) if r.k <= 6],
+      size=12, row_h=0.36, fills=[LIGHT if r.k == 4 else None for r in ksel.itertuples() if r.k <= 6])
+text(s, X0, 4480560, 5029200, 1554480,
+     ["**Elbow:** the big drop is from 2 to 3 groups; after that it flattens.",
+      "**Silhouette** (higher = clearer groups): best at 2–3, still good at 4."],
+     size=12, color=MUTED, spacing=6)
+text(s, 6217920, 1828800, 5422392, 320040, "2. Test: what if we use only 3?", size=15, color=GREEN, bold=True)
+k3_rows, k3_cols = [], {}
+for i, (seg, r) in enumerate(k3.iterrows()):
+    parts = [(int(v), c.replace("k3_group_of_", "")) for c, v in r.drop("customers").items() if v > 0]
+    if len(parts) == 1:
+        txt = "Stay together"
+    else:
+        txt = "Split: " + ", ".join(f"{n} → {SEG_SHORT[g].lower()}" for n, g in sorted(parts, reverse=True))
+        k3_cols[(i, 2)] = CORAL
+    k3_rows.append([SEG_SHORT[seg], int(r.customers), txt])
+table(s, 6217920, 2194560, [1737360, 1097280, 2587752], ["Our 4 groups", "Customers", "With 3 groups"],
+      k3_rows, size=12, row_h=0.42, bold_cols=(0,), colors=k3_cols)
+box(s, 6217920, 4480560, 5422392, 1280160)
+text(s, 6400800, 4572000, 5056632, 1097280,
+     [[("So we chose 4. ", {"bold": True, "color": GREEN}),
+       ("With 3 groups the regular mid-size customers disappear into the key accounts and the occasional "
+        "buyers. They need their own plan, so they get their own group.", {})]],
+     size=13, anchor=MSO_ANCHOR.MIDDLE)
+new_slides["choosek"] = s
+
 # order and page numbers
-order = slides[:8] + [new_slides["kmeans"], new_slides["influencers"], new_slides["ranking"], slides[8],
+order = slides[:8] + [new_slides["kmeans"], new_slides["choosek"], new_slides["influencers"], new_slides["ranking"], slides[8],
                       new_slides["bundles"], new_slides["segbaskets"], slides[9],
                       new_slides["testing"], new_slides["features"], new_slides["hyper"]] + slides[10:]
 id_list = prs.slides._sldIdLst

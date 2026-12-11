@@ -289,6 +289,7 @@ ma_win = pd.read_csv(RES / "ma_window_search.csv")
 rf_pred = pd.read_csv(RES / "rf_test_monthly_predictions.csv")
 ma_pred = pd.read_csv(RES / "ma_test_monthly_predictions.csv")
 ksel = pd.read_csv(TAB / "cluster_k_selection.csv")
+k3 = pd.read_csv(TAB / "cluster_k3_vs_k4.csv", index_col="segment")
 prof = pd.read_csv(TAB / "cluster_profiles.csv")
 load = pd.read_csv(TAB / "cluster_pca_loadings.csv", index_col=0)
 rules = pd.read_csv(TAB / "mba_rule_types.csv")
@@ -490,21 +491,40 @@ bullets([
     "information. This gives frequency a double weight in the distance. It does not change the segments "
     "much, but in a next version one of the two could be dropped or replaced (for example by recency).",
 ])
-h2("5.5 Choosing k (the number of clusters)")
-para("k is the main setting (hyperparameter) of K-Means. We fitted the model for every k from 2 to 8 and "
-     "looked at two measures. **Inertia** always falls as k grows; the 'elbow' where it stops falling quickly "
-     "is a good k. The **silhouette score** (−1 to 1) measures how much closer each customer is to its own "
-     "group than to the next one; higher is better.")
-table(["k", "Inertia", "Silhouette"],
-      [[int(r.k), n0(r.inertia), f"{r.silhouette:.3f}"] for r in ksel.itertuples()],
-      [2.0, 3.0, 3.0], title="Elbow and silhouette for k = 2 to 8.", align=["c", "r", "r"],
+h2("5.5 Choosing k (how many groups)")
+para("We ran K-Means with 2 to 8 groups and used two simple checks.")
+drops = (-ksel.inertia.pct_change() * 100)
+table(["Groups (k)", "Inertia", "Drop from k − 1", "Silhouette"],
+      [[int(r.k), n0(r.inertia), "" if pd.isna(d) else f"−{d:.0f}%", f"{r.silhouette:.2f}"]
+       for r, d in zip(ksel.itertuples(), drops)],
+      [2.5, 3.0, 3.5, 3.0], title="Elbow and silhouette for 2 to 8 groups.", align=["c", "r", "r", "r"],
       fills=[NEW_FILL if r.k == 4 else None for r in ksel.itertuples()])
-figure("cluster_k_selection.png", "Choosing k: inertia (elbow) and silhouette score.", width=13)
-para("Silhouette is highest at k = 2 and 3, but k = 2 only splits buyers from non-buyers, and k = 3 mixes "
-     "small occasional buyers with steady mid-size customers, which need very different treatment. **k = 4** "
-     "separates them, sits where the elbow bends (inertia falls 36% from 2 to 3, but only 19% from 3 to 4 and "
-     "17% from 4 to 5), and still has a reasonable silhouette of 0.42. We chose the business-useful k over "
-     "the single highest score.")
+bullets([
+    "**Elbow (inertia):** inertia measures how far customers are from the centre of their group, so it always "
+    "falls when we add groups. We look for the point where it stops falling quickly. The big drop is from 2 "
+    "to 3 groups (−36%); after that each extra group helps much less. The elbow points to **3 or 4**.",
+    "**Silhouette:** how clearly each customer belongs to its own group (−1 to 1, higher is better). It is "
+    "best at 2 and 3 groups (0.48 and 0.47) and still good at 4 (0.42). It also points to **3 or 4**.",
+])
+para("To choose between 3 and 4 we checked what 3 groups would do to our four customer types:")
+LABEL = {"Key accounts": "key accounts", "Regular mid-size customers": "regular mid-size customers",
+         "Occasional small buyers": "occasional buyers", "Return/credit-only accounts": "return-only accounts"}
+
+
+def k3_text(row):
+    parts = [(int(v), c.replace("k3_group_of_", "")) for c, v in row.drop("customers").items() if v > 0]
+    if len(parts) == 1:
+        return "Stay together"
+    return "**Split up:** " + ", ".join(f"{n} join the {LABEL[g]}" for n, g in sorted(parts, reverse=True))
+
+
+table(["Our 4 groups (k = 4)", "Customers", "With only 3 groups"],
+      [[seg, int(r.customers), k3_text(r)] for seg, r in k3.iterrows()],
+      [5.0, 2.5, 7.5], title="Where each group goes if K-Means makes only 3 groups.", align=["l", "r", "l"],
+      fills=[NEW_FILL if "Split" in k3_text(r) else None for _, r in k3.iterrows()])
+para("**So we chose 4 groups.** With 3, the regular mid-size customers disappear: some are treated as key "
+     "accounts and the rest as occasional buyers. They need their own plan (widen the range they buy), so "
+     "they should be a group of their own. With 2 groups the model only separates buyers from non-buyers.")
 h2("5.6 How we judged the model")
 para("Clustering has no correct labels, so accuracy, RMSE or a train/test split do not apply: there is "
      "nothing to compare the predictions with. Instead we used **internal validation** (inertia and "

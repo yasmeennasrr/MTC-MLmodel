@@ -81,6 +81,16 @@ def check_reproduced(X, labels):
     return ari
 
 
+def compare_k3_k4(X, df):
+    """Where each of the 4 segments ends up if K-Means is run with k = 3 instead."""
+    k3 = KMeans(n_clusters=3, n_init=10, random_state=RANDOM_STATE).fit_predict(X)
+    counts = pd.crosstab(df.segment, k3)
+    main_segment = counts.idxmax(axis=0)
+    counts.columns = [f"k3_group_of_{main_segment[c]}" for c in counts.columns]
+    counts.insert(0, "customers", counts.sum(axis=1))
+    return counts.reindex(SEGMENTS[::-1])
+
+
 def feature_ranks(X, labels):
     z = X.groupby(labels).mean()
     z.index = [SEGMENTS[i] for i in z.index]
@@ -263,6 +273,10 @@ def main():
     X = prepare(df)
     labels = df.cluster.values
     ari = check_reproduced(X, labels)
+
+    k3 = compare_k3_k4(X, df)
+    k3.to_csv(TAB_DIR / "cluster_k3_vs_k4.csv")
+    print("\nSegments (k = 4) and where they go with k = 3:\n", k3.to_string())
 
     z, ranks, anova = feature_ranks(X, labels)
     acc, main_inf, specific, _ = surrogate_and_shap(X, labels)
