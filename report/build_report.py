@@ -15,7 +15,6 @@ from pathlib import Path
 
 import pandas as pd
 from docx import Document
-from docx.enum.section import WD_ORIENT  # noqa: F401  (kept for easy landscape changes)
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
 from docx.oxml import OxmlElement
@@ -41,7 +40,7 @@ fig_no = 0
 tab_no = 0
 
 
-# ---------------------------------------------------------------- helpers
+# helpers
 def setup():
     sec = doc.sections[0]
     sec.page_width, sec.page_height = Cm(21.0), Cm(29.7)
@@ -70,7 +69,6 @@ def setup():
         st.paragraph_format.space_before = Pt(before)
         st.paragraph_format.space_after = Pt(4)
         st.paragraph_format.keep_with_next = True
-    # page numbers in the footer
     p = sec.footer.paragraphs[0]
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     run = p.add_run()
@@ -283,7 +281,7 @@ def split_items(text):
     return [text]
 
 
-# ---------------------------------------------------------------- data
+# data
 rf = json.loads((RES / "rf_summary.json").read_text())
 ma = json.loads((RES / "ma_summary.json").read_text())
 grid = pd.read_csv(RES / "rf_grid_search.csv")
@@ -319,7 +317,7 @@ n_same = (rules.group == "Same product line (sizes / packs)").sum()
 n_new = (~rules.already_sold).sum()
 n_new_combos = (~opps.already_sold).sum()
 
-# ================================================================= DOCUMENT
+# document
 setup()
 
 p = doc.add_paragraph()
@@ -342,7 +340,7 @@ for line in ["1. Summary", "2. Data and pipeline", "3. What the data shows",
     p = doc.add_paragraph(line)
     p.paragraph_format.space_after = Pt(1)
 
-# ----------------------------------------------------------------- 1
+# 1 summary
 h1("1. Summary")
 para("We analysed 158,619 order lines from a distributor of hygiene and household products: 10,457 orders "
      "from 1,052 customers, 777 products in 26 categories, January 2024 to December 2025. The data runs "
@@ -378,7 +376,7 @@ bullets([
     f"{seeds.test_monthly_accuracy.min():.1f}% and {seeds.test_monthly_accuracy.max():.1f}%, and the model always beats the Moving Average (section 7.10).",
 ])
 
-# ----------------------------------------------------------------- 2
+# 2 data and pipeline
 h1("2. Data and pipeline")
 h2("2.1 The dataset")
 para("Each row of the raw Excel file is one product line on one order: transaction ID, order ID, customer, "
@@ -410,7 +408,7 @@ table(["View", "One row per", "Used by"],
        ["v_monthly_trend, v_category_sales, v_product_sales", "month / category / product", "EDA and Power BI"]],
       [5.5, 5.5, 5.5], title="SQL views that feed the models.")
 
-# ----------------------------------------------------------------- 3
+# 3 EDA
 h1("3. What the data shows")
 para("Net sales dropped from 10.99M in 2025 to 9.10M in 2025, a fall of 17%. The decline is not even. Baby "
      "Diapers lost 34% of gross sales and Facial Tissue lost 36%, while Adult Diapers (+4%) and Cling Film (+7%) "
@@ -425,7 +423,7 @@ para("Returns are the second story. They were 0.7% of gross sales in 2024 and 4.
      "(a quality issue, a recall, or overstock being sent back) rather than to a few unhappy customers.")
 figure("eda_monthly_sales.png", "Monthly gross sales, net sales and returns. Returns stay small until September 2025.")
 
-# ----------------------------------------------------------------- 4
+# 4 testing approach
 h1("4. How we test each model, and why")
 para("Each model answers a different kind of question, so each needs a different way of checking it. The "
      "table below is the short version. The sections on each model explain the choice in detail.")
@@ -445,7 +443,7 @@ table(["Model", "Type", "How we check it", "Why this check"],
         "The same test on both models makes the comparison fair"]],
       [2.6, 2.9, 5.4, 5.6], title="How each model is evaluated.")
 
-# ----------------------------------------------------------------- 5 K-Means
+# 5 K-Means
 h1("5. Model 1: Customer segmentation (K-Means, PCA and influencers)")
 h2("5.1 The business question")
 para("Who are our customers? We wanted a small number of groups that behave alike, so that each group "
@@ -537,7 +535,7 @@ bullets([
     "**381 return/credit-only accounts** (36% of the list) have no purchases at all, only returns or credit notes.",
 ])
 
-# ----------------------------------------------------------------- 5.8 influencers
+# 5.8 influencers
 SEG_ORDER = ["Key accounts", "Regular mid-size customers", "Occasional small buyers", "Return/credit-only accounts"]
 h2("5.8 Feature ranking and influencers")
 para("Knowing the four segments is not enough: we also want to know **which features decide** that a customer "
@@ -619,7 +617,7 @@ bullets([
     "customer group.",
 ])
 
-# ----------------------------------------------------------------- 6 MBA
+# 6 MBA
 h1("6. Model 2: Market basket analysis (Apriori)")
 h2("6.1 The business question")
 para("What do customers buy together, and which of those combinations could be sold on purpose as "
@@ -689,7 +687,7 @@ figure("mba_rule_types.png", "Rules by group: grey = already sold, green = new b
 
 same = rules[rules.group.str.startswith("Same")].sort_values("lift", ascending=False)
 rows = []
-for _, r in same.drop_duplicates("if_lines").head(6).iterrows():   # strongest rule of each line
+for _, r in same.drop_duplicates("if_lines").head(6).iterrows():
     rows.append([*pair_names(r.if_bought, r.then_buys), pct(r.confidence), f"{r.lift:.1f}", "Already sold (range)"])
 lady = rules[(rules.if_bought == "LadySoft Premium Maxi [10 Pcs x 4] x 16Pkts")
              & (rules.then_buys == "LadySoft Premium Maxi With Wings [10 Pcs x 3] x12Pkts")].iloc[0]
@@ -752,7 +750,7 @@ table(["Customer buys", "Rank", "Suggest (other line only)", "Confidence", "Lift
       rows, [5.0, 1.2, 5.5, 2.0, 1.4], title="Add-on suggestions from other product lines.",
       align=["l", "c", "l", "r", "r"])
 
-# ----------------------------------------------------------------- 6.9 segments x baskets
+# 6.9 segments x baskets
 h2("6.9 Linking the segment influencers to the basket rules")
 para("The two analyses meet in three features. **n_products, lines_per_order and n_categories**, the "
      "influencers that define key accounts, describe exactly what Apriori looks at: how many different "
@@ -819,7 +817,7 @@ table(["Segment", "Bundle strategy (from its influencers)", "Bundle ideas from s
       [[s, f, fit_ideas[s]] for s, f in rows], [3.4, 7.6, 4.8],
       title="Which bundle fits which segment.", size=8.5, fills=[NEW_FILL] * 3 + [OLD_FILL])
 
-# ----------------------------------------------------------------- 7 RF
+# 7 RF
 h1("7. Model 3: Sales forecast (Random Forest)")
 h2("7.1 The business question")
 para("Can we forecast next quarter's net sales, so that purchasing and warehouse planning can be done on "
@@ -1068,7 +1066,7 @@ bullets([
     f"the test error may be at most 5% worse than validation. Under that rule **all {len(seeds)} seeds pass**.",
 ])
 
-# ----------------------------------------------------------------- 8 MA
+# 8 MA
 h1("8. Model 4: Moving Average baseline")
 h2("8.1 How it works and its single feature")
 para("The forecast for a month is the average of the actual net sales of the **k previous months**. Its only "
@@ -1094,7 +1092,7 @@ para(f"k = 12 is best: a full year evens out the January peak. Short windows fai
      f"over-forecast every month, because it keeps averaging the stronger 2024 months: an average absolute "
      f"error of {ma['test_monthly_mape']:.1f}%, so a monthly accuracy of {ma['test_monthly_accuracy']:.1f}%.")
 
-# ----------------------------------------------------------------- 9 comparison
+# 9 comparison
 h1("9. Comparing the forecasting models")
 table(["Measure", "Moving Average (k = 12)", "Random Forest"],
       [["Validation RMSE, monthly", n0(ma["mean_val_rmse"]), n0(rf["mean_val_rmse"])],
@@ -1113,7 +1111,7 @@ para(f"The Random Forest roughly halves the monthly error of the Moving Average 
      "window. We therefore recommend the Random Forest for quarterly planning, with the Moving Average kept "
      "as a simple sanity check.")
 
-# ----------------------------------------------------------------- 10 recommendations
+# 10 recommendations
 h1("10. Recommendations")
 bullets([
     "**Investigate the Baby Diaper returns first.** Find out why the Darlings Advanced size 4 to 5 lines came "
@@ -1147,7 +1145,7 @@ bullets([
     "elsewhere or can be won back.",
 ], numbered=True)
 
-# ----------------------------------------------------------------- 11 limitations
+# 11 limitations
 h1("11. Limitations and next steps")
 bullets([
     "**Synthetic days.** Day-level patterns mean nothing, which is why we only report monthly results.",
@@ -1168,7 +1166,7 @@ bullets([
     "what happened but cannot fully explain why.",
 ])
 
-# ----------------------------------------------------------------- appendix A
+# appendix A
 page_break()
 h1("Appendix A. All new bundle ideas")
 para(f"All {n_new_combos} combinations of product lines that appear in rules but are not sold as a range or "
@@ -1190,7 +1188,7 @@ rows = [[re.sub(r"\s{2,}", " ", r.product_name), r.category_name, n0(r.n_orders)
 table(["Combo SKU already sold", "Category", "Orders", "Net sales"], rows, [8.5, 3.2, 1.6, 2.2],
       size=8, align=["l", "l", "r", "r"], fills=[OLD_FILL] * len(rows))
 
-# ----------------------------------------------------------------- appendix B
+# appendix B
 h1("Appendix B. How to rerun the analysis")
 para("With the raw Excel file in the project root and PostgreSQL running:")
 for c in ["pip install -r requirements.txt", "python3 src/01_prepare_data.py", "python3 src/load_to_postgres.py",

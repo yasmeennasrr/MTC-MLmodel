@@ -38,7 +38,7 @@ FIG_DIR = ROOT / "outputs" / "figures"
 
 FOLDS = [[13, 14, 15], [16, 17, 18], [19, 20, 21]]
 TEST_MONTHS = [22, 23, 24]
-WINDOWS = [1, 2, 3, 4, 6, 12]   # months to average over
+WINDOWS = [1, 2, 3, 4, 6, 12]
 
 
 def rmse(a, b):
@@ -79,7 +79,6 @@ def main():
     sales = load_data()
     print(f"Months loaded: {len(sales)}")
 
-    # 1) choose the window on the validation folds
     results = tune_window(sales)
     results.to_csv(RESULTS_DIR / "ma_window_search.csv", index=False)
     print("\nWindow search (validation, monthly RMSE):\n",
@@ -88,7 +87,6 @@ def main():
     best = results.iloc[0]
     k = int(best.window_k)
 
-    # 2) test once on months 22-24
     fc = ma_forecast(sales, k)
     monthly = pd.DataFrame({"actual": sales[TEST_MONTHS], "predicted": fc[TEST_MONTHS]})
     test_rmse = rmse(monthly.actual, monthly.predicted)
@@ -112,7 +110,6 @@ def main():
     monthly.to_csv(RESULTS_DIR / "ma_test_monthly_predictions.csv")
     (RESULTS_DIR / "ma_summary.json").write_text(json.dumps(metrics, indent=2))
 
-    # 3) compare with the Random Forest
     rf = json.loads((RESULTS_DIR / "rf_summary.json").read_text())
     rf_monthly = pd.read_csv(RESULTS_DIR / "rf_test_monthly_predictions.csv", index_col="month_index")
     keys = ["mean_val_rmse", "val_r2", "test_monthly_rmse", "test_monthly_r2",

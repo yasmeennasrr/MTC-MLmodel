@@ -38,7 +38,6 @@ def sales_over_time(engine):
     m = pd.read_sql("SELECT * FROM v_monthly_trend ORDER BY month_index", engine)
     m.to_csv(TAB_DIR / "eda_monthly_trend.csv", index=False)
 
-    # gross vs returns vs net
     fig, ax = plt.subplots(figsize=(10, 4))
     ax.plot(m.month_index, m.gross_sales, label="Gross sales", marker="o", color=ps.GREEN_LIGHT)
     ax.plot(m.month_index, m.net_sales, label="Net sales", marker="o", color=ps.GREEN)
@@ -51,7 +50,6 @@ def sales_over_time(engine):
     ax.set_title("Monthly sales: gross, returns and net"); ax.legend()
     save("eda_monthly_sales.png")
 
-    # 2024 vs 2025 by calendar month
     pivot = m.pivot(index="month_num", columns="year", values="net_sales")
     fig, ax = plt.subplots(figsize=(8, 4.85))
     ax.plot(MONTH_ABBR, pivot[2024], marker="o", lw=2.5, color=ps.GREY, label="2024")
@@ -60,7 +58,6 @@ def sales_over_time(engine):
     ax.set_title("Net sales by month: 2024 vs 2025"); ax.legend()
     save("eda_yoy_monthly.png")
 
-    # returns per month, last 4 months highlighted
     fig, ax = plt.subplots(figsize=(8, 4.85))
     colors = [ps.CORAL if i >= 21 else ps.GREY for i in m.month_index]
     bars = ax.bar(m.month_index, -m.returns_value, color=colors)

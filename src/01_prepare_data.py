@@ -47,7 +47,7 @@ def assign_synthetic_days(df):
     orders = df[["Order ID", "month_index"]].drop_duplicates().sort_values("Order ID")
     parts = []
     for m, group in orders.groupby("month_index"):
-        rng = np.random.default_rng(BASE_SEED + m)   # different seed per month
+        rng = np.random.default_rng(BASE_SEED + m)
         g = group.copy()
         g["synthetic_day"] = rng.choice(np.arange(1, DAYS_PER_MONTH + 1),
                                         size=len(g), p=weights)
@@ -60,25 +60,22 @@ def main():
     df = pd.read_excel(RAW_FILE)
     print(f"Raw rows: {len(df):,}")
 
-    # --- basic cleaning ---
     text_cols = df.select_dtypes("object").columns
     df[text_cols] = df[text_cols].apply(lambda s: s.str.strip())
     df = df.drop_duplicates(subset="Transaction ID")
 
-    # 82 rows have no Unit Price -> rebuild it from Price Paid / Quantity
+    # 82 rows have no Unit Price: rebuild it from Price Paid / Quantity
     missing = df["Unit Price"].isna() & (df["Quantity"] != 0)
     df.loc[missing, "Unit Price"] = (df.loc[missing, "Price Paid"]
                                      / df.loc[missing, "Quantity"]).round(2)
     df["Unit Price"] = df["Unit Price"].fillna(0)
 
-    # Negative lines (returns/adjustments) are KEPT -> we model NET sales.
+    # Negative lines are returns/adjustments and are kept, so all sales are net sales.
     print(f"Negative lines kept as returns/adjustments: {(df['Price Paid'] < 0).sum():,}")
 
-    # --- time columns ---
     df["month_num"] = df["Month"].map({m: i + 1 for i, m in enumerate(MONTHS)})
     df["month_index"] = (df["Year"] - df["Year"].min()) * 12 + df["month_num"]
 
-    # --- synthetic day per order ---
     df = assign_synthetic_days(df)
 
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)

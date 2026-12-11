@@ -44,7 +44,6 @@ MAX_LEN = 3
 
 def load_baskets():
     items = pd.read_sql("SELECT order_id, product_name FROM v_basket_items", get_engine())
-    # one row per order, one True/False column per product
     basket = pd.crosstab(items.order_id, items.product_name).astype(bool)
     print(f"Baskets: {basket.shape[0]:,} orders x {basket.shape[1]} products")
     return basket
@@ -60,7 +59,6 @@ def find_rules(basket):
     print(f"Frequent itemsets (support >= {MIN_SUPPORT:.0%}): "
           f"{frequent['size'].value_counts().sort_index().to_dict()}  (size: count)")
 
-    # frequent PAIRS table
     pairs = frequent[frequent["size"] == 2].sort_values("support", ascending=False).copy()
     pairs["pair"] = pairs.itemsets.apply(to_text)
     pairs[["pair", "support"]].to_csv(TAB_DIR / "mba_frequent_pairs.csv", index=False)
@@ -148,7 +146,6 @@ def main():
           cross[["if_bought", "then_buys", "then_category", "confidence", "lift"]]
           .head(8).round(3).to_string(index=False))
 
-    # recommendations for the 10 most frequently bought products
     popular = basket.sum().sort_values(ascending=False).head(10).index
     recs = recommendation_table(rules, popular)
     recs.to_csv(TAB_DIR / "mba_recommendations.csv", index=False)

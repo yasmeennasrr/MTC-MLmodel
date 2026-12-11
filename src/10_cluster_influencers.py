@@ -36,6 +36,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import shap
+from mlxtend.frequent_patterns import apriori, association_rules
+from sqlalchemy.exc import OperationalError
 from sklearn.cluster import KMeans
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.feature_selection import f_classif
@@ -45,6 +47,7 @@ from sklearn.model_selection import StratifiedKFold, cross_val_score
 from sklearn.preprocessing import StandardScaler
 
 import plot_style as ps
+from db_config import get_engine
 
 ps.apply()
 warnings.filterwarnings("ignore", category=RuntimeWarning)
@@ -79,7 +82,7 @@ def check_reproduced(X, labels):
 
 
 def feature_ranks(X, labels):
-    z = X.groupby(labels).mean()                      # cluster centroid in z-scores
+    z = X.groupby(labels).mean()
     z.index = [SEGMENTS[i] for i in z.index]
     ranks = []
     for seg, row in z.iterrows():
@@ -162,25 +165,23 @@ def basket_link(df, opps):
 def segment_rules():
     """Optional: Apriori per segment. Needs the database (v_basket_items + orders)."""
     try:
-        from db_config import get_engine
-        from mlxtend.frequent_patterns import apriori, association_rules
         items = pd.read_sql("SELECT b.order_id, o.customer_id, b.product_name "
                             "FROM v_basket_items b JOIN orders o ON o.order_id = b.order_id", get_engine())
-    except Exception as e:   # no database here: skip quietly
+    except OperationalError as e:
         print(f"Per-segment Apriori skipped (database not reachable: {type(e).__name__})")
         return None
     seg = pd.read_csv(TAB_DIR / "cluster_assignments.csv")[["customer_id", "segment"]]
     items = items.merge(seg, on="customer_id")
-    return rules_by_segment(items, apriori, association_rules)
+    return rules_by_segment(items)
 
 
-def rules_by_segment(items, apriori, association_rules):
+def rules_by_segment(items):
     out = []
     for s, part in items.groupby("segment"):
         basket = pd.crosstab(part.order_id, part.product_name).astype(bool)
         if len(basket) < 50:
             continue
-        freq = apriori(basket, min_support=MIN_SUPPORT_SEGMENT, use_colnames=True, max_len=2)   # pairs only
+        freq = apriori(basket, min_support=MIN_SUPPORT_SEGMENT, use_colnames=True, max_len=2)
         if freq.empty:
             continue
         r = association_rules(freq, metric="confidence", min_threshold=0.5)
@@ -191,7 +192,6 @@ def rules_by_segment(items, apriori, association_rules):
         out.append(r[["segment", "orders_in_segment", "if_bought", "then_buys", "support", "confidence", "lift"]])
     res = pd.concat(out).sort_values(["segment", "lift"], ascending=[True, False]) if out else pd.DataFrame()
     if not res.empty:
-        # same product line (already sold as a range) or a new cross-line pair? (logic of 09_bundle_opportunities.py)
         import importlib.util
         spec = importlib.util.spec_from_file_location("bo", Path(__file__).with_name("09_bundle_opportunities.py"))
         bo = importlib.util.module_from_spec(spec)
@@ -220,7 +220,6 @@ def level(zv):
 def plots(z, main, specific):
     """z: centroids in z-scores, used to label each feature as high or low in the segment."""
     FIG_DIR.mkdir(parents=True, exist_ok=True)
-    # 1) heatmap of cluster centroids (z-scores)
     zz = z.loc[SEGMENTS[::-1], main.feature]
     fig, ax = plt.subplots(figsize=(8, 3.4))
     im = ax.imshow(zz.values, cmap="PuOr_r", vmin=-2, vmax=2, aspect="auto")
@@ -234,7 +233,6 @@ def plots(z, main, specific):
     ax.set_title("Feature profile of each segment (columns ordered by overall influence)")
     plt.tight_layout(); plt.savefig(FIG_DIR / "cluster_feature_heatmap.png", dpi=150); plt.close()
 
-    # 2) main influencers
     m = main.iloc[::-1]
     plt.figure(figsize=(7, 3.6))
     plt.barh(m.feature, m["share_%"], color=ps.GREEN)
@@ -245,7 +243,6 @@ def plots(z, main, specific):
     plt.title("Main influencers: which features decide the segment")
     plt.tight_layout(); plt.savefig(FIG_DIR / "cluster_influencers_main.png", dpi=150); plt.close()
 
-    # 3) cluster-specific influencers: signed mean SHAP per segment
     fig, axes = plt.subplots(1, 4, figsize=(13, 3.8), sharex=False)
     for ax, seg, col in zip(axes, SEGMENTS[::-1], SEG_COLORS[::-1]):
         s = specific[specific.segment == seg].sort_values("mean_abs_shap")

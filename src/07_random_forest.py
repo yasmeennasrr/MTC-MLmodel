@@ -63,17 +63,17 @@ FOLDS = [  # (last training month, validation months)
 TEST_MONTHS = [22, 23, 24]
 
 PARAM_GRID = {
-    "n_estimators":     [100, 300],                     # more trees = more stable, slower
-    "max_depth":        [5, 10, None],                  # limits how complex each tree gets
-    "min_samples_leaf": [1, 5, 10],                     # bigger leaves = smoother, less overfitting
-    "max_features":     ["sqrt", 0.5, 1.0],             # features tried per split (randomness)
-    "criterion":        ["squared_error", "absolute_error"],  # MSE vs MAE split rule
+    "n_estimators": [100, 300],
+    "max_depth": [5, 10, None],
+    "min_samples_leaf": [1, 5, 10],
+    "max_features": ["sqrt", 0.5, 1.0],
+    "criterion": ["squared_error", "absolute_error"],
 }
 
 
 def load_data():
     df = pd.read_sql("SELECT * FROM v_rf_features ORDER BY day_index", get_engine())
-    df = df.dropna(subset=FEATURES).reset_index(drop=True)   # drops day 1 only
+    df = df.dropna(subset=FEATURES).reset_index(drop=True)
     return df
 
 
@@ -114,7 +114,7 @@ def grid_search(df):
             m = monthly_totals(val, pred)
             fold_rmse.append(rmse(m.actual, m.predicted))
             val_months.append(m)
-        pooled = pd.concat(val_months)  # all 9 validation months together
+        pooled = pd.concat(val_months)
         rows.append({**params,
                      "fold1_rmse": fold_rmse[0], "fold2_rmse": fold_rmse[1], "fold3_rmse": fold_rmse[2],
                      "mean_val_rmse": np.mean(fold_rmse),
@@ -136,7 +136,7 @@ def evaluate_on_test(df, params):
         "test_monthly_rmse": rmse(monthly.actual, monthly.predicted),
         "test_monthly_r2": float(r2_score(monthly.actual, monthly.predicted)),
         "test_monthly_mape": test_mape,
-        "test_monthly_accuracy": 100 - test_mape,   # headline performance number
+        "test_monthly_accuracy": 100 - test_mape,
         "test_daily_rmse": rmse(test[TARGET], pred),
         "test_daily_r2": float(r2_score(test[TARGET], pred)),
     }
@@ -163,11 +163,9 @@ def main():
     df = load_data()
     print(f"Rows used: {len(df)} days (months {df.month_index.min()}-{df.month_index.max()})")
 
-    # 1) grid search on the 3 validation folds
     results = grid_search(df)
     results.to_csv(RESULTS_DIR / "rf_grid_search.csv", index=False)
 
-    # squared_error vs absolute_error: best of each
     best_by_criterion = results.groupby("criterion").first()[["mean_val_rmse", "val_r2"]]
     print("\nBest validation RMSE per criterion:\n", best_by_criterion.round(1))
 
@@ -179,9 +177,8 @@ def main():
     print("\nBest parameters:", best_params)
     print(f"Mean validation monthly RMSE: {best.mean_val_rmse:,.0f} | validation R2: {best.val_r2:.3f}")
 
-    # 2) final model: train on months 1-21, test once on 22-24
     model, monthly, metrics = evaluate_on_test(df, best_params)
-    worse = (metrics["test_monthly_rmse"] - best.mean_val_rmse) / best.mean_val_rmse   # > 0: test is worse
+    worse = (metrics["test_monthly_rmse"] - best.mean_val_rmse) / best.mean_val_rmse
     gap = abs(worse)
     metrics.update({"mean_val_rmse": float(best.mean_val_rmse), "val_r2": float(best.val_r2),
                     "val_test_gap_pct": float(gap * 100), "test_minus_val_pct": float(worse * 100),

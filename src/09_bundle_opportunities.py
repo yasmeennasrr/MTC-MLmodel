@@ -104,7 +104,6 @@ def main():
     combos = products[products.product_name.str.contains(COMBO_SKU, case=False, regex=True)]
     combos[["product_name", "category_name", "net_sales", "n_orders"]].sort_values(
         "net_sales", ascending=False).to_csv(TAB_DIR / "mba_existing_bundle_skus.csv", index=False)
-    # line combinations already covered by a combo SKU (foil + film + baking paper kits)
     combo_categories = {"Aluminum Foil", "Cling Film", "Baking Paper"}
 
     rules["if_items"] = rules.if_bought.apply(lambda t: split_itemset(t, names))
@@ -149,8 +148,7 @@ def main():
           "if_bought", "then_buys", "support", "orders_with_rule", "confidence", "lift"]].to_csv(
         TAB_DIR / "mba_bundle_opportunities.csv", index=False)
 
-    # recommender that skips the same line: for the products in mba_recommendations.csv,
-    # suggest only products from a DIFFERENT line (rules with one product on each side)
+    # recommender: suggest only products from a different line than the one in the basket
     popular = pd.read_csv(TAB_DIR / "mba_recommendations.csv").customer_buys.unique()
     single = rules[(rules.if_items.apply(len) == 1) & (rules.then_items.apply(len) == 1)
                    & (rules.if_lines != rules.then_lines)]

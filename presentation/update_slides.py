@@ -37,7 +37,7 @@ def rgb(h):
     return RGBColor.from_string(h)
 
 
-# ---------------------------------------------------------------- base deck
+# base deck
 base = subprocess.run(["git", "show", f"{BASE_COMMIT}:presentation/Final_Presentation.pptx"],
                       cwd=ROOT, capture_output=True, check=True).stdout
 prs = Presentation(BytesIO(base))
@@ -45,7 +45,7 @@ assert len(prs.slides) == 13, "expected the original 13-slide deck"
 BLANK = prs.slide_layouts[6]
 
 
-# ---------------------------------------------------------------- helpers
+# helpers
 def text(slide, x, y, w, h, runs, size=12, color=INK, bold=False, align=PP_ALIGN.LEFT,
          anchor=MSO_ANCHOR.TOP, spacing=None):
     """runs: str, or list of paragraphs; a paragraph is a str or a list of (text, {fmt}) tuples.
@@ -80,7 +80,7 @@ def frame(slide, kicker, title, notes):
     text(slide, X0, 411480, 7315200, 274320, kicker.upper(), size=11, color=GREEN, bold=True)
     text(slide, X0, 685800, W, 1005840, title, size=32, bold=True)
     text(slide, X0, 6400800, 5486400, 228600, "AI in Business  |  Final Project", size=10, color=MUTED)
-    text(slide, 11091672, 6400800, 548640, 228600, "0", size=10, color=MUTED)   # renumbered later
+    text(slide, 11091672, 6400800, 548640, 228600, "0", size=10, color=MUTED)
     slide.notes_slide.notes_text_frame.text = notes
 
 
@@ -128,7 +128,7 @@ def k(v):
     return f"{v / 1000:,.0f}K"
 
 
-# ---------------------------------------------------------------- data
+# data
 rf = json.loads((RES / "rf_summary.json").read_text())
 grid = pd.read_csv(RES / "rf_grid_search.csv")
 rules = pd.read_csv(TAB / "mba_rule_types.csv")
@@ -150,7 +150,7 @@ def best_rule(if_line, then_line):
 slides = list(prs.slides)
 new_slides = {}
 
-# ================================================================= K-Means detail (after slide 8)
+# K-Means detail (after slide 8)
 s = prs.slides.add_slide(BLANK)
 frame(s, "Customers · how the model works", "K-Means on seven customer features",
       "Judy: Here is how the segmentation was built. Each customer is one row with seven features that an "
@@ -192,7 +192,7 @@ text(s, 7040880, 4800600, 4572000, 1463040,
      size=11, color=MUTED, spacing=6)
 new_slides["kmeans"] = s
 
-# ================================================================= update MBA slide (old 9)
+# update MBA slide (old 9)
 mba = slides[8]
 for sh in list(mba.shapes):
     if sh.has_table:
@@ -222,7 +222,7 @@ mba.notes_slide.notes_text_frame.text = (
     "gaps: 93 Active Shorts buyers have never ordered under pads, and 66 facial tissue buyers have never "
     "bought hand towels.")
 
-# ================================================================= new bundles slide (after MBA)
+# new bundles slide (after MBA)
 s = prs.slides.add_slide(BLANK)
 frame(s, "Market basket · beyond what we sell", "New bundles the business does not sell yet",
       "Judy: We then separated what the business already sells from what is new. "
@@ -268,7 +268,7 @@ text(s, 3931920, 5394960, 8184000, 640080,
      size=10, color=MUTED)
 new_slides["bundles"] = s
 
-# ================================================================= testing method slide
+# testing method slide
 s = prs.slides.add_slide(BLANK)
 frame(s, "Forecasting · testing method", "Why we test on the future: time-based cross-validation",
       "Ann: Before tuning anything, we had to decide how to measure accuracy. The usual random train-test "
@@ -306,7 +306,7 @@ text(s, X0, 5303520, 7315200, 822960,
      size=11, color=MUTED)
 new_slides["testing"] = s
 
-# ================================================================= RF features slide
+# RF features slide
 s = prs.slides.add_slide(BLANK)
 frame(s, "Forecasting · features", "14 features, all built from the past",
       "Ann: These are the 14 features of the Random Forest, one row per synthetic day. Five are calendar "
@@ -344,7 +344,7 @@ text(s, X0, 5852160, W, 320040,
      size=11, color=GREEN, bold=True)
 new_slides["features"] = s
 
-# ================================================================= hyperparameter slide
+# hyperparameter slide
 s = prs.slides.add_slide(BLANK)
 frame(s, "Forecasting · hyperparameter tuning", f"Grid search: {len(grid)} combinations × 3 folds",
       f"Ann: We tuned five hyperparameters with a full grid search: {len(grid)} combinations, each trained on "
@@ -381,7 +381,7 @@ text(s, 9052560, 2240280, 2587752, 3931920,
      size=11, spacing=8)
 new_slides["hyper"] = s
 
-# ================================================================= influencer slides (after K-Means detail)
+# influencer slides (after K-Means detail)
 FIGS = ROOT / "outputs" / "figures"
 inf_main = pd.read_csv(TAB / "cluster_influencers_main.csv")
 inf_seg = pd.read_csv(TAB / "cluster_influencers_by_segment.csv")
@@ -456,7 +456,7 @@ text(s, 8503920, 4754880, 3108960, 1280160,
      "set key accounts apart.", size=11, color=MUTED)
 new_slides["ranking"] = s
 
-# ================================================================= segments x baskets slide (after bundles)
+# segments x baskets slide (after bundles)
 s = prs.slides.add_slide(BLANK)
 ka = blink.loc["Key accounts"]
 frame(s, "Market basket · segments", "Segments meet the basket rules",
@@ -497,7 +497,7 @@ text(s, X0 + 228600, 4983480, W - 457200, 960120,
      size=12, spacing=6)
 new_slides["segbaskets"] = s
 
-# ================================================================= results slide (old 11): seed check
+# results slide (old 11): seed check
 seeds = pd.read_csv(RES / "rf_seed_check.csv")
 res_slide = slides[10]
 for sh in res_slide.shapes:
@@ -519,7 +519,7 @@ notes.text = notes.text + (" We also refitted the chosen model with 20 different
     "fold is the hardest to forecast. That is why the rule only fails a model whose test error is more than "
     "five percent worse, not one that does better.")
 
-# ================================================================= recommendations slide (old 12)
+# recommendations slide (old 12)
 rec = slides[11]
 for sh in rec.shapes:
     if sh.has_text_frame and sh.text_frame.text == "Sell the bundles":
@@ -534,7 +534,7 @@ notes.text = notes.text.replace(
     "more sizes of one line, matched to segments: pilot with key accounts, widen the range of mid-size "
     "customers and give occasional buyers small starter bundles. ")
 
-# ================================================================= one-sided overfitting rule in the base slides
+# one-sided overfitting rule in the base slides
 def replace_text(slide, old, new):
     for sh in slide.shapes:
         frames = [sh.text_frame] if sh.has_text_frame else []
@@ -570,7 +570,7 @@ replace_text(slides[12], "Three months is a small test; the 5% check can move by
 replace_text(slides[12], "Only monthly and quarterly results are meaningful.", "Only monthly results are meaningful.")
 replace_notes(slides[12], "we only trust monthly and quarterly results.", "we only trust monthly results.")
 
-# ================================================================= performance = monthly accuracy (no cancelling errors)
+# performance = monthly accuracy (no cancelling errors)
 replace_text(slides[9], "Train on days, judge on quarters", "Train on days, judge on months")
 replace_notes(slides[9], "only monthly and quarterly totals.", "only monthly totals.")
 replace_text(slides[10], "Q4 total error", "Monthly accuracy")
@@ -588,7 +588,7 @@ replace_notes(slides[10], "The Random Forest has half the error and got the quar
 replace_notes(slides[12], "so the five percent check can move by chance.",
               "so single runs vary with the random seed, although all 20 seeds we tried pass the one-sided rule.")
 
-# ================================================================= order and page numbers
+# order and page numbers
 order = slides[:8] + [new_slides["kmeans"], new_slides["influencers"], new_slides["ranking"], slides[8],
                       new_slides["bundles"], new_slides["segbaskets"], slides[9],
                       new_slides["testing"], new_slides["features"], new_slides["hyper"]] + slides[10:]
