@@ -22,16 +22,19 @@ src/
   06_clustering_pca.py       K-Means customer segments + PCA visualisation
   07_random_forest.py        Random Forest sales forecast
   08_moving_average.py       Moving Average forecast + comparison with Random Forest
+  09_bundle_opportunities.py splits basket rules into bundles already sold vs new bundle ideas
 data/processed/              cleaned CSV (generated)
 outputs/
   figures/                   charts (generated)
   tables/                    EDA, market basket and clustering tables (generated)
   model_results/             forecasting results and metrics (generated)
 report/
-  Analysis_Report.docx       analysis report with recommendations
+  Analysis_Report.docx       detailed analysis report (models, features, testing, tuning, recommendations)
+  build_report.py            rebuilds the report from outputs/
   figures/                   copies of the figures used in the report
 presentation/
-  Final_Presentation.pptx    13-slide deck (~10 minutes) with speaker notes
+  Final_Presentation.pptx    18-slide deck with speaker notes
+  update_slides.py           adds the model-detail slides to the original 13-slide deck
   figures/                   copies of the figures used in the slides
 dashboard/                   Power BI file (to be added)
 ```
@@ -50,6 +53,8 @@ python3 src/05_market_basket_analysis.py
 python3 src/06_clustering_pca.py
 python3 src/07_random_forest.py
 python3 src/08_moving_average.py
+python3 src/09_bundle_opportunities.py
+python3 report/build_report.py
 ```
 
 Connection defaults: `localhost:5432`, user = your OS username, database `mtc_project`.

@@ -1,0 +1,10 @@
+customer_buys,rank,recommend,recommend_line,confidence,lift
+"Only Facial Tissue C190xF210mm, 2 Ply; 200 sheets x 5 BOX x 5PKT",1,Only Towel 100 sheets  190 x210 (4+1) Box Free x 5PKT,Only hand towels,0.74,4.27
+Only Towel 100 sheets  190 x210 (4+1) Box Free x 5PKT,1,"Only Facial Tissue C190xF210mm, 2 Ply; 200 sheets x 5 BOX x 5PKT",Only facial tissue,0.792,4.27
+Only Towel 100 sheets  190 x210 (4+1) Box Free x 5PKT,2,"Only Facial Tissue 190x210mm, 2 Ply; 150 sheets x 7 Box x 5 PKT",Only facial tissue,0.625,4.25
+ACTIVE SHORTS MEDIUM (6X10) - MEGA,1,LadySoft Premium Maxi [10 Pcs x 4] x 16Pkts,LadySoft sanitary pads,0.632,2.14
+ACTIVE SHORTS MEDIUM (6X10) - MEGA,2,LadySoft Premium Maxi With Wings [10 Pcs x 3] x12Pkts,LadySoft sanitary pads,0.614,2.19
+ACTIVE SHORTS MEDIUM (6X10) - MEGA,3,LadySoft Premium Large Maternity (20 Pcs x 8 Pkts),LadySoft sanitary pads,0.597,2.51
+ACTIVE SHORTS LARGE (6X10) - MEGA,1,LadySoft Premium Maxi [10 Pcs x 4] x 16Pkts,LadySoft sanitary pads,0.643,2.18
+ACTIVE SHORTS LARGE (6X10) - MEGA,2,LadySoft Premium Maxi With Wings [10 Pcs x 3] x12Pkts,LadySoft sanitary pads,0.621,2.21
+ACTIVE SHORTS LARGE (6X10) - MEGA,3,LadySoft Premium Large Maternity (20 Pcs x 8 Pkts),LadySoft sanitary pads,0.598,2.51
